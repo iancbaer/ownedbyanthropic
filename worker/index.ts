@@ -2,6 +2,11 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
+    if (url.hostname === "www.ownedbyanthropic.com") {
+      url.hostname = "ownedbyanthropic.com";
+      return Response.redirect(url.toString(), 301);
+    }
+
     if (url.pathname === "/api/health") {
       console.log(
         JSON.stringify({
