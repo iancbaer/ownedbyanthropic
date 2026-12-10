@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#141413"/>
+  <rect x="4" y="4" width="56" height="56" rx="10" stroke="#C85A32" stroke-width="1.75" stroke-opacity="0.55"/>
+  <!-- Stylized Capitol Dome + Disclosure Ledger Bars -->
+  <path d="M32 13L32 17" stroke="#E5DDD0" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M22 28C22 22.4772 26.4772 18 32 18C37.5228 18 42 22.4772 42 28H22Z" fill="#C85A32"/>
+  <rect x="17" y="29" width="30" height="3" rx="1.5" fill="#F7F5F0"/>
+  <rect x="20" y="34" width="3.5" height="12" rx="1" fill="#F7F5F0"/>
+  <rect x="26.8" y="34" width="3.5" height="12" rx="1" fill="#F7F5F0"/>
+  <rect x="33.7" y="34" width="3.5" height="12" rx="1" fill="#F7F5F0"/>
+  <rect x="40.5" y="34" width="3.5" height="12" rx="1" fill="#F7F5F0"/>
+  <rect x="14" y="48" width="36" height="3.5" rx="1.5" fill="#C85A32"/>
+</svg>
