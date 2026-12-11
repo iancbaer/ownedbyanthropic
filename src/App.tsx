@@ -39,6 +39,7 @@ import { MethodologyView } from "./components/MethodologyView";
 import { CopyLinkButton } from "./components/CopyLinkButton";
 
 type SortKey = "amount_desc" | "amount_asc" | "name_asc" | "state_asc" | "recent_desc";
+type CombinedSourceFilter = "ALL" | "BOTH" | "PAC" | "EMP";
 type DonorSortKey =
   | "total_desc"
   | "cands_desc"
@@ -50,12 +51,13 @@ type DonorCatFilter = "ALL" | "CAND" | "SUPERPAC" | "PARTY" | "ANTHROPAC";
 export default function App() {
   const [dataset, setDataset] = useState<DisclosureDataset | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [tab, setTab] = useState<TabKey>("anthropac");
+  const [tab, setTab] = useState<TabKey>("combined");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [query, setQuery] = useState("");
   const [partyFilter, setPartyFilter] = useState<"ALL" | PartyCode>("ALL");
   const [chamberFilter, setChamberFilter] = useState<"ALL" | "S" | "H">("ALL");
   const [stateFilter, setStateFilter] = useState("ALL");
+  const [sourceFilter, setSourceFilter] = useState<CombinedSourceFilter>("ALL");
   const [sortKey, setSortKey] = useState<SortKey>("amount_desc");
 
   // Top Employee Donors tab filters
@@ -151,17 +153,17 @@ export default function App() {
   };
 
   const getTabAmount = (p: Politician, currentTab: TabKey): number => {
+    if (currentTab === "combined") return p.directCombined;
     if (currentTab === "anthropac") return p.anthropacDirect;
-    if (currentTab === "employees") return p.employeeDirect;
     if (currentTab === "superpac") return p.superPacTotal;
-    return p.anthropacDirect;
+    return p.directCombined;
   };
 
   const tabPoliticians = useMemo(() => {
     if (!dataset) return [];
     return dataset.politicians.filter((p) => {
+      if (tab === "combined") return p.directCombined > 0;
       if (tab === "anthropac") return p.anthropacDirect > 0;
-      if (tab === "employees") return p.employeeDirect > 0;
       if (tab === "superpac") return p.superPacTotal > 0;
       return false;
     });
@@ -181,6 +183,11 @@ export default function App() {
       if (partyFilter !== "ALL" && p.party !== partyFilter) return false;
       if (chamberFilter !== "ALL" && p.office !== chamberFilter) return false;
       if (stateFilter !== "ALL" && p.state !== stateFilter) return false;
+      if (tab === "combined") {
+        if (sourceFilter === "BOTH" && !(p.anthropacDirect > 0 && p.employeeDirect > 0)) return false;
+        if (sourceFilter === "PAC" && p.anthropacDirect <= 0) return false;
+        if (sourceFilter === "EMP" && p.employeeDirect <= 0) return false;
+      }
       if (!q) return true;
       const upperQ = q.toUpperCase();
       if (q.length === 2 && US_STATES[upperQ]) {
@@ -220,7 +227,7 @@ export default function App() {
       return 0;
     });
     return sorted;
-  }, [tabPoliticians, query, partyFilter, chamberFilter, stateFilter, sortKey, tab]);
+  }, [tabPoliticians, query, partyFilter, chamberFilter, stateFilter, sourceFilter, sortKey, tab]);
 
   const tabRankMap = useMemo(() => {
     const ranked = [...tabPoliticians].sort((a, b) => {
@@ -294,6 +301,7 @@ export default function App() {
     setStateFilter("ALL");
     setPartyFilter("ALL");
     setChamberFilter("ALL");
+    setSourceFilter("ALL");
     setQuery("");
     setSortKey("amount_desc");
   };
@@ -325,10 +333,10 @@ export default function App() {
   // Dynamic header split bar values
   const isSuperPacTab = tab === "superpac";
   const isDonorsTab = tab === "donors";
-  const splitMode = tab === "employees" ? "employees" : "anthropac";
-  const demVal = splitMode === "employees" ? s.employeeDemTotal : s.anthropacDemTotal;
-  const repVal = splitMode === "employees" ? s.employeeRepTotal : s.anthropacRepTotal;
-  const indVal = splitMode === "employees" ? s.employeeIndTotal : s.anthropacIndTotal;
+  const isAnthroPacOnlyTab = tab === "anthropac";
+  const demVal = isAnthroPacOnlyTab ? s.anthropacDemTotal : s.combinedDemTotal;
+  const repVal = isAnthroPacOnlyTab ? s.anthropacRepTotal : s.combinedRepTotal;
+  const indVal = isAnthroPacOnlyTab ? s.anthropacIndTotal : s.combinedIndTotal;
   const splitSum = Math.max(demVal + repVal + indVal, 1);
   const demPct = (demVal / splitSum) * 100;
   const repPct = (repVal / splitSum) * 100;
@@ -345,8 +353,8 @@ export default function App() {
   const dPacPct = (s.topEmployeeDonorsAnthroPacTotal / donorGrandSum) * 100;
 
   const activeCsvUrl =
-    tab === "employees"
-      ? "/data/employee-giving.csv"
+    tab === "combined"
+      ? "/data/combined-direct.csv"
       : tab === "donors"
         ? "/data/top-employee-donors.csv"
         : tab === "superpac"
@@ -356,11 +364,9 @@ export default function App() {
   const dossierChannel =
     tab === "anthropac"
       ? "anthropac"
-      : tab === "employees"
-        ? "employee"
-        : tab === "superpac"
-          ? "superpac"
-          : "all";
+      : tab === "superpac"
+        ? "superpac"
+        : "all";
 
   return (
     <>
@@ -426,16 +432,33 @@ export default function App() {
           <div className="kpi-grid" role="region" aria-label="FEC disclosure summary totals">
             <button
               type="button"
+              className={`kpi-card ${tab === "combined" ? "active" : ""}`}
+              onClick={() => handleTabChange("combined")}
+            >
+              <div className="kpi-label">
+                <span>Combined Direct</span>
+                <span className="kpi-tag">PAC + Staff</span>
+              </div>
+              <div className="kpi-value">{formatCurrency(s.combinedPoliticiansTotal)}</div>
+              <div className="kpi-detail">
+                <strong>{s.combinedPoliticiansCount}</strong> politicians ·{" "}
+                {formatCurrency(s.anthropacPoliticiansTotal)} AnthroPAC +{" "}
+                {formatCurrency(s.employeePoliticiansTotal, true)} employees
+              </div>
+            </button>
+
+            <button
+              type="button"
               className={`kpi-card ${tab === "anthropac" ? "active" : ""}`}
               onClick={() => handleTabChange("anthropac")}
             >
               <div className="kpi-label">
-                <span>AnthroPAC Direct</span>
+                <span>AnthroPAC Only</span>
                 <span className="kpi-tag">C00946111</span>
               </div>
               <div className="kpi-value">{formatCurrency(s.anthropacPoliticiansTotal)}</div>
               <div className="kpi-detail">
-                <strong>{s.anthropacPoliticiansCount}</strong> federal politicians ·{" "}
+                <strong>{s.anthropacPoliticiansCount}</strong> politicians ·{" "}
                 {formatCurrency(s.anthropacPrincipalTotal)} campaigns +{" "}
                 {formatCurrency(s.anthropacLeadershipTotal)} leadership PACs
               </div>
@@ -447,30 +470,13 @@ export default function App() {
               onClick={() => handleTabChange("donors")}
             >
               <div className="kpi-label">
-                <span>Employee Donors</span>
+                <span>Top Employee Donors</span>
                 <span className="kpi-tag">Schedule A</span>
               </div>
               <div className="kpi-value">{formatCurrency(s.topEmployeeDonorsTotal, true)}</div>
               <div className="kpi-detail">
-                <strong>{s.topEmployeeDonorsCount}</strong> Anthropic staff ·{" "}
-                {formatCurrency(s.employeePoliticiansTotal, true)} direct to{" "}
-                {s.employeePoliticiansCount} candidates + super PACs &amp; JFCs
-              </div>
-            </button>
-
-            <button
-              type="button"
-              className={`kpi-card ${tab === "committees" ? "active" : ""}`}
-              onClick={() => handleTabChange("committees")}
-            >
-              <div className="kpi-label">
-                <span>Party &amp; Caucus PACs</span>
-                <span className="kpi-tag">Schedule B</span>
-              </div>
-              <div className="kpi-value">{formatCurrency(s.anthropacPartyCaucusTotal)}</div>
-              <div className="kpi-detail">
-                <strong>{s.anthropacPartyCaucusCount}</strong> committees (DCCC, DSCC, NRCC, NRSC
-                &amp; congressional caucuses)
+                <strong>{s.topEmployeeDonorsCount}</strong> Anthropic staff · candidates, super
+                PACs, party &amp; JFCs
               </div>
             </button>
 
@@ -558,9 +564,9 @@ export default function App() {
             ) : (
               <>
                 <span className="split-heading">
-                  {splitMode === "employees"
-                    ? "Anthropic Employee Direct Candidate Giving Split:"
-                    : "AnthroPAC Direct Politician Contributions Split:"}
+                  {isAnthroPacOnlyTab
+                    ? "AnthroPAC Direct Politician Contributions Split:"
+                    : "Combined Direct Contributions Split (AnthroPAC + Employees):"}
                 </span>
                 <div
                   className="split-bar-track"
@@ -597,22 +603,22 @@ export default function App() {
         <div className="tabs-inner">
           <button
             type="button"
-            className={`tab-btn ${tab === "anthropac" ? "active" : ""}`}
-            onClick={() => handleTabChange("anthropac")}
+            className={`tab-btn ${tab === "combined" ? "active" : ""}`}
+            onClick={() => handleTabChange("combined")}
           >
-            <Landmark size={15} />
-            AnthroPAC Direct
-            <span className="tab-count">{s.anthropacPoliticiansCount}</span>
+            <Users size={15} />
+            All Direct
+            <span className="tab-count">{s.combinedPoliticiansCount}</span>
           </button>
 
           <button
             type="button"
-            className={`tab-btn ${tab === "employees" ? "active" : ""}`}
-            onClick={() => handleTabChange("employees")}
+            className={`tab-btn ${tab === "anthropac" ? "active" : ""}`}
+            onClick={() => handleTabChange("anthropac")}
           >
-            <Users size={15} />
-            Employee Giving
-            <span className="tab-count">{s.employeePoliticiansCount}</span>
+            <Landmark size={15} />
+            AnthroPAC Only
+            <span className="tab-count">{s.anthropacPoliticiansCount}</span>
           </button>
 
           <button
@@ -1031,8 +1037,32 @@ export default function App() {
           </div>
         )}
 
-        {(tab === "anthropac" || tab === "employees" || tab === "superpac") && (
+        {(tab === "combined" || tab === "anthropac" || tab === "superpac") && (
           <>
+            {tab === "combined" && (
+              <div className="context-banner">
+                <Info size={18} style={{ color: "var(--accent)", flexShrink: 0, marginTop: 2 }} />
+                <div>
+                  <strong>Combined Direct Contributions (AnthroPAC + Individual Employees):</strong>{" "}
+                  Following OpenSecrets&apos;s organization-profile standard, this view totals each
+                  politician&apos;s direct receipts from{" "}
+                  <strong>AnthroPAC (C00946111)</strong> ({formatCurrency(s.anthropacPoliticiansTotal)})
+                  plus itemized personal contributions from individuals listing{" "}
+                  <strong>Anthropic</strong> as their employer ({formatCurrency(s.employeePoliticiansTotal)}
+                  , excluding donations into AnthroPAC itself to prevent double-counting). Individual
+                  employee gifts are personal contributions, not corporate funds; both components are
+                  explicitly separated on every card. Want to see which employees spent the most?{" "}
+                  <button
+                    type="button"
+                    className="inline-pol-btn"
+                    onClick={() => handleTabChange("donors")}
+                  >
+                    Open Top Employee Donors →
+                  </button>
+                </div>
+              </div>
+            )}
+
             {tab === "anthropac" && (
               <div className="context-banner">
                 <Info size={18} style={{ color: "var(--accent)", flexShrink: 0, marginTop: 2 }} />
@@ -1044,30 +1074,6 @@ export default function App() {
                   Anthropic employee contributions) to their principal campaign committee or
                   affiliated leadership PAC. Use <strong>Copy link</strong> on any card to share a
                   direct permalink (<code>ownedbyanthropic.com/p/…</code>).
-                </div>
-              </div>
-            )}
-
-            {tab === "employees" && (
-              <div className="context-banner notice-warn">
-                <AlertTriangle
-                  size={18}
-                  style={{ color: "#b45309", flexShrink: 0, marginTop: 2 }}
-                />
-                <div>
-                  <strong>Personal Contributions by Individual Employees (Not Corporate Funds):</strong>{" "}
-                  These FEC Schedule A disclosures reflect personal donations from individuals who
-                  listed <strong>Anthropic</strong> as their employer. Per FEC rules, employer names
-                  are collected solely for donor identification and do not represent corporate
-                  spending by Anthropic PBC. Want to see which individual Anthropic employees spent
-                  the most? Open the{" "}
-                  <button
-                    type="button"
-                    className="inline-pol-btn"
-                    onClick={() => handleTabChange("donors")}
-                  >
-                    Top Employee Donors tab →
-                  </button>
                 </div>
               </div>
             )}
@@ -1141,6 +1147,20 @@ export default function App() {
                   ))}
                 </select>
 
+                {tab === "combined" && (
+                  <select
+                    className="select-input"
+                    value={sourceFilter}
+                    onChange={(e) => setSourceFilter(e.target.value as CombinedSourceFilter)}
+                    aria-label="Filter by contribution source"
+                  >
+                    <option value="ALL">PAC + Employees</option>
+                    <option value="BOTH">Both PAC &amp; Employees</option>
+                    <option value="PAC">Includes AnthroPAC</option>
+                    <option value="EMP">Includes Employees</option>
+                  </select>
+                )}
+
                 <select
                   className="select-input"
                   value={sortKey}
@@ -1183,7 +1203,11 @@ export default function App() {
                 <strong>{tabPoliticians.length}</strong> disclosed politicians · Filtered subtotal:{" "}
                 <strong className="mono">{formatCurrency(filteredTotal)}</strong>
               </span>
-              {(query || partyFilter !== "ALL" || chamberFilter !== "ALL" || stateFilter !== "ALL") && (
+              {(query ||
+                partyFilter !== "ALL" ||
+                chamberFilter !== "ALL" ||
+                stateFilter !== "ALL" ||
+                sourceFilter !== "ALL") && (
                 <button
                   type="button"
                   className="btn"
@@ -1193,6 +1217,7 @@ export default function App() {
                     setPartyFilter("ALL");
                     setChamberFilter("ALL");
                     setStateFilter("ALL");
+                    setSourceFilter("ALL");
                   }}
                 >
                   Reset filters
@@ -1234,13 +1259,19 @@ export default function App() {
                             <span className={`party-pill party-${p.party}`}>
                               {formatPartyLabel(p.party)}
                             </span>
+                            {tab === "combined" && p.anthropacDirect > 0 && p.employeeDirect > 0 && (
+                              <span className="cat-pill cat-pac">PAC + Staff</span>
+                            )}
+                            {tab === "combined" && p.anthropacDirect > 0 && p.employeeDirect === 0 && (
+                              <span className="cat-pill cat-pac">AnthroPAC</span>
+                            )}
+                            {tab === "combined" && p.anthropacDirect === 0 && p.employeeDonorCount > 0 && (
+                              <span className="mini-pill">
+                                {p.employeeDonorCount} staff donor{p.employeeDonorCount === 1 ? "" : "s"}
+                              </span>
+                            )}
                             {tab === "anthropac" && p.anthropacLeadership > 0 && (
                               <span className="mini-pill">Incl. Leadership PAC</span>
-                            )}
-                            {tab === "employees" && (
-                              <span className="mini-pill">
-                                {p.employeeDonorCount} donor{p.employeeDonorCount === 1 ? "" : "s"}
-                              </span>
                             )}
                             {tab === "superpac" && p.superPacSupport > 0 && (
                               <span className="support-pill">Support</span>
@@ -1256,10 +1287,10 @@ export default function App() {
                         <div className="pol-amount-block">
                           <div>
                             <div className="amount-label">
-                              {tab === "anthropac"
-                                ? "AnthroPAC Direct"
-                                : tab === "employees"
-                                  ? "Employee Individual"
+                              {tab === "combined"
+                                ? "Combined Direct (PAC + Staff)"
+                                : tab === "anthropac"
+                                  ? "AnthroPAC Direct"
                                   : p.superPacSupport > 0 && p.superPacOppose === 0
                                     ? "Super PAC Support (IE)"
                                     : p.superPacOppose > 0 && p.superPacSupport === 0
@@ -1268,10 +1299,10 @@ export default function App() {
                             </div>
                             <div className="amount-figure">{formatCurrency(amount)}</div>
                             <div className="amount-sub">
-                              {tab === "anthropac" && p.employeeDirect > 0
-                                ? `+ ${formatCurrency(p.employeeDirect)} employee personal`
-                                : tab === "employees" && p.anthropacDirect > 0
-                                  ? `+ ${formatCurrency(p.anthropacDirect)} AnthroPAC direct`
+                              {tab === "combined"
+                                ? `AnthroPAC ${formatCurrency(p.anthropacDirect)} · Staff ${formatCurrency(p.employeeDirect)}`
+                                : tab === "anthropac" && p.employeeDirect > 0
+                                  ? `+ ${formatCurrency(p.employeeDirect)} employee personal`
                                   : tab === "superpac" && p.employeeDirect > 0
                                     ? `+ ${formatCurrency(p.employeeDirect)} employee personal`
                                     : `Latest FEC filing: ${formatDate(p.latestDate)}`}
@@ -1289,9 +1320,33 @@ export default function App() {
                             </span>
                           </div>
                         </div>
-                        <div className="amount-bar" aria-hidden="true">
-                          <div className="amount-bar-fill" style={{ width: `${barPct}%` }} />
-                        </div>
+                        {tab === "combined" ? (
+                          <div
+                            className="donor-stack-bar"
+                            title={`AnthroPAC: ${formatCurrency(p.anthropacDirect)} · Anthropic Employees: ${formatCurrency(p.employeeDirect)}`}
+                          >
+                            {p.anthropacDirect > 0 && (
+                              <div
+                                className="seg-sp"
+                                style={{
+                                  width: `${Math.max(2, (p.anthropacDirect / maxTabAmount) * 100)}%`,
+                                }}
+                              />
+                            )}
+                            {p.employeeDirect > 0 && (
+                              <div
+                                className="seg-cand"
+                                style={{
+                                  width: `${Math.max(2, (p.employeeDirect / maxTabAmount) * 100)}%`,
+                                }}
+                              />
+                            )}
+                          </div>
+                        ) : (
+                          <div className="amount-bar" aria-hidden="true">
+                            <div className="amount-bar-fill" style={{ width: `${barPct}%` }} />
+                          </div>
+                        )}
                       </div>
                     </article>
                   );
@@ -1307,21 +1362,25 @@ export default function App() {
                       <th>Party</th>
                       <th>Office</th>
                       <th className="num">
-                        {tab === "anthropac"
-                          ? "AnthroPAC Total"
-                          : tab === "employees"
-                            ? "Employee Total"
+                        {tab === "combined"
+                          ? "Combined Total"
+                          : tab === "anthropac"
+                            ? "AnthroPAC Total"
                             : "Super PAC Total"}
                       </th>
                       <th className="num">
-                        {tab === "anthropac"
-                          ? "Campaign / Leadership"
-                          : tab === "employees"
-                            ? "Unique Donors"
+                        {tab === "combined"
+                          ? "AnthroPAC"
+                          : tab === "anthropac"
+                            ? "Campaign / Leadership"
                             : "Support / Oppose"}
                       </th>
                       <th className="num">
-                        {tab === "anthropac" ? "Employee Personal" : "AnthroPAC Direct"}
+                        {tab === "combined"
+                          ? "Employees"
+                          : tab === "anthropac"
+                            ? "Employee Personal"
+                            : "AnthroPAC Direct"}
                       </th>
                       <th>Latest Filing</th>
                       <th>Share</th>
@@ -1363,20 +1422,26 @@ export default function App() {
                             {formatCurrency(amt)}
                           </td>
                           <td className="num mono" style={{ fontSize: 12.5, color: "var(--ink-secondary)" }}>
-                            {tab === "anthropac"
-                              ? `${formatCurrency(p.anthropacPrincipal)} / ${formatCurrency(p.anthropacLeadership)}`
-                              : tab === "employees"
-                                ? `${p.employeeDonorCount} donors`
+                            {tab === "combined"
+                              ? p.anthropacDirect > 0
+                                ? formatCurrency(p.anthropacDirect)
+                                : "—"
+                              : tab === "anthropac"
+                                ? `${formatCurrency(p.anthropacPrincipal)} / ${formatCurrency(p.anthropacLeadership)}`
                                 : `S: ${formatCurrency(p.superPacSupport, true)} · O: ${formatCurrency(p.superPacOppose, true)}`}
                           </td>
                           <td className="num mono" style={{ color: "var(--ink-secondary)" }}>
-                            {tab === "anthropac"
+                            {tab === "combined"
                               ? p.employeeDirect > 0
                                 ? formatCurrency(p.employeeDirect)
                                 : "—"
-                              : p.anthropacDirect > 0
-                                ? formatCurrency(p.anthropacDirect)
-                                : "—"}
+                              : tab === "anthropac"
+                                ? p.employeeDirect > 0
+                                  ? formatCurrency(p.employeeDirect)
+                                  : "—"
+                                : p.anthropacDirect > 0
+                                  ? formatCurrency(p.anthropacDirect)
+                                  : "—"}
                           </td>
                           <td className="mono" style={{ fontSize: 12.5, color: "var(--ink-muted)" }}>
                             {formatDate(p.latestDate)}
@@ -1421,6 +1486,9 @@ export default function App() {
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontFamily: "var(--font-mono)", fontSize: 12 }}>
             <a href="/data/disclosures.json" download>
               JSON Dataset
+            </a>
+            <a href="/data/combined-direct.csv" download>
+              Combined Direct CSV
             </a>
             <a href="/data/anthropac-direct.csv" download>
               AnthroPAC CSV

@@ -53,10 +53,14 @@ function buildPoliticianMeta(slug: string, pol: SharePolitician, origin: string)
   const title = `${prefix}${pol.name}${tag} — Owned by Anthropic FEC Disclosures`;
 
   const parts: string[] = [];
-  if (pol.anthropacDirect > 0) {
+  const combined = pol.anthropacDirect + pol.employeeDirect;
+  if (pol.anthropacDirect > 0 && pol.employeeDirect > 0) {
+    parts.push(
+      `${fmtUsd(combined)} combined direct (${fmtUsd(pol.anthropacDirect)} AnthroPAC + ${fmtUsd(pol.employeeDirect)} Anthropic employees)`,
+    );
+  } else if (pol.anthropacDirect > 0) {
     parts.push(`${fmtUsd(pol.anthropacDirect)} AnthroPAC direct`);
-  }
-  if (pol.employeeDirect > 0) {
+  } else if (pol.employeeDirect > 0) {
     parts.push(`${fmtUsd(pol.employeeDirect)} Anthropic employee personal gifts`);
   }
   if (pol.superPacSupport > 0) {

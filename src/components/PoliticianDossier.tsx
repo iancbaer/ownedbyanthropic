@@ -163,18 +163,28 @@ export function PoliticianDossier({
             ariaLabel={`Copy shareable disclosure link for ${politician.name}`}
           />
 
-          <div className="dossier-metrics">
+          <div className="dossier-metrics dossier-metrics-4">
             <div className="dossier-metric">
-              <div className="dossier-metric-label">AnthroPAC Direct</div>
+              <div className="dossier-metric-label">Combined Direct</div>
               <div
                 className="dossier-metric-val"
                 style={{
                   color:
-                    politician.anthropacDirect > 0
+                    politician.directCombined > 0
                       ? "var(--accent)"
                       : "var(--ink-muted)",
                 }}
               >
+                {formatCurrency(politician.directCombined)}
+              </div>
+              <div className="dossier-metric-note">
+                AnthroPAC + Employee personal total
+              </div>
+            </div>
+
+            <div className="dossier-metric">
+              <div className="dossier-metric-label">AnthroPAC Direct</div>
+              <div className="dossier-metric-val">
                 {formatCurrency(politician.anthropacDirect)}
               </div>
               <div className="dossier-metric-note">
@@ -184,7 +194,7 @@ export function PoliticianDossier({
             </div>
 
             <div className="dossier-metric">
-              <div className="dossier-metric-label">Employee Individual</div>
+              <div className="dossier-metric-label">Employee Personal</div>
               <div className="dossier-metric-val">
                 {formatCurrency(politician.employeeDirect)}
               </div>

@@ -1,7 +1,7 @@
 export type PartyCode = "DEM" | "REP" | "IND" | "OTHER";
 export type TabKey =
+  | "combined"
   | "anthropac"
-  | "employees"
   | "donors"
   | "superpac"
   | "committees"
@@ -123,6 +123,11 @@ export interface CommitteeMeta {
 }
 
 export interface SummaryStats {
+  combinedPoliticiansCount: number;
+  combinedPoliticiansTotal: number;
+  combinedDemTotal: number;
+  combinedRepTotal: number;
+  combinedIndTotal: number;
   anthropacPoliticiansCount: number;
   anthropacPoliticiansTotal: number;
   anthropacPrincipalTotal: number;

@@ -205,7 +205,11 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
             verification and analysis:
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 14 }}>
-            <a className="btn btn-primary" href="/data/anthropac-direct.csv" download>
+            <a className="btn btn-primary" href="/data/combined-direct.csv" download>
+              <Download size={14} />
+              Combined Direct (CSV)
+            </a>
+            <a className="btn" href="/data/anthropac-direct.csv" download>
               <Download size={14} />
               AnthroPAC Direct (CSV)
             </a>

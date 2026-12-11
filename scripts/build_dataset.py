@@ -834,7 +834,12 @@ party_caucus_list = sorted(party_caucus_records.values(), key=lambda x: -x["tota
 for r in party_caucus_list:
     r["transactions"].sort(key=lambda x: x["date"], reverse=True)
 
-# Party splits for AnthroPAC direct
+# Party splits for AnthroPAC direct, employee direct, and combined direct
+comb_pols = [p for p in unique_pols if p["directCombined"] > 0]
+comb_dem = sum(p["directCombined"] for p in comb_pols if p["party"] == "DEM")
+comb_rep = sum(p["directCombined"] for p in comb_pols if p["party"] == "REP")
+comb_ind = sum(p["directCombined"] for p in comb_pols if p["party"] not in ("DEM", "REP"))
+
 anthro_dem = sum(p["anthropacDirect"] for p in anthro_pols if p["party"] == "DEM")
 anthro_rep = sum(p["anthropacDirect"] for p in anthro_pols if p["party"] == "REP")
 anthro_ind = sum(p["anthropacDirect"] for p in anthro_pols if p["party"] not in ("DEM", "REP"))
@@ -885,6 +890,11 @@ dataset = {
             },
         ],
         "summary": {
+            "combinedPoliticiansCount": len(comb_pols),
+            "combinedPoliticiansTotal": round(sum(p["directCombined"] for p in comb_pols), 2),
+            "combinedDemTotal": round(comb_dem, 2),
+            "combinedRepTotal": round(comb_rep, 2),
+            "combinedIndTotal": round(comb_ind, 2),
             "anthropacPoliticiansCount": len(anthro_pols),
             "anthropacPoliticiansTotal": round(sum(p["anthropacDirect"] for p in anthro_pols), 2),
             "anthropacPrincipalTotal": round(sum(p["anthropacPrincipal"] for p in anthro_pols), 2),
@@ -958,6 +968,12 @@ with open(f"{OUT_DIR}/share-index.json", "w") as out:
 print(f"Wrote {OUT_DIR}/share-index.json ({os.path.getsize(f'{OUT_DIR}/share-index.json'):,} bytes)")
 
 # Write CSV exports
+with open(f"{OUT_DIR}/combined-direct.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Rank", "Name", "Party", "Chamber", "State", "District", "Combined_Direct_USD", "AnthroPAC_Direct_USD", "Employee_Individual_USD", "Employee_Donors", "Bioguide_ID", "FEC_Candidate_IDs", "Share_URL"])
+    for idx, p in enumerate(sorted(comb_pols, key=lambda x: (-x["directCombined"], -x["anthropacDirect"])), 1):
+        w.writerow([idx, p["name"], p["party"], p["office"], p["state"], p["district"], f"{p['directCombined']:.2f}", f"{p['anthropacDirect']:.2f}", f"{p['employeeDirect']:.2f}", p["employeeDonorCount"], p["bioguide"] or "", ";".join(p["fecIds"]), f"https://ownedbyanthropic.com/p/{p['slug']}"])
+
 with open(f"{OUT_DIR}/anthropac-direct.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["Name", "Party", "Chamber", "State", "District", "AnthroPAC_Total_USD", "Principal_Campaign_USD", "Leadership_PAC_JFC_USD", "Employee_Individual_USD", "Bioguide_ID", "FEC_Candidate_IDs", "Latest_Filing_Date"])
