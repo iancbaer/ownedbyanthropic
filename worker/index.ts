@@ -248,7 +248,7 @@ export default {
     headers.set("X-Frame-Options", "DENY");
 
     if (url.pathname.startsWith("/data/")) {
-      headers.set("Cache-Control", "public, max-age=3600");
+      headers.set("Cache-Control", "public, max-age=300, must-revalidate");
     } else if (url.pathname.startsWith("/portraits/")) {
       headers.set("Cache-Control", "public, max-age=86400");
     }

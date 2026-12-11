@@ -105,7 +105,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    fetch("/data/disclosures.json")
+    fetch("/data/disclosures.json?v=20261210-3")
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<DisclosureDataset>;
@@ -330,13 +330,35 @@ export default function App() {
   const { meta, partyCaucusCommittees, employeeDonors } = dataset;
   const s = meta.summary;
 
+  // Resilient combined totals (gracefully computed even if a cached JSON predates combined* summary keys)
+  const combinedList = dataset.politicians.filter((p) => p.directCombined > 0);
+  const combinedCount = s.combinedPoliticiansCount ?? combinedList.length;
+  const combinedTotal =
+    s.combinedPoliticiansTotal ??
+    combinedList.reduce((acc, p) => acc + p.directCombined, 0);
+  const combinedDem =
+    s.combinedDemTotal ??
+    combinedList
+      .filter((p) => p.party === "DEM")
+      .reduce((acc, p) => acc + p.directCombined, 0);
+  const combinedRep =
+    s.combinedRepTotal ??
+    combinedList
+      .filter((p) => p.party === "REP")
+      .reduce((acc, p) => acc + p.directCombined, 0);
+  const combinedInd =
+    s.combinedIndTotal ??
+    combinedList
+      .filter((p) => p.party !== "DEM" && p.party !== "REP")
+      .reduce((acc, p) => acc + p.directCombined, 0);
+
   // Dynamic header split bar values
   const isSuperPacTab = tab === "superpac";
   const isDonorsTab = tab === "donors";
   const isAnthroPacOnlyTab = tab === "anthropac";
-  const demVal = isAnthroPacOnlyTab ? s.anthropacDemTotal : s.combinedDemTotal;
-  const repVal = isAnthroPacOnlyTab ? s.anthropacRepTotal : s.combinedRepTotal;
-  const indVal = isAnthroPacOnlyTab ? s.anthropacIndTotal : s.combinedIndTotal;
+  const demVal = isAnthroPacOnlyTab ? s.anthropacDemTotal : combinedDem;
+  const repVal = isAnthroPacOnlyTab ? s.anthropacRepTotal : combinedRep;
+  const indVal = isAnthroPacOnlyTab ? s.anthropacIndTotal : combinedInd;
   const splitSum = Math.max(demVal + repVal + indVal, 1);
   const demPct = (demVal / splitSum) * 100;
   const repPct = (repVal / splitSum) * 100;
@@ -439,9 +461,9 @@ export default function App() {
                 <span>Combined Direct</span>
                 <span className="kpi-tag">PAC + Staff</span>
               </div>
-              <div className="kpi-value">{formatCurrency(s.combinedPoliticiansTotal)}</div>
+              <div className="kpi-value">{formatCurrency(combinedTotal)}</div>
               <div className="kpi-detail">
-                <strong>{s.combinedPoliticiansCount}</strong> politicians ·{" "}
+                <strong>{combinedCount}</strong> politicians ·{" "}
                 {formatCurrency(s.anthropacPoliticiansTotal)} AnthroPAC +{" "}
                 {formatCurrency(s.employeePoliticiansTotal, true)} employees
               </div>
@@ -608,7 +630,7 @@ export default function App() {
           >
             <Users size={15} />
             All Direct
-            <span className="tab-count">{s.combinedPoliticiansCount}</span>
+            <span className="tab-count">{combinedCount}</span>
           </button>
 
           <button
