@@ -8,6 +8,7 @@ import {
   formatRoleLabel,
 } from "../utils";
 import { Portrait } from "./Portrait";
+import { CopyLinkButton } from "./CopyLinkButton";
 
 interface PoliticianDossierProps {
   politician: Politician | null;
@@ -156,6 +157,12 @@ export function PoliticianDossier({
         </div>
 
         <div className="dossier-body">
+          <CopyLinkButton
+            path={`/p/${politician.slug}`}
+            variant="banner"
+            ariaLabel={`Copy shareable disclosure link for ${politician.name}`}
+          />
+
           <div className="dossier-metrics">
             <div className="dossier-metric">
               <div className="dossier-metric-label">AnthroPAC Direct</div>

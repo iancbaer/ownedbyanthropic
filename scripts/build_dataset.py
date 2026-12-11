@@ -63,6 +63,83 @@ NAME_DISPLAY_FIXES = {
     "Alexander Bores": "Alex Bores",
 }
 
+# Verified FEC donor name normalization (swapped first/last or nickname variants for the same Anthropic employee)
+DONOR_CANONICAL_ALIASES = {
+    ("DANIEL", "ZIEGLER"): ("ZIEGLER", "DANIEL"),
+    ("THOMAS", "DRAKE"): ("DRAKE", "THOMAS"),
+    ("BELL", "MATTHEW"): ("BELL", "MATT"),
+    ("EHRLICH", "JAKE"): ("EHRLICH", "JACOB"),
+    ("LEE", "RAPH"): ("LEE", "RAPHAEL"),
+    ("HURLIMANN", "SYLVI"): ("HURLIMANN", "SYLVIA"),
+    ("EVANS", "MONTY"): ("EVANS", "MONTGOMERY"),
+    ("KRIEGER", "MICHEL"): ("KRIEGER", "MIKE"),
+    ("MERRILL", "NICK"): ("MERRILL", "NICHOLAS"),
+    ("BLEICH", "JEFF"): ("BLEICH", "JEFFREY"),
+    ("RADHAKRISHNAN", "ANSH"): ("RADHAKRISHNAN", "ANSHUMAN"),
+    ("DUMAS", "MAX"): ("DUMAS", "MAXIMILLIAN"),
+}
+
+def slugify(text):
+    import unicodedata
+    s = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii").lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s or "record"
+
+def norm_donor_key(raw):
+    s = (raw or "").upper().strip()
+    if "," in s:
+        last, rest = [x.strip() for x in s.split(",", 1)]
+        toks = [t.rstrip(".") for t in rest.split() if t.rstrip(".") not in ("MR", "MRS", "MS", "DR", "JR", "SR", "II", "III", "IV")]
+        first = toks[0] if toks else ""
+        last = re.sub(r"[^A-Z\-]", "", last)
+        first = re.sub(r"[^A-Z\-]", "", first)
+        key = (last, first)
+        return DONOR_CANONICAL_ALIASES.get(key, key)
+    clean = re.sub(r"[^A-Z\s\-]", "", s).strip()
+    parts = clean.split()
+    if len(parts) >= 2:
+        key = (parts[-1], parts[0])
+        return DONOR_CANONICAL_ALIASES.get(key, key)
+    return (clean, "")
+
+def format_donor_display(last, first):
+    def cap_word(w):
+        if "-" in w:
+            return "-".join(cap_word(x) for x in w.split("-"))
+        if w.startswith("MC") and len(w) > 3:
+            return "Mc" + w[2:].capitalize()
+        return w.capitalize()
+    return f"{cap_word(first)} {cap_word(last)}".strip()
+
+def format_occupation(raw):
+    if not raw:
+        return "Anthropic Staff"
+    s = raw.strip()
+    up = s.upper()
+    mapping = {
+        "MTS": "Member of Technical Staff",
+        "MEMBER OF TECHNICAL STAFF": "Member of Technical Staff",
+        "CEO": "Chief Executive Officer",
+        "CHIEF EXECUTIVE OFFICER": "Chief Executive Officer",
+        "AI RESEARCHER": "AI Researcher",
+        "ML RESEARCHER": "ML Researcher",
+        "MACHINE LEARNING RESEARCHER": "Machine Learning Researcher",
+        "RESEARCH SCIENTIST": "Research Scientist",
+        "RESEARCH ENGINEER": "Research Engineer",
+        "SOFTWARE ENGINEER": "Software Engineer",
+        "EXECUTIVE": "Executive",
+        "CO-FOUNDER": "Co-Founder",
+        "COFOUNDER": "Co-Founder",
+        "CPO": "Chief Product Officer",
+        "CFO": "Chief Financial Officer",
+        "GENERAL COUNSEL": "General Counsel",
+    }
+    if up in mapping:
+        return mapping[up]
+    if up == s:
+        return " ".join(w if w in ("AI", "ML", "CEO", "CTO", "CFO", "CPO", "VP", "IT", "HR") else w.capitalize() for w in s.split())
+    return s
+
 PARTY_CAUCUS_META = {
     "C00027466": {"label": "National Republican Senatorial Committee (NRSC)", "party": "REP", "category": "National Party Committee"},
     "C00042366": {"label": "Democratic Senatorial Campaign Committee (DSCC)", "party": "DEM", "category": "National Party Committee"},
@@ -371,54 +448,145 @@ with open(f"{FEC}/oth_filtered.txt", encoding="utf-8", errors="ignore") as f:
             pol["transactions"].append(txn)
 
 # 4. Parse Anthropic employee individual contributions (Schedule A, strict word boundary ANTHROPIC)
+# Track BOTH candidate totals (excluding AnthroPAC/JFCs/Super PACs) AND full donor leaderboard across all federal committees!
 emp_re = re.compile(r"(?<![A-Z])ANTHROPIC(?![A-Z])")
 emp_total_to_cands = 0.0
 emp_txn_count = 0
 emp_unique_donors = set()
+seen_indiv_sub_ids = set()
+
+employee_donors_map = {}
 
 with open(f"{FEC}/indiv_anthropic.txt", encoding="utf-8", errors="ignore") as f:
     for line in f:
         p = line.rstrip("\n").split("|")
-        if len(p) < 20:
+        if len(p) < 21:
             continue
+        sub_id = p[20].strip()
+        if sub_id and sub_id in seen_indiv_sub_ids:
+            continue
+        if sub_id:
+            seen_indiv_sub_ids.add(sub_id)
         emp = p[11].strip().upper()
         if not emp_re.search(emp):
             continue
         if p[18] == "X":
             continue
         cid = p[0]
-        if cid in ("C00401224", "C00694323", "C00946111"):
-            continue
-        cand_id = ccl_pa.get(cid)
-        if not cand_id or cand_id not in cn:
+        if cid in ("C00401224", "C00694323"):  # Exclude ActBlue / WinRed conduit pass-throughs
             continue
         amt = float(p[14] or 0)
-        pol = get_or_create_pol(cand_id)
-        if cand_id not in pol["fecIds"]:
-            pol["fecIds"].append(cand_id)
-        pol["employeeDirect"] = round(pol["employeeDirect"] + amt, 2)
-        donor_name = p[7].strip()
-        pol["employeeDonorsSet"].add(donor_name)
-        emp_unique_donors.add(donor_name)
-        emp_total_to_cands += amt
-        emp_txn_count += 1
+        donor_raw = p[7].strip()
+        d_last, d_first = norm_donor_key(donor_raw)
+        d_key = f"{d_last}|{d_first}"
+        dt = fmt_date(p[13])
         img = p[4].strip()
-        pol["transactions"].append({
-            "channel": "employee",
-            "subChannel": "Individual Employee Contribution",
-            "date": fmt_date(p[13]),
+        cinfo = cm.get(cid, {})
+        cmte_name = cinfo.get("name", cid)
+        cand_id = ccl_pa.get(cid)
+        is_cand = bool(cand_id and cand_id in cn)
+
+        # Update employee donor profile (includes all federal political giving: candidates, Super PACs, Party/JFC, AnthroPAC)
+        if d_key not in employee_donors_map:
+            employee_donors_map[d_key] = {
+                "name": format_donor_display(d_last, d_first),
+                "occupations": defaultdict(int),
+                "employers": defaultdict(int),
+                "locations": defaultdict(int),
+                "total": 0.0,
+                "toCandidates": 0.0,
+                "toSuperPacs": 0.0,
+                "toPartyJfc": 0.0,
+                "toAnthroPac": 0.0,
+                "candidateSet": set(),
+                "recipientTotals": defaultdict(lambda: {"name": "", "category": "", "amount": 0.0, "politicianId": None, "committeeId": ""}),
+                "transactions": [],
+            }
+        ed = employee_donors_map[d_key]
+        if p[12].strip():
+            ed["occupations"][format_occupation(p[12].strip())] += 1
+        if p[11].strip():
+            ed["employers"][p[11].strip()] += 1
+        if p[8].strip() and p[9].strip():
+            ed["locations"][f"{p[8].strip().title()}, {p[9].strip()}"] += 1
+        ed["total"] = round(ed["total"] + amt, 2)
+
+        pol_for_txn = None
+        if cid == "C00946111":
+            cat = "AnthroPAC"
+            ed["toAnthroPac"] = round(ed["toAnthroPac"] + amt, 2)
+            rec_key = cid
+            rec_label = "AnthroPAC (Anthropic PBC PAC)"
+        elif is_cand:
+            cat = "Candidate"
+            pol_for_txn = get_or_create_pol(cand_id)
+            if cand_id not in pol_for_txn["fecIds"]:
+                pol_for_txn["fecIds"].append(cand_id)
+            ed["toCandidates"] = round(ed["toCandidates"] + amt, 2)
+            ed["candidateSet"].add(pol_for_txn["id"])
+            rec_key = pol_for_txn["id"]
+            rec_label = pol_for_txn["name"]
+        elif cinfo.get("type") in ("O", "U", "V", "W"):
+            cat = "Super PAC"
+            ed["toSuperPacs"] = round(ed["toSuperPacs"] + amt, 2)
+            rec_key = cid
+            rec_label = cmte_name.title() if cmte_name.isupper() else cmte_name
+        else:
+            cat = "Party / JFC"
+            ed["toPartyJfc"] = round(ed["toPartyJfc"] + amt, 2)
+            rec_key = cid
+            rec_label = cmte_name.title() if cmte_name.isupper() else cmte_name
+
+        # Keep clean acronyms uppercase for committee labels
+        for acr in ("PAC", "DCCC", "DSCC", "NRCC", "NRSC", "NYC", "SLF", "GOP", "USA", "CHC", "JFC"):
+            rec_label = re.sub(rf"\b{acr.title()}\b", acr, rec_label)
+
+        rt = ed["recipientTotals"][rec_key]
+        rt["name"] = rec_label
+        rt["category"] = cat
+        rt["amount"] = round(rt["amount"] + amt, 2)
+        rt["committeeId"] = cid
+        if pol_for_txn:
+            rt["politicianId"] = pol_for_txn["id"]
+
+        ed["transactions"].append({
+            "date": dt,
             "amount": round(amt, 2),
-            "donorName": clean_fec_name(donor_name),
-            "donorEmployer": p[11].strip(),
-            "donorOccupation": p[12].strip(),
+            "category": cat,
+            "recipientName": rec_label,
             "recipientCommitteeId": cid,
-            "recipientCommitteeName": cm.get(cid, {}).get("name", cid),
+            "recipientCommitteeName": cmte_name,
+            "politicianId": pol_for_txn["id"] if pol_for_txn else None,
             "transactionType": p[5],
             "reportType": p[2].strip(),
             "fileNumber": p[17].strip(),
             "imageNumber": img,
             "fecPdfUrl": f"https://docquery.fec.gov/cgi-bin/fecimg/?{img}" if img else f"https://www.fec.gov/data/committee/{cid}/",
         })
+
+        # Also update politician's employeeDirect channel (excluding AnthroPAC itself)
+        if cid != "C00946111" and is_cand and pol_for_txn is not None:
+            pol_for_txn["employeeDirect"] = round(pol_for_txn["employeeDirect"] + amt, 2)
+            pol_for_txn["employeeDonorsSet"].add(d_key)
+            emp_unique_donors.add(d_key)
+            emp_total_to_cands += amt
+            emp_txn_count += 1
+            pol_for_txn["transactions"].append({
+                "channel": "employee",
+                "subChannel": "Individual Employee Contribution",
+                "date": dt,
+                "amount": round(amt, 2),
+                "donorName": ed["name"],
+                "donorEmployer": p[11].strip(),
+                "donorOccupation": format_occupation(p[12].strip()),
+                "recipientCommitteeId": cid,
+                "recipientCommitteeName": cmte_name,
+                "transactionType": p[5],
+                "reportType": p[2].strip(),
+                "fileNumber": p[17].strip(),
+                "imageNumber": img,
+                "fecPdfUrl": f"https://docquery.fec.gov/cgi-bin/fecimg/?{img}" if img else f"https://www.fec.gov/data/committee/{cid}/",
+            })
 
 # 5. Parse Anthropic-backed Super PAC Independent Expenditures (Jobs & Democracy C00928374, Defending Our Values C00928390)
 # Merge Form 3X Schedule E (itpas2.txt) + any newer Form 24 notices from independent_expenditure_2026.csv not yet in itpas2
@@ -539,6 +707,66 @@ for p in politicians.values():
     p["transactions"].sort(key=lambda x: (x["date"], x["amount"]), reverse=True)
     p["latestDate"] = p["transactions"][0]["date"] if p["transactions"] else ""
     unique_pols.append(p)
+
+# Assign globally unique human-readable slugs for shareable /p/<slug> URLs
+unique_pols.sort(key=lambda x: (-x["anthropacDirect"], -x["employeeDirect"], -x["superPacTotal"], x["name"]))
+used_pol_slugs = set()
+pol_id_to_slug = {}
+for p in unique_pols:
+    base = slugify(p["name"])
+    slug = base
+    if slug in used_pol_slugs:
+        slug = f"{base}-{(p['state'] or 'us').lower()}"
+    n = 2
+    while slug in used_pol_slugs:
+        slug = f"{base}-{n}"
+        n += 1
+    used_pol_slugs.add(slug)
+    p["slug"] = slug
+    pol_id_to_slug[p["id"]] = slug
+
+# Finalize deduplicated Anthropic employee donors list
+employee_donors_list = []
+used_donor_slugs = set()
+for ed in sorted(employee_donors_map.values(), key=lambda x: (-x["total"], x["name"])):
+    if ed["total"] <= 0:
+        continue
+    base = slugify(ed["name"])
+    slug = base
+    n = 2
+    while slug in used_donor_slugs:
+        slug = f"{base}-{n}"
+        n += 1
+    used_donor_slugs.add(slug)
+    occ = max(ed["occupations"].items(), key=lambda x: x[1])[0] if ed["occupations"] else "Anthropic Staff"
+    emp_label = max(ed["employers"].items(), key=lambda x: x[1])[0] if ed["employers"] else "Anthropic"
+    loc = max(ed["locations"].items(), key=lambda x: x[1])[0] if ed["locations"] else ""
+    ed["transactions"].sort(key=lambda x: (x["date"], x["amount"]), reverse=True)
+    for t in ed["transactions"]:
+        if t.get("politicianId"):
+            t["politicianSlug"] = pol_id_to_slug.get(t["politicianId"])
+    top_recs = sorted(ed["recipientTotals"].values(), key=lambda x: -x["amount"])
+    for r in top_recs:
+        if r.get("politicianId"):
+            r["politicianSlug"] = pol_id_to_slug.get(r["politicianId"])
+    employee_donors_list.append({
+        "id": slug,
+        "slug": slug,
+        "name": ed["name"],
+        "occupation": occ,
+        "employer": emp_label,
+        "location": loc,
+        "total": round(ed["total"], 2),
+        "toCandidates": round(ed["toCandidates"], 2),
+        "toSuperPacs": round(ed["toSuperPacs"], 2),
+        "toPartyJfc": round(ed["toPartyJfc"], 2),
+        "toAnthroPac": round(ed["toAnthroPac"], 2),
+        "candidatesCount": len(ed["candidateSet"]),
+        "txnCount": len(ed["transactions"]),
+        "latestDate": ed["transactions"][0]["date"] if ed["transactions"] else "",
+        "topRecipients": top_recs[:6],
+        "transactions": ed["transactions"],
+    })
 
 # 7. Verify Congressional Portrait URLs concurrently
 def check_photo(pol):
@@ -677,15 +905,57 @@ dataset = {
             "superPacSupportTotal": round(sum(p["superPacSupport"] for p in sp_pols), 2),
             "superPacOpposeTotal": round(sum(p["superPacOppose"] for p in sp_pols), 2),
             "superPacCombinedTotal": round(sum(p["superPacTotal"] for p in sp_pols), 2),
+            "topEmployeeDonorsCount": len(employee_donors_list),
+            "topEmployeeDonorsTotal": round(sum(d["total"] for d in employee_donors_list), 2),
+            "topEmployeeDonorsSuperPacsTotal": round(sum(d["toSuperPacs"] for d in employee_donors_list), 2),
+            "topEmployeeDonorsPartyJfcTotal": round(sum(d["toPartyJfc"] for d in employee_donors_list), 2),
+            "topEmployeeDonorsAnthroPacTotal": round(sum(d["toAnthroPac"] for d in employee_donors_list), 2),
         },
     },
-    "politicians": sorted(unique_pols, key=lambda x: (-x["anthropacDirect"], -x["employeeDirect"], -x["superPacTotal"])),
+    "politicians": unique_pols,
     "partyCaucusCommittees": party_caucus_list,
+    "employeeDonors": employee_donors_list,
 }
 
 with open(f"{OUT_DIR}/disclosures.json", "w") as out:
     json.dump(dataset, out, separators=(",", ":"))
 print(f"\nWrote {OUT_DIR}/disclosures.json ({os.path.getsize(f'{OUT_DIR}/disclosures.json'):,} bytes)")
+print(f"Top Employee Donors: {len(employee_donors_list)} individuals | Grand total: ${sum(d['total'] for d in employee_donors_list):,.2f}")
+
+# Compact share index for Cloudflare Worker edge OpenGraph / Twitter card metadata on /p/<slug> and /d/<slug>
+share_index = {
+    "p": {
+        p["slug"]: {
+            "name": p["name"],
+            "party": p["party"],
+            "office": p["office"],
+            "state": p["state"],
+            "district": p["district"],
+            "incumbent": p["incumbent"],
+            "photoUrl": p["photoUrl"],
+            "anthropacDirect": p["anthropacDirect"],
+            "employeeDirect": p["employeeDirect"],
+            "superPacSupport": p["superPacSupport"],
+            "superPacOppose": p["superPacOppose"],
+        }
+        for p in unique_pols
+    },
+    "d": {
+        d["slug"]: {
+            "name": d["name"],
+            "occupation": d["occupation"],
+            "location": d["location"],
+            "total": d["total"],
+            "toCandidates": d["toCandidates"],
+            "toSuperPacs": d["toSuperPacs"],
+            "candidatesCount": d["candidatesCount"],
+        }
+        for d in employee_donors_list
+    },
+}
+with open(f"{OUT_DIR}/share-index.json", "w") as out:
+    json.dump(share_index, out, separators=(",", ":"))
+print(f"Wrote {OUT_DIR}/share-index.json ({os.path.getsize(f'{OUT_DIR}/share-index.json'):,} bytes)")
 
 # Write CSV exports
 with open(f"{OUT_DIR}/anthropac-direct.csv", "w", newline="") as f:
@@ -702,7 +972,13 @@ with open(f"{OUT_DIR}/employee-giving.csv", "w", newline="") as f:
 
 with open(f"{OUT_DIR}/superpac-ies.csv", "w", newline="") as f:
     w = csv.writer(f)
-    w.writerow(["Name", "Party", "Chamber", "State", "District", "SuperPAC_Support_USD", "SuperPAC_Oppose_USD", "SuperPAC_Total_USD", "FEC_Candidate_IDs"])
+    w.writerow(["Name", "Party", "Chamber", "State", "District", "SuperPAC_Support_USD", "SuperPAC_Oppose_USD", "SuperPAC_Total_USD", "FEC_Candidate_IDs", "Share_URL"])
     for p in sorted(sp_pols, key=lambda x: -x["superPacTotal"]):
-        w.writerow([p["name"], p["party"], p["office"], p["state"], p["district"], f"{p['superPacSupport']:.2f}", f"{p['superPacOppose']:.2f}", f"{p['superPacTotal']:.2f}", ";".join(p["fecIds"])])
+        w.writerow([p["name"], p["party"], p["office"], p["state"], p["district"], f"{p['superPacSupport']:.2f}", f"{p['superPacOppose']:.2f}", f"{p['superPacTotal']:.2f}", ";".join(p["fecIds"]), f"https://ownedbyanthropic.com/p/{p['slug']}"])
+
+with open(f"{OUT_DIR}/top-employee-donors.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Rank", "Name", "Occupation", "Employer", "Location", "Total_Federal_Giving_USD", "Direct_To_Candidates_USD", "Super_PACs_USD", "Party_And_JFCs_USD", "AnthroPAC_USD", "Candidates_Count", "Filings_Count", "Share_URL"])
+    for idx, d in enumerate(employee_donors_list, 1):
+        w.writerow([idx, d["name"], d["occupation"], d["employer"], d["location"], f"{d['total']:.2f}", f"{d['toCandidates']:.2f}", f"{d['toSuperPacs']:.2f}", f"{d['toPartyJfc']:.2f}", f"{d['toAnthroPac']:.2f}", d["candidatesCount"], d["txnCount"], f"https://ownedbyanthropic.com/d/{d['slug']}"])
 print("Wrote CSV exports successfully.")

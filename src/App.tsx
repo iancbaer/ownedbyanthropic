@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   ArrowUpRight,
+  Award,
   BookOpen,
   Building2,
   Download,
@@ -14,7 +15,14 @@ import {
   Table2,
   Users,
 } from "lucide-react";
-import type { DisclosureDataset, PartyCode, Politician, TabKey, ViewMode } from "./types";
+import type {
+  DisclosureDataset,
+  EmployeeDonor,
+  PartyCode,
+  Politician,
+  TabKey,
+  ViewMode,
+} from "./types";
 import {
   US_STATES,
   formatCurrency,
@@ -22,12 +30,22 @@ import {
   formatPartyLabel,
   formatPartyShort,
   formatRoleLabel,
+  getInitials,
 } from "./utils";
 import { Portrait } from "./components/Portrait";
 import { PoliticianDossier } from "./components/PoliticianDossier";
+import { DonorDossier } from "./components/DonorDossier";
 import { MethodologyView } from "./components/MethodologyView";
+import { CopyLinkButton } from "./components/CopyLinkButton";
 
 type SortKey = "amount_desc" | "amount_asc" | "name_asc" | "state_asc" | "recent_desc";
+type DonorSortKey =
+  | "total_desc"
+  | "cands_desc"
+  | "superpacs_desc"
+  | "cand_count_desc"
+  | "name_asc";
+type DonorCatFilter = "ALL" | "CAND" | "SUPERPAC" | "PARTY" | "ANTHROPAC";
 
 export default function App() {
   const [dataset, setDataset] = useState<DisclosureDataset | null>(null);
@@ -39,7 +57,50 @@ export default function App() {
   const [chamberFilter, setChamberFilter] = useState<"ALL" | "S" | "H">("ALL");
   const [stateFilter, setStateFilter] = useState("ALL");
   const [sortKey, setSortKey] = useState<SortKey>("amount_desc");
+
+  // Top Employee Donors tab filters
+  const [donorQuery, setDonorQuery] = useState("");
+  const [donorCatFilter, setDonorCatFilter] = useState<DonorCatFilter>("ALL");
+  const [donorSortKey, setDonorSortKey] = useState<DonorSortKey>("total_desc");
+
   const [selectedPol, setSelectedPol] = useState<Politician | null>(null);
+  const [selectedDonor, setSelectedDonor] = useState<EmployeeDonor | null>(null);
+
+  const syncRouteFromLocation = useCallback((data: DisclosureDataset) => {
+    const pathname = window.location.pathname;
+    if (pathname.startsWith("/p/")) {
+      const slug = decodeURIComponent(pathname.slice(3).replace(/\/+$/, ""));
+      const found = data.politicians.find((p) => p.slug === slug || p.id === slug);
+      if (found) {
+        setSelectedDonor(null);
+        setSelectedPol(found);
+        return;
+      }
+    }
+    if (pathname.startsWith("/d/")) {
+      const slug = decodeURIComponent(pathname.slice(3).replace(/\/+$/, ""));
+      const found = data.employeeDonors.find((d) => d.slug === slug || d.id === slug);
+      if (found) {
+        setSelectedPol(null);
+        setSelectedDonor(found);
+        setTab("donors");
+        return;
+      }
+    }
+    const hash = window.location.hash;
+    if (hash.startsWith("#politician=")) {
+      const targetId = decodeURIComponent(hash.slice("#politician=".length));
+      const found = data.politicians.find((p) => p.id === targetId || p.slug === targetId);
+      if (found) {
+        setSelectedDonor(null);
+        setSelectedPol(found);
+        window.history.replaceState(null, "", `/p/${found.slug}`);
+        return;
+      }
+    }
+    setSelectedPol(null);
+    setSelectedDonor(null);
+  }, []);
 
   useEffect(() => {
     fetch("/data/disclosures.json")
@@ -49,25 +110,44 @@ export default function App() {
       })
       .then((data) => {
         setDataset(data);
-        // Support deep linking via #politician=<id>
-        const hash = window.location.hash;
-        if (hash.startsWith("#politician=")) {
-          const targetId = decodeURIComponent(hash.slice("#politician=".length));
-          const found = data.politicians.find((p) => p.id === targetId);
-          if (found) setSelectedPol(found);
-        }
+        syncRouteFromLocation(data);
       })
       .catch((err) => setError(err instanceof Error ? err.message : String(err)));
-  }, []);
+  }, [syncRouteFromLocation]);
 
-  const openDossier = (pol: Politician) => {
+  useEffect(() => {
+    if (!dataset) return;
+    const onPopState = () => syncRouteFromLocation(dataset);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [dataset, syncRouteFromLocation]);
+
+  const openPolDossier = (pol: Politician) => {
+    setSelectedDonor(null);
     setSelectedPol(pol);
-    window.history.replaceState(null, "", `#politician=${encodeURIComponent(pol.id)}`);
+    window.history.pushState(null, "", `/p/${pol.slug}`);
+  };
+
+  const openDonorDossier = (donor: EmployeeDonor) => {
+    setSelectedPol(null);
+    setSelectedDonor(donor);
+    window.history.pushState(null, "", `/d/${donor.slug}`);
   };
 
   const closeDossier = () => {
     setSelectedPol(null);
-    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    setSelectedDonor(null);
+    if (window.location.pathname !== "/" || window.location.hash) {
+      window.history.pushState(null, "", "/");
+    }
+  };
+
+  const handleSelectPoliticianBySlug = (slug: string) => {
+    if (!dataset) return;
+    const found = dataset.politicians.find((p) => p.slug === slug);
+    if (found) {
+      openPolDossier(found);
+    }
   };
 
   const getTabAmount = (p: Politician, currentTab: TabKey): number => {
@@ -142,7 +222,6 @@ export default function App() {
     return sorted;
   }, [tabPoliticians, query, partyFilter, chamberFilter, stateFilter, sortKey, tab]);
 
-  // Rank map based on descending amount within the active tab (for true #1..N position even when searching/filtering)
   const tabRankMap = useMemo(() => {
     const ranked = [...tabPoliticians].sort((a, b) => {
       const diff = getTabAmount(b, tab) - getTabAmount(a, tab);
@@ -162,6 +241,52 @@ export default function App() {
   const filteredTotal = useMemo(
     () => filteredPoliticians.reduce((sum, p) => sum + getTabAmount(p, tab), 0),
     [filteredPoliticians, tab],
+  );
+
+  // Top Employee Donors computed lists
+  const donorRankMap = useMemo(() => {
+    const map = new Map<string, number>();
+    if (!dataset) return map;
+    dataset.employeeDonors.forEach((d, idx) => map.set(d.id, idx + 1));
+    return map;
+  }, [dataset]);
+
+  const filteredDonors = useMemo(() => {
+    if (!dataset) return [];
+    const q = donorQuery.trim().toLowerCase();
+    const list = dataset.employeeDonors.filter((d) => {
+      if (donorCatFilter === "CAND" && d.toCandidates <= 0) return false;
+      if (donorCatFilter === "SUPERPAC" && d.toSuperPacs <= 0) return false;
+      if (donorCatFilter === "PARTY" && d.toPartyJfc <= 0) return false;
+      if (donorCatFilter === "ANTHROPAC" && d.toAnthroPac <= 0) return false;
+      if (!q) return true;
+      return (
+        d.name.toLowerCase().includes(q) ||
+        d.occupation.toLowerCase().includes(q) ||
+        d.location.toLowerCase().includes(q) ||
+        d.topRecipients.some((r) => r.name.toLowerCase().includes(q)) ||
+        d.transactions.some(
+          (t) =>
+            t.recipientName.toLowerCase().includes(q) ||
+            t.recipientCommitteeName.toLowerCase().includes(q),
+        )
+      );
+    });
+
+    return [...list].sort((a, b) => {
+      if (donorSortKey === "total_desc") return b.total - a.total;
+      if (donorSortKey === "cands_desc") return b.toCandidates - a.toCandidates || b.total - a.total;
+      if (donorSortKey === "superpacs_desc")
+        return b.toSuperPacs - a.toSuperPacs || b.total - a.total;
+      if (donorSortKey === "cand_count_desc")
+        return b.candidatesCount - a.candidatesCount || b.total - a.total;
+      return a.name.localeCompare(b.name);
+    });
+  }, [dataset, donorQuery, donorCatFilter, donorSortKey]);
+
+  const filteredDonorsTotal = useMemo(
+    () => filteredDonors.reduce((sum, d) => sum + d.total, 0),
+    [filteredDonors],
   );
 
   const handleTabChange = (nextTab: TabKey) => {
@@ -194,11 +319,12 @@ export default function App() {
     );
   }
 
-  const { meta, partyCaucusCommittees } = dataset;
+  const { meta, partyCaucusCommittees, employeeDonors } = dataset;
   const s = meta.summary;
 
-  // Dynamic partisan / support-oppose split bar values
+  // Dynamic header split bar values
   const isSuperPacTab = tab === "superpac";
+  const isDonorsTab = tab === "donors";
   const splitMode = tab === "employees" ? "employees" : "anthropac";
   const demVal = splitMode === "employees" ? s.employeeDemTotal : s.anthropacDemTotal;
   const repVal = splitMode === "employees" ? s.employeeRepTotal : s.anthropacRepTotal;
@@ -207,16 +333,25 @@ export default function App() {
   const demPct = (demVal / splitSum) * 100;
   const repPct = (repVal / splitSum) * 100;
   const indPct = (indVal / splitSum) * 100;
+
   const spSum = Math.max(s.superPacSupportTotal + s.superPacOpposeTotal, 1);
   const spSupPct = (s.superPacSupportTotal / spSum) * 100;
   const spOppPct = (s.superPacOpposeTotal / spSum) * 100;
 
+  const donorGrandSum = Math.max(s.topEmployeeDonorsTotal, 1);
+  const dCandPct = (s.employeePoliticiansTotal / donorGrandSum) * 100;
+  const dSpPct = (s.topEmployeeDonorsSuperPacsTotal / donorGrandSum) * 100;
+  const dPartyPct = (s.topEmployeeDonorsPartyJfcTotal / donorGrandSum) * 100;
+  const dPacPct = (s.topEmployeeDonorsAnthroPacTotal / donorGrandSum) * 100;
+
   const activeCsvUrl =
     tab === "employees"
       ? "/data/employee-giving.csv"
-      : tab === "superpac"
-        ? "/data/superpac-ies.csv"
-        : "/data/anthropac-direct.csv";
+      : tab === "donors"
+        ? "/data/top-employee-donors.csv"
+        : tab === "superpac"
+          ? "/data/superpac-ies.csv"
+          : "/data/anthropac-direct.csv";
 
   const dossierChannel =
     tab === "anthropac"
@@ -264,12 +399,11 @@ export default function App() {
                 </div>
               </div>
               <p className="brand-subtitle">
-                An independent, primary-source reference tracking every U.S. politician and federal
-                committee disclosed in official{" "}
+                An independent, primary-source reference tracking every U.S. politician, federal
+                committee, and top Anthropic employee donor disclosed in official{" "}
                 <strong>Federal Election Commission (FEC)</strong> filings tied to{" "}
-                <strong>AnthroPAC (C00946111)</strong>, individual Anthropic employee contributions,
-                and independent expenditures by the Anthropic-backed{" "}
-                <strong>Public First</strong> super PAC network.
+                <strong>AnthroPAC (C00946111)</strong>, personal employee political spending, and
+                the Anthropic-backed <strong>Public First</strong> super PAC network.
               </p>
             </div>
 
@@ -309,6 +443,23 @@ export default function App() {
 
             <button
               type="button"
+              className={`kpi-card ${tab === "donors" ? "active" : ""}`}
+              onClick={() => handleTabChange("donors")}
+            >
+              <div className="kpi-label">
+                <span>Employee Donors</span>
+                <span className="kpi-tag">Schedule A</span>
+              </div>
+              <div className="kpi-value">{formatCurrency(s.topEmployeeDonorsTotal, true)}</div>
+              <div className="kpi-detail">
+                <strong>{s.topEmployeeDonorsCount}</strong> Anthropic staff ·{" "}
+                {formatCurrency(s.employeePoliticiansTotal, true)} direct to{" "}
+                {s.employeePoliticiansCount} candidates + super PACs &amp; JFCs
+              </div>
+            </button>
+
+            <button
+              type="button"
               className={`kpi-card ${tab === "committees" ? "active" : ""}`}
               onClick={() => handleTabChange("committees")}
             >
@@ -320,22 +471,6 @@ export default function App() {
               <div className="kpi-detail">
                 <strong>{s.anthropacPartyCaucusCount}</strong> committees (DCCC, DSCC, NRCC, NRSC
                 &amp; congressional caucuses)
-              </div>
-            </button>
-
-            <button
-              type="button"
-              className={`kpi-card ${tab === "employees" ? "active" : ""}`}
-              onClick={() => handleTabChange("employees")}
-            >
-              <div className="kpi-label">
-                <span>Employee Individual</span>
-                <span className="kpi-tag">Schedule A</span>
-              </div>
-              <div className="kpi-value">{formatCurrency(s.employeePoliticiansTotal)}</div>
-              <div className="kpi-detail">
-                <strong>{s.employeePoliticiansCount}</strong> candidates · Personal gifts by{" "}
-                {s.employeeDonorsCount} Anthropic staff (not corporate funds)
               </div>
             </button>
 
@@ -356,8 +491,47 @@ export default function App() {
             </button>
           </div>
 
-          <div className="bipartisan-strip" aria-label={isSuperPacTab ? "Independent expenditure support vs oppose split" : "Partisan distribution"}>
-            {isSuperPacTab ? (
+          <div
+            className="bipartisan-strip"
+            aria-label={
+              isSuperPacTab
+                ? "Independent expenditure support vs oppose split"
+                : isDonorsTab
+                  ? "Anthropic employee political spending breakdown"
+                  : "Partisan distribution"
+            }
+          >
+            {isDonorsTab ? (
+              <>
+                <span className="split-heading">
+                  Anthropic Employee Political Spending Breakdown ({formatCurrency(s.topEmployeeDonorsTotal, true)}):
+                </span>
+                <div className="split-bar-track" role="img" aria-label="Employee donor spending breakdown">
+                  <div className="seg-sp" style={{ width: `${dSpPct}%` }} />
+                  <div className="seg-party" style={{ width: `${dPartyPct}%` }} />
+                  <div className="seg-cand" style={{ width: `${dCandPct}%` }} />
+                  <div className="seg-pac" style={{ width: `${dPacPct}%` }} />
+                </div>
+                <div className="split-legend">
+                  <span>
+                    <span className="legend-dot" style={{ background: "#c2522b" }} />
+                    Super PACs {formatCurrency(s.topEmployeeDonorsSuperPacsTotal, true)}
+                  </span>
+                  <span>
+                    <span className="legend-dot" style={{ background: "#6d28d9" }} />
+                    Party/JFCs {formatCurrency(s.topEmployeeDonorsPartyJfcTotal, true)}
+                  </span>
+                  <span>
+                    <span className="legend-dot" style={{ background: "#2563eb" }} />
+                    Candidates {formatCurrency(s.employeePoliticiansTotal, true)}
+                  </span>
+                  <span>
+                    <span className="legend-dot" style={{ background: "#0d9488" }} />
+                    AnthroPAC {formatCurrency(s.topEmployeeDonorsAnthroPacTotal, true)}
+                  </span>
+                </div>
+              </>
+            ) : isSuperPacTab ? (
               <>
                 <span className="split-heading">
                   Public First Super PAC Spending Split (Schedule E):
@@ -385,7 +559,7 @@ export default function App() {
               <>
                 <span className="split-heading">
                   {splitMode === "employees"
-                    ? "Anthropic Employee Individual Giving Split:"
+                    ? "Anthropic Employee Direct Candidate Giving Split:"
                     : "AnthroPAC Direct Politician Contributions Split:"}
                 </span>
                 <div
@@ -443,11 +617,21 @@ export default function App() {
 
           <button
             type="button"
+            className={`tab-btn ${tab === "donors" ? "active" : ""}`}
+            onClick={() => handleTabChange("donors")}
+          >
+            <Award size={15} />
+            Top Employee Donors
+            <span className="tab-count">{s.topEmployeeDonorsCount}</span>
+          </button>
+
+          <button
+            type="button"
             className={`tab-btn ${tab === "superpac" ? "active" : ""}`}
             onClick={() => handleTabChange("superpac")}
           >
             <Megaphone size={15} />
-            Super PAC Spending (IEs)
+            Super PACs (IEs)
             <span className="tab-count">{s.superPacCandidatesCount}</span>
           </button>
 
@@ -457,7 +641,7 @@ export default function App() {
             onClick={() => handleTabChange("committees")}
           >
             <Building2 size={15} />
-            Party &amp; Caucus Committees
+            Party &amp; Caucus
             <span className="tab-count">{s.anthropacPartyCaucusCount}</span>
           </button>
 
@@ -467,13 +651,297 @@ export default function App() {
             onClick={() => handleTabChange("methodology")}
           >
             <BookOpen size={15} />
-            Methodology &amp; Sources
+            Methodology
           </button>
         </div>
       </nav>
 
       <main className="main-container">
         {tab === "methodology" && <MethodologyView dataset={dataset} />}
+
+        {tab === "donors" && (
+          <div>
+            <div className="context-banner notice-warn">
+              <AlertTriangle
+                size={18}
+                style={{ color: "#b45309", flexShrink: 0, marginTop: 2 }}
+              />
+              <div>
+                <strong>Top Individual Donors Listing Anthropic as Employer (FEC Schedule A):</strong>{" "}
+                Federal law (52 U.S.C. § 30104) requires public disclosure of personal political
+                contributions over $200. This directory totals each individual&apos;s disclosed
+                2025–2026 federal giving across{" "}
+                <strong>federal candidate campaigns</strong>,{" "}
+                <strong>super PACs</strong> (including Public First, Project 218, Dream NYC, and
+                Defending Our Values PAC), <strong>party &amp; joint fundraising committees</strong>
+                , and <strong>AnthroPAC</strong>. These are personal contributions by individuals,
+                not corporate treasury expenditures. Click any employee to inspect every itemized
+                FEC filing PDF.
+              </div>
+            </div>
+
+            <div className="toolbar">
+              <div className="toolbar-left">
+                <div className="search-wrap">
+                  <Search size={15} className="search-icon" />
+                  <input
+                    type="search"
+                    className="search-input"
+                    placeholder="Search employee, role, or recipient…"
+                    value={donorQuery}
+                    onChange={(e) => setDonorQuery(e.target.value)}
+                    aria-label="Search Anthropic employee donors"
+                  />
+                </div>
+
+                <select
+                  className="select-input"
+                  value={donorCatFilter}
+                  onChange={(e) => setDonorCatFilter(e.target.value as DonorCatFilter)}
+                  aria-label="Filter donors by giving channel"
+                >
+                  <option value="ALL">All Giving Channels</option>
+                  <option value="CAND">Direct to Candidates</option>
+                  <option value="SUPERPAC">Super PAC Donors</option>
+                  <option value="PARTY">Party &amp; JFC Donors</option>
+                  <option value="ANTHROPAC">AnthroPAC Donors</option>
+                </select>
+
+                <select
+                  className="select-input"
+                  value={donorSortKey}
+                  onChange={(e) => setDonorSortKey(e.target.value as DonorSortKey)}
+                  aria-label="Sort employee donors"
+                >
+                  <option value="total_desc">Highest Total Giving</option>
+                  <option value="cands_desc">Most Direct to Candidates</option>
+                  <option value="superpacs_desc">Most to Super PACs</option>
+                  <option value="cand_count_desc">Most Candidates Funded</option>
+                  <option value="name_asc">Name (A–Z)</option>
+                </select>
+              </div>
+
+              <div className="toolbar-right">
+                <div className="segmented" role="group" aria-label="Display layout">
+                  <button
+                    type="button"
+                    className={viewMode === "grid" ? "active" : ""}
+                    onClick={() => setViewMode("grid")}
+                  >
+                    <LayoutGrid size={14} />
+                    Cards
+                  </button>
+                  <button
+                    type="button"
+                    className={viewMode === "table" ? "active" : ""}
+                    onClick={() => setViewMode("table")}
+                  >
+                    <Table2 size={14} />
+                    Ledger
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="results-bar">
+              <span>
+                Showing <strong>{filteredDonors.length}</strong> of{" "}
+                <strong>{employeeDonors.length}</strong> disclosed Anthropic employees · Filtered
+                total: <strong className="mono">{formatCurrency(filteredDonorsTotal)}</strong>
+              </span>
+              {(donorQuery || donorCatFilter !== "ALL") && (
+                <button
+                  type="button"
+                  className="btn"
+                  style={{ padding: "4px 10px", fontSize: 12 }}
+                  onClick={() => {
+                    setDonorQuery("");
+                    setDonorCatFilter("ALL");
+                  }}
+                >
+                  Reset filters
+                </button>
+              )}
+            </div>
+
+            {filteredDonors.length === 0 ? (
+              <div className="empty-state">
+                <p>No disclosed Anthropic employee donors match your current filter criteria.</p>
+              </div>
+            ) : viewMode === "grid" ? (
+              <div className="pol-grid">
+                {filteredDonors.map((d) => {
+                  const rank = donorRankMap.get(d.id) || 0;
+                  const tot = Math.max(d.total, 1);
+                  const pSp = (d.toSuperPacs / tot) * 100;
+                  const pParty = (d.toPartyJfc / tot) * 100;
+                  const pCand = (d.toCandidates / tot) * 100;
+                  const pPac = (d.toAnthroPac / tot) * 100;
+
+                  return (
+                    <article
+                      key={d.id}
+                      role="button"
+                      tabIndex={0}
+                      className="pol-card"
+                      onClick={() => openDonorDossier(d)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          openDonorDossier(d);
+                        }
+                      }}
+                    >
+                      <div>
+                        <div className="pol-card-top">
+                          <div className="donor-avatar" aria-hidden="true">
+                            {getInitials(d.name)}
+                            <span className="rank-badge">#{rank}</span>
+                          </div>
+                          <div className="pol-identity">
+                            <h2 className="pol-name">{d.name}</h2>
+                            <p className="pol-role">
+                              {d.occupation}
+                              {d.location ? ` · ${d.location}` : ""}
+                            </p>
+                            <div className="badge-row">
+                              {d.candidatesCount > 0 && (
+                                <span className="cat-pill cat-cand">
+                                  {d.candidatesCount} candidate{d.candidatesCount === 1 ? "" : "s"}
+                                </span>
+                              )}
+                              {d.toSuperPacs > 0 && (
+                                <span className="cat-pill cat-sp">
+                                  Super PACs {formatCurrency(d.toSuperPacs, true)}
+                                </span>
+                              )}
+                              {d.toAnthroPac > 0 && (
+                                <span className="cat-pill cat-pac">
+                                  AnthroPAC {formatCurrency(d.toAnthroPac)}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+
+                        {d.topRecipients.length > 0 && (
+                          <div className="donor-breakdown-mini">
+                            {d.topRecipients.slice(0, 2).map((r) => (
+                              <span key={`${r.committeeId}-${r.name}`} className="mini-pill">
+                                {r.name}: {formatCurrency(r.amount, true)}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div>
+                        <div className="pol-amount-block">
+                          <div>
+                            <div className="amount-label">Total Federal Giving</div>
+                            <div className="amount-figure">{formatCurrency(d.total)}</div>
+                            <div className="amount-sub">
+                              {d.txnCount} FEC filing{d.txnCount === 1 ? "" : "s"} · Latest{" "}
+                              {formatDate(d.latestDate)}
+                            </div>
+                          </div>
+                          <div className="card-actions">
+                            <CopyLinkButton
+                              path={`/d/${d.slug}`}
+                              label="Copy link"
+                              ariaLabel={`Copy shareable link for ${d.name}`}
+                            />
+                            <span className="inspect-cue">
+                              Filings
+                              <ArrowUpRight size={14} />
+                            </span>
+                          </div>
+                        </div>
+                        <div
+                          className="donor-stack-bar"
+                          title={`Super PACs: ${formatCurrency(d.toSuperPacs)} · Party/JFC: ${formatCurrency(d.toPartyJfc)} · Candidates: ${formatCurrency(d.toCandidates)} · AnthroPAC: ${formatCurrency(d.toAnthroPac)}`}
+                        >
+                          {pSp > 0 && <div className="seg-sp" style={{ width: `${pSp}%` }} />}
+                          {pParty > 0 && (
+                            <div className="seg-party" style={{ width: `${pParty}%` }} />
+                          )}
+                          {pCand > 0 && <div className="seg-cand" style={{ width: `${pCand}%` }} />}
+                          {pPac > 0 && <div className="seg-pac" style={{ width: `${pPac}%` }} />}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="table-wrap">
+                <table className="ledger-table">
+                  <thead>
+                    <tr>
+                      <th>Rank</th>
+                      <th>Anthropic Employee</th>
+                      <th className="num">Total Giving</th>
+                      <th className="num">To Candidates</th>
+                      <th className="num">Super PACs</th>
+                      <th className="num">Party / JFCs</th>
+                      <th className="num">AnthroPAC</th>
+                      <th>Top Recipient</th>
+                      <th>Share</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredDonors.map((d) => {
+                      const rank = donorRankMap.get(d.id) || 0;
+                      const top = d.topRecipients[0];
+                      return (
+                        <tr key={d.id} onClick={() => openDonorDossier(d)}>
+                          <td className="mono" style={{ color: "var(--ink-muted)", fontWeight: 600 }}>
+                            #{rank}
+                          </td>
+                          <td>
+                            <div className="table-name">{d.name}</div>
+                            <div className="table-sub">
+                              {d.occupation}
+                              {d.location ? ` · ${d.location}` : ""}
+                            </div>
+                          </td>
+                          <td
+                            className="num mono"
+                            style={{ fontWeight: 700, color: "var(--accent)", fontSize: 15 }}
+                          >
+                            {formatCurrency(d.total)}
+                          </td>
+                          <td className="num mono" style={{ color: "var(--ink-secondary)" }}>
+                            {d.toCandidates > 0 ? formatCurrency(d.toCandidates) : "—"}
+                          </td>
+                          <td className="num mono" style={{ color: "var(--ink-secondary)" }}>
+                            {d.toSuperPacs > 0 ? formatCurrency(d.toSuperPacs) : "—"}
+                          </td>
+                          <td className="num mono" style={{ color: "var(--ink-secondary)" }}>
+                            {d.toPartyJfc > 0 ? formatCurrency(d.toPartyJfc) : "—"}
+                          </td>
+                          <td className="num mono" style={{ color: "var(--ink-secondary)" }}>
+                            {d.toAnthroPac > 0 ? formatCurrency(d.toAnthroPac) : "—"}
+                          </td>
+                          <td style={{ fontSize: 12.5, color: "var(--ink-secondary)" }}>
+                            {top ? `${top.name} (${formatCurrency(top.amount, true)})` : "—"}
+                          </td>
+                          <td>
+                            <CopyLinkButton
+                              path={`/d/${d.slug}`}
+                              variant="icon"
+                              ariaLabel={`Copy shareable link for ${d.name}`}
+                            />
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
 
         {tab === "committees" && (
           <div>
@@ -574,8 +1042,8 @@ export default function App() {
                   candidates. Every politician listed below directly accepted contributions from{" "}
                   <strong>Anthropic PBC Political Action Committee</strong> (funded by voluntary
                   Anthropic employee contributions) to their principal campaign committee or
-                  affiliated leadership PAC. Click any politician to inspect itemized FEC filing
-                  PDFs.
+                  affiliated leadership PAC. Use <strong>Copy link</strong> on any card to share a
+                  direct permalink (<code>ownedbyanthropic.com/p/…</code>).
                 </div>
               </div>
             )}
@@ -591,8 +1059,15 @@ export default function App() {
                   These FEC Schedule A disclosures reflect personal donations from individuals who
                   listed <strong>Anthropic</strong> as their employer. Per FEC rules, employer names
                   are collected solely for donor identification and do not represent corporate
-                  spending by Anthropic PBC. Contributions to AnthroPAC itself are excluded here to
-                  prevent double-counting.
+                  spending by Anthropic PBC. Want to see which individual Anthropic employees spent
+                  the most? Open the{" "}
+                  <button
+                    type="button"
+                    className="inline-pol-btn"
+                    onClick={() => handleTabChange("donors")}
+                  >
+                    Top Employee Donors tab →
+                  </button>
                 </div>
               </div>
             )}
@@ -737,11 +1212,18 @@ export default function App() {
                   const barPct = Math.max(4, Math.min(100, (amount / maxTabAmount) * 100));
 
                   return (
-                    <button
+                    <article
                       key={p.id}
-                      type="button"
+                      role="button"
+                      tabIndex={0}
                       className="pol-card"
-                      onClick={() => openDossier(p)}
+                      onClick={() => openPolDossier(p)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          openPolDossier(p);
+                        }
+                      }}
                     >
                       <div className="pol-card-top">
                         <Portrait src={p.photoUrl} name={p.name} size="card" rank={rank} />
@@ -795,16 +1277,23 @@ export default function App() {
                                     : `Latest FEC filing: ${formatDate(p.latestDate)}`}
                             </div>
                           </div>
-                          <span className="inspect-cue">
-                            Filings
-                            <ArrowUpRight size={14} />
-                          </span>
+                          <div className="card-actions">
+                            <CopyLinkButton
+                              path={`/p/${p.slug}`}
+                              label="Copy link"
+                              ariaLabel={`Copy shareable disclosure link for ${p.name}`}
+                            />
+                            <span className="inspect-cue">
+                              Filings
+                              <ArrowUpRight size={14} />
+                            </span>
+                          </div>
                         </div>
                         <div className="amount-bar" aria-hidden="true">
                           <div className="amount-bar-fill" style={{ width: `${barPct}%` }} />
                         </div>
                       </div>
-                    </button>
+                    </article>
                   );
                 })}
               </div>
@@ -835,6 +1324,7 @@ export default function App() {
                         {tab === "anthropac" ? "Employee Personal" : "AnthroPAC Direct"}
                       </th>
                       <th>Latest Filing</th>
+                      <th>Share</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -842,7 +1332,7 @@ export default function App() {
                       const rank = tabRankMap.get(p.id) || 0;
                       const amt = getTabAmount(p, tab);
                       return (
-                        <tr key={p.id} onClick={() => openDossier(p)}>
+                        <tr key={p.id} onClick={() => openPolDossier(p)}>
                           <td className="mono" style={{ color: "var(--ink-muted)", fontWeight: 600 }}>
                             #{rank}
                           </td>
@@ -891,6 +1381,13 @@ export default function App() {
                           <td className="mono" style={{ fontSize: 12.5, color: "var(--ink-muted)" }}>
                             {formatDate(p.latestDate)}
                           </td>
+                          <td>
+                            <CopyLinkButton
+                              path={`/p/${p.slug}`}
+                              variant="icon"
+                              ariaLabel={`Copy shareable disclosure link for ${p.name}`}
+                            />
+                          </td>
                         </tr>
                       );
                     })}
@@ -926,7 +1423,10 @@ export default function App() {
               JSON Dataset
             </a>
             <a href="/data/anthropac-direct.csv" download>
-              CSV Export
+              AnthroPAC CSV
+            </a>
+            <a href="/data/top-employee-donors.csv" download>
+              Employee Donors CSV
             </a>
             <button
               type="button"
@@ -951,6 +1451,12 @@ export default function App() {
         politician={selectedPol}
         initialChannel={dossierChannel}
         onClose={closeDossier}
+      />
+
+      <DonorDossier
+        donor={selectedDonor}
+        onClose={closeDossier}
+        onSelectPoliticianBySlug={handleSelectPoliticianBySlug}
       />
     </>
   );

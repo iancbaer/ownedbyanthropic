@@ -106,7 +106,12 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
             committees that split receipts across multiple committees, and
             individual donations into AnthroPAC itself (which are already
             tracked when AnthroPAC disburses funds). Individual employee giving
-            represents personal speech, not corporate funds.
+            represents personal speech, not corporate funds. The separate{" "}
+            <strong>Top Employee Donors</strong> tab aggregates each individual
+            employee&apos;s full federal giving across candidates, super PACs,
+            party/joint fundraising committees, and AnthroPAC (deduplicated by
+            FEC <span className="mono">SUB_ID</span> and normalized for minor
+            filing name variations).
           </p>
         </section>
 
@@ -206,7 +211,11 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
             </a>
             <a className="btn" href="/data/employee-giving.csv" download>
               <Download size={14} />
-              Employee Giving (CSV)
+              Employee Giving by Candidate (CSV)
+            </a>
+            <a className="btn" href="/data/top-employee-donors.csv" download>
+              <Download size={14} />
+              Top Employee Donors (CSV)
             </a>
             <a className="btn" href="/data/superpac-ies.csv" download>
               <Download size={14} />
