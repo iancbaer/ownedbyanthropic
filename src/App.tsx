@@ -983,6 +983,7 @@ export default function App() {
                 <strong>{formatCurrency(s.anthropacPartyCaucusTotal)}</strong> to{" "}
                 {s.anthropacPartyCaucusCount} national party committees and congressional caucus
                 PACs (including equal $15,000 contributions to DCCC, DSCC, NRCC, and NRSC).
+                {" "}<a href="/committee-report" referrerPolicy="no-referrer" style={{textDecoration:"underline"}}>View the party spending breakdown →</a>
               </div>
             </div>
 
@@ -1506,6 +1507,8 @@ export default function App() {
             this registry.
           </div>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontFamily: "var(--font-mono)", fontSize: 12 }}>
+            <a href="/committee-report" referrerPolicy="no-referrer">Committee report</a>
+            <a href="/committee-report?privacy=1#privacy" referrerPolicy="no-referrer">Privacy</a>
             <a href="/data/disclosures.json" download>
               JSON Dataset
             </a>

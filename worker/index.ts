@@ -1,3 +1,4 @@
+import { committeeReport } from "./report";
 interface SharePolitician {
   name: string;
   party: string;
@@ -167,6 +168,8 @@ export default {
       url.hostname = "ownedbyanthropic.com";
       return Response.redirect(url.toString(), 301);
     }
+
+    if (url.pathname === "/committee-report") return committeeReport(request, env);
 
     if (url.pathname === "/api/health") {
       console.log(
