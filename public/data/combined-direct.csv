@@ -19,11 +19,11 @@ Rank,Name,Party,Chamber,State,District,Combined_Direct_USD,AnthroPAC_Direct_USD,
 18,Mike Rogers,REP,H,AL,03,41500.00,6500.00,35000.00,9,R000575,H2AL03032,https://ownedbyanthropic.com/p/mike-rogers
 19,Brad Lander,DEM,H,NY,10,39300.00,0.00,39300.00,12,,H6NY10176,https://ownedbyanthropic.com/p/brad-lander
 20,Jay Obernolte,REP,H,CA,23,39286.00,3500.00,35786.00,6,O000019,H0CA08135,https://ownedbyanthropic.com/p/jay-obernolte
-21,Lisa Blunt Rochester,DEM,S,DE,,38500.00,3500.00,35000.00,5,B001303,S4DE00060,https://ownedbyanthropic.com/p/lisa-blunt-rochester
-22,Joshua Turek,DEM,S,IA,,38500.00,0.00,38500.00,11,,S6IA00298,https://ownedbyanthropic.com/p/joshua-turek
-23,Tom Cotton,REP,S,AR,,37500.00,2500.00,35000.00,10,C001095,S4AR00103,https://ownedbyanthropic.com/p/tom-cotton
-24,James Talarico,DEM,S,TX,,36000.00,0.00,36000.00,12,,S6TX00479,https://ownedbyanthropic.com/p/james-talarico
-25,Brett Guthrie,REP,H,KY,02,35500.00,3500.00,32000.00,8,G000558,H8KY02031,https://ownedbyanthropic.com/p/brett-guthrie
+21,Joshua Turek,DEM,S,IA,,38500.00,0.00,38500.00,11,,S6IA00298,https://ownedbyanthropic.com/p/joshua-turek
+22,Tom Cotton,REP,S,AR,,37500.00,2500.00,35000.00,10,C001095,S4AR00103,https://ownedbyanthropic.com/p/tom-cotton
+23,James Talarico,DEM,S,TX,,36000.00,0.00,36000.00,12,,S6TX00479,https://ownedbyanthropic.com/p/james-talarico
+24,Brett Guthrie,REP,H,KY,02,35500.00,3500.00,32000.00,8,G000558,H8KY02031,https://ownedbyanthropic.com/p/brett-guthrie
+25,Lisa Blunt Rochester,DEM,S,DE,,35000.00,0.00,35000.00,5,B001303,S4DE00060,https://ownedbyanthropic.com/p/lisa-blunt-rochester
 26,Celeste Maloy,REP,H,UT,03,35000.00,0.00,35000.00,10,M001228,H4UT02296,https://ownedbyanthropic.com/p/celeste-maloy
 27,"Donald S. Beyer, Jr.",DEM,H,VA,08,35000.00,0.00,35000.00,4,B001292,H4VA08224,https://ownedbyanthropic.com/p/donald-s-beyer-jr
 28,Raja Krishnamoorthi,DEM,S,IL,,35000.00,0.00,35000.00,5,K000391,S6IL00482,https://ownedbyanthropic.com/p/raja-krishnamoorthi
@@ -48,13 +48,13 @@ Rank,Name,Party,Chamber,State,District,Combined_Direct_USD,AnthroPAC_Direct_USD,
 47,Roger F. Wicker,REP,S,MS,,22000.00,0.00,22000.00,4,W000437,S8MS00196,https://ownedbyanthropic.com/p/roger-f-wicker
 48,Rebecca Cooke,DEM,H,WI,03,21512.00,0.00,21512.00,7,,H4WI03169,https://ownedbyanthropic.com/p/rebecca-cooke
 49,Pramila Jayapal,DEM,H,WA,07,21500.00,0.00,21500.00,4,J000298,H6WA07458,https://ownedbyanthropic.com/p/pramila-jayapal
-50,Gabe Vasquez,DEM,H,NM,02,21250.00,1250.00,20000.00,6,V000136,H2NM02191,https://ownedbyanthropic.com/p/gabe-vasquez
-51,Abdul El-Sayed,DEM,S,MI,,21250.00,0.00,21250.00,4,,S6MI00418,https://ownedbyanthropic.com/p/abdul-el-sayed
-52,Dan Sullivan,REP,S,AK,,21000.00,0.00,21000.00,3,S001198,S4AK00214,https://ownedbyanthropic.com/p/dan-sullivan
-53,Jennifer L. McClellan,DEM,H,VA,04,21000.00,0.00,21000.00,6,M001227,H4VA04066,https://ownedbyanthropic.com/p/jennifer-l-mcclellan
-54,John W. Hickenlooper,DEM,S,CO,,21000.00,0.00,21000.00,3,H000273,S0CO00575,https://ownedbyanthropic.com/p/john-w-hickenlooper
-55,Mary Sattler Peltola,DEM,S,AK,,21000.00,0.00,21000.00,4,P000619,S6AK00276,https://ownedbyanthropic.com/p/mary-sattler-peltola
-56,Patrick Roath,DEM,H,MA,08,21000.00,0.00,21000.00,3,,H6MA08307,https://ownedbyanthropic.com/p/patrick-roath
+50,Abdul El-Sayed,DEM,S,MI,,21250.00,0.00,21250.00,4,,S6MI00418,https://ownedbyanthropic.com/p/abdul-el-sayed
+51,Dan Sullivan,REP,S,AK,,21000.00,0.00,21000.00,3,S001198,S4AK00214,https://ownedbyanthropic.com/p/dan-sullivan
+52,Jennifer L. McClellan,DEM,H,VA,04,21000.00,0.00,21000.00,6,M001227,H4VA04066,https://ownedbyanthropic.com/p/jennifer-l-mcclellan
+53,John W. Hickenlooper,DEM,S,CO,,21000.00,0.00,21000.00,3,H000273,S0CO00575,https://ownedbyanthropic.com/p/john-w-hickenlooper
+54,Mary Sattler Peltola,DEM,S,AK,,21000.00,0.00,21000.00,4,P000619,S6AK00276,https://ownedbyanthropic.com/p/mary-sattler-peltola
+55,Patrick Roath,DEM,H,MA,08,21000.00,0.00,21000.00,3,,H6MA08307,https://ownedbyanthropic.com/p/patrick-roath
+56,Gabe Vasquez,DEM,H,NM,02,20000.00,0.00,20000.00,6,V000136,H2NM02191,https://ownedbyanthropic.com/p/gabe-vasquez
 57,Nathaniel Moran,REP,H,TX,01,20000.00,2500.00,17500.00,5,M001224,H2TX01112,https://ownedbyanthropic.com/p/nathaniel-moran
 58,Darren Soto,DEM,H,FL,09,20000.00,0.00,20000.00,6,S001200,H6FL09179,https://ownedbyanthropic.com/p/darren-soto
 59,Kristen McDonald Rivet,DEM,H,MI,08,19500.00,1500.00,18000.00,6,M001237,H4MI08218,https://ownedbyanthropic.com/p/kristen-mcdonald-rivet
@@ -96,18 +96,18 @@ Rank,Name,Party,Chamber,State,District,Combined_Direct_USD,AnthroPAC_Direct_USD,
 95,Jim Banks,REP,S,IN,,9500.00,2500.00,7000.00,1,B001299,S4IN00196,https://ownedbyanthropic.com/p/jim-banks
 96,Christina Hines,DEM,H,MI,10,9012.00,0.00,9012.00,4,,H6MI10276,https://ownedbyanthropic.com/p/christina-hines
 97,James E. Risch,REP,S,ID,,8500.00,5000.00,3500.00,1,R000584,S8ID00092,https://ownedbyanthropic.com/p/james-e-risch
-98,Jamie Ager,DEM,H,NC,11,8234.00,0.00,8234.00,4,,H6NC11248,https://ownedbyanthropic.com/p/jamie-ager
-99,Brian Poindexter,DEM,H,OH,07,8123.00,0.00,8123.00,4,,H6OH07168,https://ownedbyanthropic.com/p/brian-poindexter
-100,"Eric A. ""Rick"" Crawford",REP,H,AR,01,8000.00,1000.00,7000.00,1,C001087,H0AR01083,https://ownedbyanthropic.com/p/eric-a-rick-crawford
-101,Kevin Cramer,REP,S,ND,,8000.00,1000.00,7000.00,1,C001096,S8ND00120,https://ownedbyanthropic.com/p/kevin-cramer
-102,Bill Hill,IND,H,AK,00,8000.00,0.00,8000.00,3,,H6AK01092,https://ownedbyanthropic.com/p/bill-hill
-103,Sherrod Brown,DEM,S,OH,,8000.00,0.00,8000.00,3,B000944,S6OH00163,https://ownedbyanthropic.com/p/sherrod-brown
-104,Sarah Trone Garriott,DEM,H,IA,03,7623.00,0.00,7623.00,4,,H6IA03268,https://ownedbyanthropic.com/p/sarah-trone-garriott
-105,Marni Von Wilpert,DEM,H,CA,48,7512.00,0.00,7512.00,3,,H6CA48310,https://ownedbyanthropic.com/p/marni-von-wilpert
-106,Matt Dunlap,DEM,H,ME,02,7512.00,0.00,7512.00,3,,H6ME02171,https://ownedbyanthropic.com/p/matt-dunlap
-107,Aisha Wahab,DEM,H,CA,14,7500.00,0.00,7500.00,2,W000832,H0CA15213,https://ownedbyanthropic.com/p/aisha-wahab
-108,Eric Jones,DEM,H,CA,04,7500.00,0.00,7500.00,2,,H6CA04222,https://ownedbyanthropic.com/p/eric-jones
-109,Henry Cuellar,DEM,H,TX,28,7250.00,1250.00,6000.00,2,C001063,H2TX23082,https://ownedbyanthropic.com/p/henry-cuellar
+98,Henry Cuellar,DEM,H,TX,28,8500.00,2500.00,6000.00,2,C001063,H2TX23082,https://ownedbyanthropic.com/p/henry-cuellar
+99,Jamie Ager,DEM,H,NC,11,8234.00,0.00,8234.00,4,,H6NC11248,https://ownedbyanthropic.com/p/jamie-ager
+100,Brian Poindexter,DEM,H,OH,07,8123.00,0.00,8123.00,4,,H6OH07168,https://ownedbyanthropic.com/p/brian-poindexter
+101,"Eric A. ""Rick"" Crawford",REP,H,AR,01,8000.00,1000.00,7000.00,1,C001087,H0AR01083,https://ownedbyanthropic.com/p/eric-a-rick-crawford
+102,Kevin Cramer,REP,S,ND,,8000.00,1000.00,7000.00,1,C001096,S8ND00120,https://ownedbyanthropic.com/p/kevin-cramer
+103,Bill Hill,IND,H,AK,00,8000.00,0.00,8000.00,3,,H6AK01092,https://ownedbyanthropic.com/p/bill-hill
+104,Sherrod Brown,DEM,S,OH,,8000.00,0.00,8000.00,3,B000944,S6OH00163,https://ownedbyanthropic.com/p/sherrod-brown
+105,Sarah Trone Garriott,DEM,H,IA,03,7623.00,0.00,7623.00,4,,H6IA03268,https://ownedbyanthropic.com/p/sarah-trone-garriott
+106,Marni Von Wilpert,DEM,H,CA,48,7512.00,0.00,7512.00,3,,H6CA48310,https://ownedbyanthropic.com/p/marni-von-wilpert
+107,Matt Dunlap,DEM,H,ME,02,7512.00,0.00,7512.00,3,,H6ME02171,https://ownedbyanthropic.com/p/matt-dunlap
+108,Aisha Wahab,DEM,H,CA,14,7500.00,0.00,7500.00,2,W000832,H0CA15213,https://ownedbyanthropic.com/p/aisha-wahab
+109,Eric Jones,DEM,H,CA,04,7500.00,0.00,7500.00,2,,H6CA04222,https://ownedbyanthropic.com/p/eric-jones
 110,Jake Auchincloss,DEM,H,MA,04,7250.00,0.00,7250.00,2,A000148,H0MA04192,https://ownedbyanthropic.com/p/jake-auchincloss
 111,Greg Landsman,DEM,H,OH,01,7111.00,0.00,7111.00,3,L000601,H2OH01194,https://ownedbyanthropic.com/p/greg-landsman
 112,Ashley Moody,REP,S,FL,,7000.00,2000.00,5000.00,1,M001244,S6FL00640,https://ownedbyanthropic.com/p/ashley-moody
@@ -145,11 +145,11 @@ Rank,Name,Party,Chamber,State,District,Combined_Direct_USD,AnthroPAC_Direct_USD,
 144,Paige Cognetti,DEM,H,PA,08,4012.00,0.00,4012.00,2,,H6PA08293,https://ownedbyanthropic.com/p/paige-cognetti
 145,Scott Taylor,DEM,H,VA,01,4012.00,0.00,4012.00,2,T000477,H6VA01299,https://ownedbyanthropic.com/p/scott-taylor
 146,Zach Dembo,DEM,H,KY,06,4012.00,0.00,4012.00,2,,H6KY06184,https://ownedbyanthropic.com/p/zach-dembo
-147,Alex Padilla,DEM,S,CA,,3500.00,3500.00,0.00,0,P000145,S2CA00955,https://ownedbyanthropic.com/p/alex-padilla
-148,Bernie Moreno,REP,S,OH,,3500.00,3500.00,0.00,0,M001242,S4OH00192,https://ownedbyanthropic.com/p/bernie-moreno
-149,Charles E. Schumer,DEM,S,NY,,3500.00,3500.00,0.00,0,S000148,S8NY00082,https://ownedbyanthropic.com/p/charles-e-schumer
-150,Gus M. Bilirakis,REP,H,FL,12,3500.00,3500.00,0.00,0,B001257,H6FL09070,https://ownedbyanthropic.com/p/gus-m-bilirakis
-151,Katherine M. Clark,DEM,H,MA,05,3500.00,3500.00,0.00,0,C001101,H4MA05084,https://ownedbyanthropic.com/p/katherine-m-clark
+147,Susie Lee,DEM,H,NV,03,3750.00,1250.00,2500.00,1,L000590,H6NV04020,https://ownedbyanthropic.com/p/susie-lee
+148,Alex Padilla,DEM,S,CA,,3500.00,3500.00,0.00,0,P000145,S2CA00955,https://ownedbyanthropic.com/p/alex-padilla
+149,Bernie Moreno,REP,S,OH,,3500.00,3500.00,0.00,0,M001242,S4OH00192,https://ownedbyanthropic.com/p/bernie-moreno
+150,Charles E. Schumer,DEM,S,NY,,3500.00,3500.00,0.00,0,S000148,S8NY00082,https://ownedbyanthropic.com/p/charles-e-schumer
+151,Gus M. Bilirakis,REP,H,FL,12,3500.00,3500.00,0.00,0,B001257,H6FL09070,https://ownedbyanthropic.com/p/gus-m-bilirakis
 152,Katie Boyd Britt,REP,S,AL,,3500.00,3500.00,0.00,0,B001319,S2AL00145,https://ownedbyanthropic.com/p/katie-boyd-britt
 153,Lori Trahan,DEM,H,MA,03,3500.00,3500.00,0.00,0,T000482,H8MA03106,https://ownedbyanthropic.com/p/lori-trahan
 154,Maria Cantwell,DEM,S,WA,,3500.00,3500.00,0.00,0,C000127,S8WA00194,https://ownedbyanthropic.com/p/maria-cantwell
@@ -207,45 +207,44 @@ Rank,Name,Party,Chamber,State,District,Combined_Direct_USD,AnthroPAC_Direct_USD,
 206,Laura Gillen,DEM,H,NY,04,2500.00,0.00,2500.00,1,G000602,H2NY04244,https://ownedbyanthropic.com/p/laura-gillen
 207,Marie Gluesenkamp Perez,DEM,H,WA,03,2500.00,0.00,2500.00,1,G000600,H2WA03217,https://ownedbyanthropic.com/p/marie-gluesenkamp-perez
 208,Mike Kennedy,REP,H,UT,04,2500.00,0.00,2500.00,1,K000403,H4UT03260,https://ownedbyanthropic.com/p/mike-kennedy
-209,Susie Lee,DEM,H,NV,03,2500.00,0.00,2500.00,1,L000590,H6NV04020,https://ownedbyanthropic.com/p/susie-lee
-210,Tammy Baldwin,DEM,S,WI,,2500.00,0.00,2500.00,1,B001230,S2WI00219,https://ownedbyanthropic.com/p/tammy-baldwin
-211,Pete Ricketts,REP,S,NE,,2000.00,2000.00,0.00,0,R000618,S6NE00129,https://ownedbyanthropic.com/p/pete-ricketts
-212,Bill Hagerty,REP,S,TN,,2000.00,2000.00,0.00,0,H000601,S0TN00169,https://ownedbyanthropic.com/p/bill-hagerty
-213,David McCormick,REP,S,PA,,2000.00,2000.00,0.00,0,M001243,S2PA00661,https://ownedbyanthropic.com/p/david-mccormick
-214,Kevin Mullin,DEM,H,CA,15,2000.00,2000.00,0.00,0,M001225,H2CA14162,https://ownedbyanthropic.com/p/kevin-mullin
-215,Zoe Lofgren,DEM,H,CA,18,2000.00,2000.00,0.00,0,L000397,H4CA16049,https://ownedbyanthropic.com/p/zoe-lofgren
-216,Michael Roth,DEM,H,NJ,07,2000.00,0.00,2000.00,1,,H6NJ07235,https://ownedbyanthropic.com/p/michael-roth
-217,Robert Harvie,DEM,H,PA,01,1623.00,0.00,1623.00,2,,H6PA01181,https://ownedbyanthropic.com/p/robert-harvie
-218,Ami Bera,DEM,H,CA,03,1500.00,1500.00,0.00,0,B001287,H0CA03078,https://ownedbyanthropic.com/p/ami-bera
-219,Darin LaHood,REP,H,IL,16,1500.00,1500.00,0.00,0,L000585,H6IL18088,https://ownedbyanthropic.com/p/darin-lahood
-220,J. French Hill,REP,H,AR,02,1500.00,1500.00,0.00,0,H001072,H4AR02141,https://ownedbyanthropic.com/p/j-french-hill
-221,Michael Baumgartner,REP,H,WA,05,1500.00,1500.00,0.00,0,B001322,H4WA05234,https://ownedbyanthropic.com/p/michael-baumgartner
-222,Robert Menendez,DEM,H,NJ,08,1500.00,1500.00,0.00,0,M001226,H2NJ08232,https://ownedbyanthropic.com/p/robert-menendez
-223,Emilia Strong Sykes,DEM,H,OH,13,1500.00,0.00,1500.00,1,S001223,H2OH13264,https://ownedbyanthropic.com/p/emilia-strong-sykes
-224,Nick Pyati,DEM,H,IL,09,1500.00,0.00,1500.00,1,,H6IL09319,https://ownedbyanthropic.com/p/nick-pyati
-225,"Thomas H. Kean, Jr.",REP,H,NJ,07,1500.00,0.00,1500.00,1,K000398,H0NJ07261,https://ownedbyanthropic.com/p/thomas-h-kean-jr
-226,"Herbert C. Conaway, Jr.",DEM,H,NJ,03,1250.00,1250.00,0.00,0,C001136,H4NJ03080,https://ownedbyanthropic.com/p/herbert-c-conaway-jr
-227,Raul Ruiz,DEM,H,CA,25,1250.00,1250.00,0.00,0,R000599,H2CA36439,https://ownedbyanthropic.com/p/raul-ruiz
-228,Kevin Hern,REP,S,OK,,1000.00,1000.00,0.00,0,H001082,S6OK04247,https://ownedbyanthropic.com/p/kevin-hern
-229,Brad Knott,REP,H,NC,13,1000.00,1000.00,0.00,0,K000405,H4NC13116,https://ownedbyanthropic.com/p/brad-knott
-230,Eric Schmitt,REP,S,MO,,1000.00,1000.00,0.00,0,S001227,S2MO00544,https://ownedbyanthropic.com/p/eric-schmitt
-231,Erin Houchin,REP,H,IN,09,1000.00,1000.00,0.00,0,H001093,H6IN09143,https://ownedbyanthropic.com/p/erin-houchin
-232,Julia Letlow,REP,H,LA,05,1000.00,1000.00,0.00,0,L000595,H2LA05126,https://ownedbyanthropic.com/p/julia-letlow
-233,Lance Gooden,REP,H,TX,05,1000.00,1000.00,0.00,0,G000589,H8TX05144,https://ownedbyanthropic.com/p/lance-gooden
-234,Lisa C. McClain,REP,H,MI,09,1000.00,1000.00,0.00,0,M001136,H0MI10287,https://ownedbyanthropic.com/p/lisa-c-mcclain
-235,Rudy Yakym III,REP,H,IN,02,1000.00,1000.00,0.00,0,Y000067,H2IN02295,https://ownedbyanthropic.com/p/rudy-yakym-iii
-236,George Adams,DEM,H,MI,10,1000.00,0.00,1000.00,1,,H6MI10300,https://ownedbyanthropic.com/p/george-adams
-237,Markwayne Mullin,REP,S,OK,,1000.00,0.00,1000.00,2,M001190,S2OK00186,https://ownedbyanthropic.com/p/markwayne-mullin
-238,Taylor Wettach,DEM,H,IA,01,1000.00,0.00,1000.00,1,,H6IA01197,https://ownedbyanthropic.com/p/taylor-wettach
-239,Tricia Pridemore,REP,H,GA,11,516.00,0.00,516.00,1,,H6GA11207,https://ownedbyanthropic.com/p/tricia-pridemore
-240,Kristina Knickerbocker,DEM,H,OH,10,512.00,0.00,512.00,1,,H6OH10121,https://ownedbyanthropic.com/p/kristina-knickerbocker
-241,Robert People,DEM,H,FL,15,512.00,0.00,512.00,1,,H8FL15305,https://ownedbyanthropic.com/p/robert-people
-242,Kimberly Hardy,DEM,H,NC,07,400.00,0.00,400.00,1,,H6NC07196,https://ownedbyanthropic.com/p/kimberly-hardy
-243,Beth Andres-beck,DEM,H,MA,06,250.00,0.00,250.00,1,,H6MA06145,https://ownedbyanthropic.com/p/beth-andres-beck
-244,Cammie Croft,DEM,H,NJ,11,250.00,0.00,250.00,1,,H6NJ11203,https://ownedbyanthropic.com/p/cammie-croft
-245,Chaz Molder,DEM,H,TN,05,250.00,0.00,250.00,1,,H6TN05397,https://ownedbyanthropic.com/p/chaz-molder
-246,J. Luis Correa,DEM,H,CA,46,250.00,0.00,250.00,1,C001110,H6CA46116,https://ownedbyanthropic.com/p/j-luis-correa
-247,Jake Rakov,DEM,H,CA,32,250.00,0.00,250.00,1,,H6CA32173,https://ownedbyanthropic.com/p/jake-rakov
-248,Joseph Cooney,DEM,H,VA,07,250.00,0.00,250.00,1,,H6VA00028,https://ownedbyanthropic.com/p/joseph-cooney
-249,Seth Moulton,DEM,S,MA,,250.00,0.00,250.00,1,M001196,S6MA00296,https://ownedbyanthropic.com/p/seth-moulton
-250,Stefany Shaheen,DEM,H,NH,01,250.00,0.00,250.00,1,,H6NH01321,https://ownedbyanthropic.com/p/stefany-shaheen
+209,Tammy Baldwin,DEM,S,WI,,2500.00,0.00,2500.00,1,B001230,S2WI00219,https://ownedbyanthropic.com/p/tammy-baldwin
+210,Pete Ricketts,REP,S,NE,,2000.00,2000.00,0.00,0,R000618,S6NE00129,https://ownedbyanthropic.com/p/pete-ricketts
+211,Bill Hagerty,REP,S,TN,,2000.00,2000.00,0.00,0,H000601,S0TN00169,https://ownedbyanthropic.com/p/bill-hagerty
+212,David McCormick,REP,S,PA,,2000.00,2000.00,0.00,0,M001243,S2PA00661,https://ownedbyanthropic.com/p/david-mccormick
+213,Kevin Mullin,DEM,H,CA,15,2000.00,2000.00,0.00,0,M001225,H2CA14162,https://ownedbyanthropic.com/p/kevin-mullin
+214,Zoe Lofgren,DEM,H,CA,18,2000.00,2000.00,0.00,0,L000397,H4CA16049,https://ownedbyanthropic.com/p/zoe-lofgren
+215,Michael Roth,DEM,H,NJ,07,2000.00,0.00,2000.00,1,,H6NJ07235,https://ownedbyanthropic.com/p/michael-roth
+216,Robert Harvie,DEM,H,PA,01,1623.00,0.00,1623.00,2,,H6PA01181,https://ownedbyanthropic.com/p/robert-harvie
+217,Ami Bera,DEM,H,CA,03,1500.00,1500.00,0.00,0,B001287,H0CA03078,https://ownedbyanthropic.com/p/ami-bera
+218,Darin LaHood,REP,H,IL,16,1500.00,1500.00,0.00,0,L000585,H6IL18088,https://ownedbyanthropic.com/p/darin-lahood
+219,J. French Hill,REP,H,AR,02,1500.00,1500.00,0.00,0,H001072,H4AR02141,https://ownedbyanthropic.com/p/j-french-hill
+220,Michael Baumgartner,REP,H,WA,05,1500.00,1500.00,0.00,0,B001322,H4WA05234,https://ownedbyanthropic.com/p/michael-baumgartner
+221,Robert Menendez,DEM,H,NJ,08,1500.00,1500.00,0.00,0,M001226,H2NJ08232,https://ownedbyanthropic.com/p/robert-menendez
+222,Emilia Strong Sykes,DEM,H,OH,13,1500.00,0.00,1500.00,1,S001223,H2OH13264,https://ownedbyanthropic.com/p/emilia-strong-sykes
+223,Nick Pyati,DEM,H,IL,09,1500.00,0.00,1500.00,1,,H6IL09319,https://ownedbyanthropic.com/p/nick-pyati
+224,"Thomas H. Kean, Jr.",REP,H,NJ,07,1500.00,0.00,1500.00,1,K000398,H0NJ07261,https://ownedbyanthropic.com/p/thomas-h-kean-jr
+225,"Herbert C. Conaway, Jr.",DEM,H,NJ,03,1250.00,1250.00,0.00,0,C001136,H4NJ03080,https://ownedbyanthropic.com/p/herbert-c-conaway-jr
+226,Raul Ruiz,DEM,H,CA,25,1250.00,1250.00,0.00,0,R000599,H2CA36439,https://ownedbyanthropic.com/p/raul-ruiz
+227,Kevin Hern,REP,S,OK,,1000.00,1000.00,0.00,0,H001082,S6OK04247,https://ownedbyanthropic.com/p/kevin-hern
+228,Brad Knott,REP,H,NC,13,1000.00,1000.00,0.00,0,K000405,H4NC13116,https://ownedbyanthropic.com/p/brad-knott
+229,Eric Schmitt,REP,S,MO,,1000.00,1000.00,0.00,0,S001227,S2MO00544,https://ownedbyanthropic.com/p/eric-schmitt
+230,Erin Houchin,REP,H,IN,09,1000.00,1000.00,0.00,0,H001093,H6IN09143,https://ownedbyanthropic.com/p/erin-houchin
+231,Julia Letlow,REP,H,LA,05,1000.00,1000.00,0.00,0,L000595,H2LA05126,https://ownedbyanthropic.com/p/julia-letlow
+232,Lance Gooden,REP,H,TX,05,1000.00,1000.00,0.00,0,G000589,H8TX05144,https://ownedbyanthropic.com/p/lance-gooden
+233,Lisa C. McClain,REP,H,MI,09,1000.00,1000.00,0.00,0,M001136,H0MI10287,https://ownedbyanthropic.com/p/lisa-c-mcclain
+234,Rudy Yakym III,REP,H,IN,02,1000.00,1000.00,0.00,0,Y000067,H2IN02295,https://ownedbyanthropic.com/p/rudy-yakym-iii
+235,George Adams,DEM,H,MI,10,1000.00,0.00,1000.00,1,,H6MI10300,https://ownedbyanthropic.com/p/george-adams
+236,Markwayne Mullin,REP,S,OK,,1000.00,0.00,1000.00,2,M001190,S2OK00186,https://ownedbyanthropic.com/p/markwayne-mullin
+237,Taylor Wettach,DEM,H,IA,01,1000.00,0.00,1000.00,1,,H6IA01197,https://ownedbyanthropic.com/p/taylor-wettach
+238,Tricia Pridemore,REP,H,GA,11,516.00,0.00,516.00,1,,H6GA11207,https://ownedbyanthropic.com/p/tricia-pridemore
+239,Kristina Knickerbocker,DEM,H,OH,10,512.00,0.00,512.00,1,,H6OH10121,https://ownedbyanthropic.com/p/kristina-knickerbocker
+240,Robert People,DEM,H,FL,15,512.00,0.00,512.00,1,,H8FL15305,https://ownedbyanthropic.com/p/robert-people
+241,Kimberly Hardy,DEM,H,NC,07,400.00,0.00,400.00,1,,H6NC07196,https://ownedbyanthropic.com/p/kimberly-hardy
+242,Beth Andres-beck,DEM,H,MA,06,250.00,0.00,250.00,1,,H6MA06145,https://ownedbyanthropic.com/p/beth-andres-beck
+243,Cammie Croft,DEM,H,NJ,11,250.00,0.00,250.00,1,,H6NJ11203,https://ownedbyanthropic.com/p/cammie-croft
+244,Chaz Molder,DEM,H,TN,05,250.00,0.00,250.00,1,,H6TN05397,https://ownedbyanthropic.com/p/chaz-molder
+245,J. Luis Correa,DEM,H,CA,46,250.00,0.00,250.00,1,C001110,H6CA46116,https://ownedbyanthropic.com/p/j-luis-correa
+246,Jake Rakov,DEM,H,CA,32,250.00,0.00,250.00,1,,H6CA32173,https://ownedbyanthropic.com/p/jake-rakov
+247,Joseph Cooney,DEM,H,VA,07,250.00,0.00,250.00,1,,H6VA00028,https://ownedbyanthropic.com/p/joseph-cooney
+248,Seth Moulton,DEM,S,MA,,250.00,0.00,250.00,1,M001196,S6MA00296,https://ownedbyanthropic.com/p/seth-moulton
+249,Stefany Shaheen,DEM,H,NH,01,250.00,0.00,250.00,1,,H6NH01321,https://ownedbyanthropic.com/p/stefany-shaheen
