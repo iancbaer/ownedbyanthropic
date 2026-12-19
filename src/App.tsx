@@ -105,7 +105,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    fetch("/data/disclosures.json?v=20261210-3")
+    fetch("/data/disclosures.json?v=20261218-1")
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<DisclosureDataset>;
