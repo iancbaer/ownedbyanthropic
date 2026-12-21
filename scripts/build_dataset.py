@@ -12,6 +12,8 @@ import urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
+from reconcile_independent_expenditures import CANDIDATE as RECONCILED_CANDIDATE, reconcile
+
 ROOT = "/home/ian/.gemini/antigravity/scratch/ownedbyanthropic"
 RAW = f"{ROOT}/raw_data"
 FEC = f"{RAW}/fec26"
@@ -690,6 +692,10 @@ for r in ie_csv_rows:
             "fecPdfUrl": f"https://docquery.fec.gov/cgi-bin/fecimg/?{img}" if img else f"https://www.fec.gov/data/committee/{cid}/",
         })
 
+# Source-backed Schedule E reconciliation is applied before summaries and exports.
+if RECONCILED_CANDIDATE in politicians:
+    reconcile(politicians[RECONCILED_CANDIDATE])
+
 # 6. Deduplicate politicians dict (values may share reference if merged by bioguide)
 unique_pols = []
 seen_obj_ids = set()
@@ -867,7 +873,7 @@ dataset = {
             {
                 "id": "C00930503",
                 "name": "Public First",
-                "role": "Super PAC (Funded by Public First Action / Anthropic $40M pledge)",
+                "role": "Super PAC in the Public First network",
                 "fecUrl": "https://www.fec.gov/data/committee/C00930503/",
                 "totalReceipts": 4910655.00,
                 "totalDisbursements": 4694825.78,

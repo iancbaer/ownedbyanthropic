@@ -260,7 +260,7 @@ export function DonorDossier({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      FEC Filing PDF
+                      FEC filing
                       <ExternalLink size={11} />
                     </a>
                   </div>

@@ -92,9 +92,11 @@ export function PoliticianDossier({
             }
             style={{ marginLeft: 8 }}
           >
-            {t.supportOppose === "support"
-              ? "IE Support (Uncoordinated)"
-              : "IE Oppose (Uncoordinated)"}
+            {t.transactionType === "Adjustment"
+              ? "Vendor refund"
+              : t.supportOppose === "support"
+                ? "IE Support (Uncoordinated)"
+                : "IE Oppose (Uncoordinated)"}
           </span>
         </div>
         <div className="txn-sub">
@@ -313,7 +315,7 @@ export function PoliticianDossier({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      FEC Filing PDF
+                      FEC filing
                       <ExternalLink size={11} />
                     </a>
                   </div>

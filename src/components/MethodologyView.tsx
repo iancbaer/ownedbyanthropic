@@ -28,7 +28,7 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
           >
             Federal Election Commission (FEC)
           </a>{" "}
-          2025–2026 bulk disclosure files (refreshed {meta.fecBulkDate}). We do
+          2025–2026 bulk disclosure files (baseline {meta.fecBulkDate}) and linked original filings. Coverage varies by filing and committee. We do
           not editorialize, score, or conflate legally distinct spending
           channels.
         </div>
@@ -118,17 +118,14 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
         <section className="method-card">
           <h3>4. Public First Super PAC Network (Schedule E)</h3>
           <p>
-            During 2026, Anthropic PBC publicly committed{" "}
-            <strong>$40 million</strong> to{" "}
-            <strong>Public First Action</strong>, a 501(c)(4) advocacy
-            organization whose affiliated super PAC network —{" "}
-            <strong>Public First</strong> (<span className="mono">C00930503</span>),{" "}
-            <strong>Jobs and Democracy PAC</strong> (
-            <span className="mono">C00928374</span>), and{" "}
-            <strong>Defending Our Values PAC</strong> (
-            <span className="mono">C00928390</span>) — made over{" "}
-            {formatCurrency(meta.summary.superPacCombinedTotal, true)} in
-            independent expenditures.
+            This dataset shows {formatCurrency(meta.summary.superPacCombinedTotal, true)} in net independent expenditures from{" "}
+            <strong>Jobs and Democracy PAC</strong> (<span className="mono">C00928374</span>) and{" "}
+            <strong>Defending Our Values PAC</strong> (<span className="mono">C00928390</span>).
+            Anthropic says its $40 million in gifts to Public First Action were{" "}
+            <a href="https://www.anthropic.com/news/donation-public-first-action" target="_blank" rel="noopener noreferrer">
+              restricted to public education and policy work
+            </a>.
+            The disclosed PAC expenditures do not establish that Anthropic funded any listed expenditure.
           </p>
           <p>
             <strong>Critical Legal Distinction:</strong> Independent
@@ -137,7 +134,7 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
             a politician. We separate Support (<span className="mono">24E</span>)
             from Opposition (<span className="mono">24A</span>) spending and
             reconcile Form 3X Schedule E with amended Form 24 24/48-hour notices
-            (excluding superseded filings and $0 cancellations).
+            and document verified vendor refunds where the underlying filings establish them.
           </p>
         </section>
       </div>

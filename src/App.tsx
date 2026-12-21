@@ -105,7 +105,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    fetch("/data/disclosures.json?v=20261218-1")
+    fetch("/data/disclosures.json?v=20261221-1")
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<DisclosureDataset>;
@@ -427,11 +427,10 @@ export default function App() {
                 </div>
               </div>
               <p className="brand-subtitle">
-                An independent, primary-source reference tracking every U.S. politician, federal
-                committee, and top Anthropic employee donor disclosed in official{" "}
-                <strong>Federal Election Commission (FEC)</strong> filings tied to{" "}
-                <strong>AnthroPAC (C00946111)</strong>, personal employee political spending, and
-                the Anthropic-backed <strong>Public First</strong> super PAC network.
+                An independent registry of <strong>Federal Election Commission (FEC)</strong> records:
+                contributions by <strong>AnthroPAC (C00946111)</strong>, personal contributions from
+                donors who list Anthropic as their employer, and separate independent expenditures by
+                PACs in the <strong>Public First</strong> network.
               </p>
             </div>
 
@@ -1113,8 +1112,7 @@ export default function App() {
                   Schedule E filings show independent spending supporting or opposing federal
                   candidates by <strong>Jobs and Democracy PAC (C00928374)</strong> and{" "}
                   <strong>Defending Our Values PAC (C00928390)</strong>, part of the{" "}
-                  <strong>Public First Action</strong> network to which Anthropic PBC committed $40
-                  million in 2026.
+                  <strong>Public First Action</strong> network. These filings do not establish that Anthropic funded any listed expenditure.
                 </div>
               </div>
             )}

@@ -1,6 +1,6 @@
 # Owned by Anthropic (`ownedbyanthropic.com`)
 
-An independent, primary-source public disclosure registry tracking federal campaign finance filings linked to **Anthropic PBC**, its connected corporate PAC (**AnthroPAC**, FEC ID `C00946111`), individual Anthropic employees, and the Anthropic-backed **Public First** super PAC network during the **2025–2026** federal election cycle.
+An independent, primary-source public disclosure registry tracking federal campaign finance filings linked to **Anthropic PBC**, its connected corporate PAC (**AnthroPAC**, FEC ID `C00946111`), individual Anthropic employees, and the **Public First** super PAC network during the **2025–2026** federal election cycle.
 
 ## Disclosure Channels Tracked
 
@@ -10,7 +10,7 @@ Every legally distinct channel is reconciled and presented separately to preserv
 2. **Party & Caucus Committees** — AnthroPAC contributions to national party committees (`DCCC`, `DSCC`, `NRCC`, `NRSC`) and congressional caucus PACs, reconciling 100% of AnthroPAC's disbursements.
 3. **Individual Employee & Executive Giving** — FEC Schedule A itemized personal contributions to principal/authorized federal candidate committees from donors listing Anthropic as their employer (strictly excluding unrelated `"Philanthropic"` employers, memo duplicates, conduit pass-throughs, and transfers to AnthroPAC itself).
 4. **Top Employee Donors (`/d/<slug>`)** — Deduplicated directory of every individual Anthropic employee and executive who made disclosed federal political contributions across candidate campaigns, super PACs, party/joint fundraising committees, and AnthroPAC.
-5. **Public First Super PAC Network Independent Expenditures** — Uncoordinated FEC Schedule E spending (split into Support vs. Oppose) by *Jobs and Democracy PAC* (`C00928374`) and *Defending Our Values PAC* (`C00928390`), part of the *Public First Action* network.
+5. **Public First Super PAC Network Independent Expenditures** — Uncoordinated FEC Schedule E spending (split into Support vs. Oppose) by *Jobs and Democracy PAC* (`C00928374`) and *Defending Our Values PAC* (`C00928390`), part of the *Public First Action* network. These records identify the spending committee, not the source of the dollars for any particular expenditure. Anthropic says its gifts to Public First Action were restricted to education and policy work.
 
 ## Shareable Permalinks
 
@@ -40,3 +40,25 @@ python3 scripts/build_dataset.py
 ## Disclaimer
 
 `ownedbyanthropic.com` is an independent public-interest disclosure database. It is not affiliated with Anthropic PBC, the Federal Election Commission, or any candidate or political committee.
+
+## December 21 filing reconciliation
+
+The targeted reconciliation reviewed current recipient filings for selected
+candidate contributions and matched those rows against the previous snapshot.
+Only non-memo receipts with Anthropic reported in the employer field were
+added. Duplicate rapid notices and joint-fundraising memo allocations were
+not added. This is not a full refresh of every committee or the base bulk date.
+
+For Brian Poindexter, the dataset preserves the originally reported Schedule E
+entry and an explicitly labeled vendor-refund offset. See
+[amended filing 2056808](https://docquery.fec.gov/dcdev/posted/2056808.fec)
+and [Form 99, item 3](https://docquery.fec.gov/dcdev/posted/2004402.fec).
+This was independent spending by Jobs and Democracy PAC, not money the
+campaign received.
+
+The selected employee receipt manifest carries the filing number, physical
+line, and filed transaction ID. After any later bulk build, review the
+manifest against the latest amendments and use
+`python3 scripts/add_verified_employee_receipts.py public/data` to replay
+still-applicable rows. The replay checks both the politician and donor
+records before adding a receipt.
