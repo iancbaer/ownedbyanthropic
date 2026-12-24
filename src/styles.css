@@ -1504,3 +1504,9 @@ select {
     grid-template-columns: 1fr;
   }
 }
+
+.linked-ie-card {font-size: 12px; padding: 8px 0; color: var(--ink-secondary); line-height:1.6;}
+.linked-ie-card small {color:var(--ink-muted);}
+
+/* Allow the longer comparison strip to wrap on narrow displays. */
+.split-heading {white-space: normal; min-width: 0; max-width: 100%; overflow-wrap: anywhere;}

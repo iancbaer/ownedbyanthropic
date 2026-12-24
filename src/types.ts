@@ -6,11 +6,12 @@ export type TabKey =
   | "donors"
   | "superpac"
   | "committees"
+  | "california"
   | "methodology";
 export type ViewMode = "grid" | "table";
 
 export interface Transaction {
-  channel: "anthropac" | "employee" | "openai_employee" | "superpac";
+  channel: "anthropac" | "employee" | "openai_employee" | "superpac" | "linked_ie" | "broad_ie";
   subChannel: string;
   supportOppose?: "support" | "oppose";
   date: string;
@@ -53,6 +54,10 @@ export interface Politician {
   openaiDirect?: number;
   openaiEmployeeDonorCount?: number;
   employeeDonorCount: number;
+  linkedPacSupport?: number;
+  linkedPacOppose?: number;
+  broadPacSupport?: number;
+  broadPacOppose?: number;
   superPacSupport: number;
   superPacOppose: number;
   directCombined: number;
@@ -167,6 +172,7 @@ export interface DisclosureDataset {
     anthropacCoverage: string;
     committees: CommitteeMeta[];
     summary: SummaryStats;
+    linkedPACs?: {sourceDate:string;candidatesCount:number;directCount:number;relatedIECount:number;broaderIECount:number};
     openai?: {
       retrievedAt: string;
       maxReceiptDate: string;

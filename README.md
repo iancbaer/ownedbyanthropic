@@ -102,3 +102,37 @@ registry. Raw responses containing addresses must remain outside git.
 non-memo Schedule E snapshot from itpas2.txt and cn.txt. Verify source/date,
 candidate identity, deduplication, totals and individual filing links before
 publishing.
+
+## December 23 expansion: candidate-level outside spending and California
+
+All Politicians includes the federal candidates with selected direct receipts
+or independent spending support/opposition. Direct campaign receipt totals
+are unchanged. Public First network fields remain separate from OpenAI-linked
+AI PAC and MAGA Inc. fields. The latter is a broader executive-donor connection,
+not an AI organization or proof of funding by OpenAI. The four committees'
+December 23 FEC independent expenditure notice CSV snapshot excludes
+superseded filings and is never added to regular-report rows. Think Big,
+American Mission and MAGA Inc. align to their Nov. 23 FEC committee summary
+independent-expenditure amounts; Guardrails Alliance notice itemization
+($3,627,390) is partial against the $3,635,305.44 summary. No expenditure
+is attributed to a specific funding donor. Candidate ID exceptions are
+explicitly documented in the build script and retain the reported ID.
+
+For California, Power Search exports (as of Dec. 10, 2026) for ANTHROPIC and
+OPENAI, cycle 2025–2026, are conservatively grouped by identical donor,
+recipient committee, date and amount because no filing transaction ID is
+exported. Keep state company cash and employer-reported personal receipts
+separate from federal figures and ballot/party committee receipts. Source:
+California Secretary of State Power Search and recipient committee records.
+Identical signatures can represent separate gifts; selected totals are not
+an audited comprehensive total.
+
+Rebuild sequence after the original Anthropic reconciliation:
+1. `python3 scripts/add_openai_receipts.py public/data` (existing receipt snapshot).
+2. `python3 scripts/build_linked_pac_notices.py <raw_dir> <source_date>` (if refreshing the notice snapshot; uses ie.csv, cn.txt and congressional data).
+3. `python3 scripts/add_linked_pac_disclosures.py` (replay the notice snapshot).
+4. `python3 scripts/build_california_receipts.py <raw_dir>` (if refreshing the state export; raw ca-Anthropic.csv and ca-OpenAI.csv files remain outside git).
+
+The former regular-report-only `build_openai_network_ie.py` is superseded for
+the public OpenAI-related PAC view; never add its rows to the replacement
+notice data.

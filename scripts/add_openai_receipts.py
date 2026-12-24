@@ -19,9 +19,10 @@ def dollars(c):return c/100
 def name_key(n):return " ".join(sorted(re.findall(r"[a-z0-9]+",n.lower())))
 
 # Strip prior additions for an idempotent replay.
-pols=[p for p in data["politicians"] if not p.get("openaiOnly")]
+pols=[p for p in data["politicians"] if not p.get("openaiOnly") and not p.get("linkedIEOnly")]
 for p in pols:
-    p["transactions"]=[t for t in p["transactions"] if t["channel"]!="openai_employee"]
+    p["transactions"]=[t for t in p["transactions"] if t["channel"] not in ("openai_employee","linked_ie","broad_ie")]
+    for k in ("linkedPacSupport","linkedPacOppose","broadPacSupport","broadPacOppose"): p.pop(k,None)
     p["openaiDirect"]=0
     p["openaiEmployeeDonorCount"]=0
     p["latestDate"]=max((t["date"] for t in p["transactions"]),default="")
