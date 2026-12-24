@@ -12,7 +12,7 @@ import { CopyLinkButton } from "./CopyLinkButton";
 
 interface PoliticianDossierProps {
   politician: Politician | null;
-  initialChannel?: "all" | "anthropac" | "employee" | "superpac";
+  initialChannel?: "all" | "anthropac" | "employee" | "openai_employee" | "superpac";
   onClose: () => void;
 }
 
@@ -22,7 +22,7 @@ export function PoliticianDossier({
   onClose,
 }: PoliticianDossierProps) {
   const [channelFilter, setChannelFilter] = useState<
-    "all" | "anthropac" | "employee" | "superpac"
+    "all" | "anthropac" | "employee" | "openai_employee" | "superpac"
   >(initialChannel);
 
   useEffect(() => {
@@ -65,13 +65,13 @@ export function PoliticianDossier({
         </>
       );
     }
-    if (t.channel === "employee") {
+    if (t.channel === "employee" || t.channel === "openai_employee") {
       return (
         <>
           <div className="txn-title">
             {t.donorName || "Individual Donor"}
             <span className="mini-pill" style={{ marginLeft: 8 }}>
-              Personal Contribution
+              {t.channel === "openai_employee" ? "OpenAI personal contribution" : "Anthropic personal contribution"}
             </span>
           </div>
           <div className="txn-sub">
@@ -172,15 +172,15 @@ export function PoliticianDossier({
                 className="dossier-metric-val"
                 style={{
                   color:
-                    politician.directCombined > 0
+                    politician.directCombined + (politician.openaiDirect ?? 0) > 0
                       ? "var(--accent)"
                       : "var(--ink-muted)",
                 }}
               >
-                {formatCurrency(politician.directCombined)}
+                {formatCurrency(politician.directCombined + (politician.openaiDirect ?? 0))}
               </div>
               <div className="dossier-metric-note">
-                AnthroPAC + Employee personal total
+                AnthroPAC + Anthropic and OpenAI personal receipts
               </div>
             </div>
 
@@ -196,7 +196,7 @@ export function PoliticianDossier({
             </div>
 
             <div className="dossier-metric">
-              <div className="dossier-metric-label">Employee Personal</div>
+              <div className="dossier-metric-label">Anthropic Personal</div>
               <div className="dossier-metric-val">
                 {formatCurrency(politician.employeeDirect)}
               </div>
@@ -207,6 +207,11 @@ export function PoliticianDossier({
               </div>
             </div>
 
+            <div className="dossier-metric">
+              <div className="dossier-metric-label">OpenAI Personal</div>
+              <div className="dossier-metric-val">{formatCurrency(politician.openaiDirect ?? 0)}</div>
+              <div className="dossier-metric-note">{politician.openaiEmployeeDonorCount ?? 0} reported donor(s); not corporate</div>
+            </div>
             <div className="dossier-metric">
               <div className="dossier-metric-label">Super PAC IEs</div>
               <div className="dossier-metric-val">
@@ -275,7 +280,8 @@ export function PoliticianDossier({
                 [
                   ["all", "All"],
                   ["anthropac", "AnthroPAC"],
-                  ["employee", "Employees"],
+                  ["employee", "Anthropic personal"],
+                  ["openai_employee", "OpenAI personal"],
                   ["superpac", "Super PAC"],
                 ] as const
               ).map(([key, label]) => (

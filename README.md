@@ -62,3 +62,43 @@ manifest against the latest amendments and use
 `python3 scripts/add_verified_employee_receipts.py public/data` to replay
 still-applicable rows. The replay checks both the politician and donor
 records before adding a receipt.
+
+## OpenAI coverage — December 23, 2026
+
+The All Direct view adds verified employer-reported OpenAI personal receipts to
+the existing Anthropic candidate/leadership-PAC totals; the existing
+`directCombined` field and Anthropic summaries retain their historic
+Anthropic-only meaning and `openaiDirect` is a separate field. Export and share
+previews display the combined amount with separate channels. The OpenAI tab
+has candidate receipts, individual donor disclosures, and a separate
+independent-expenditure snapshot of two PACs that received documented Leading
+the Future contributions. OpenAI's [June 1 statement](https://openai.com/index/our-views-on-ai-policy-and-political-advocacy/)
+disclaims company contributions, a connected PAC and LTF control. We do not
+attribute those committees' expenditures to OpenAI or any particular donor.
+
+Source: [OpenFEC Schedule A](https://api.open.fec.gov/developers/):
+`contributor_employer=OPENAI&two_year_transaction_period=2026&is_individual=true`.
+Paginated all 882 returned rows December 23 (keyset pagination by receipt
+date/index); retrieved FEC cm26/cn26/ccl26 linkage tables and congressional
+legislator metadata. Strictly accept OpenAI entity variants and 2025–2026
+receipt dates, non-memo line 11AI, excluding conduits. Do not infer current
+employment. The alternate space-separated query was rate-limited; this is a
+limited snapshot. Other line-17 receipts are not added to contributions.
+No private addresses are retained in the manifest. 417 accepted itemized
+records, 105 filed-name donor groups, $586,211.91 in candidate-linked receipts,
+$13,857,115.44 in all selected itemized receipts. Employer field is self-reported.
+The separate PAC bulk file (`pas226.zip`, December 20) is partial, not a
+reconciled total; it does not add rapid notices, and may include distinct
+reported rows for which economic reconciliation is outstanding.
+
+After rebuilding/reconciling the Anthropic baseline, replay the checked-in
+snapshot: `python3 scripts/add_openai_receipts.py public/data`. Refresh the
+manifest only after obtaining a complete paginated OpenFEC response and FEC
+master tables; `prepare_openai_snapshot.py <raw_dir> <retrieval_date>` expects
+OPENAI.json (array of API results), cn.txt, cm.txt, ccl.txt, and
+legislators-current.json/legislators-historical.json from the congressional
+registry. Raw responses containing addresses must remain outside git.
+`build_openai_network_ie.py <raw_dir> <bulk_date>` extracts the separate
+non-memo Schedule E snapshot from itpas2.txt and cn.txt. Verify source/date,
+candidate identity, deduplication, totals and individual filing links before
+publishing.

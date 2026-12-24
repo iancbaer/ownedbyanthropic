@@ -28,7 +28,7 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
           >
             Federal Election Commission (FEC)
           </a>{" "}
-          2025–2026 bulk disclosure files (baseline {meta.fecBulkDate}) and linked original filings. Coverage varies by filing and committee. We do
+          2025–2026 bulk disclosure files (baseline {meta.fecBulkDate}) and OpenFEC API records with linked original filings. Coverage varies by filing and committee. We do
           not editorialize, score, or conflate legally distinct spending
           channels.
         </div>
@@ -115,6 +115,12 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
           </p>
         </section>
 
+        <section className="method-card">
+          <h3>OpenAI: employer-reported receipts and independent PAC context</h3>
+          <p>OpenFEC <a href="https://api.open.fec.gov/developers/" target="_blank" rel="noreferrer">Schedule A API</a> employer query OPENAI, two-year period 2026, individuals only, retrieved {meta.openai?.retrievedAt}. All {meta.openai?.apiRows} returned rows were screened. Only 2025–2026 actual receipt dates and exact OpenAI entity-name variants were accepted. Excluded unrelated employers, memo entries, ActBlue/WinRed, other receipt lines, and duplicate records. An additional space-separated employer query was rate-limited; coverage is limited to the returned snapshot, not a complete census of people or contributions. Receipt dates run through {meta.openai?.maxReceiptDate}. Other receipts (line 17) are shown separately and are not contributions.</p>
+          <p>Principal and authorized candidate committees are linked by the FEC candidate/committee master and linkage files, not inferred by political alignment. Donor grouping uses filed names; different spellings may remain separate. Any apparent overlap with the prior Anthropic dataset is checked before addition. Combined direct sums AnthroPAC, Anthropic personal candidate receipts and OpenAI personal candidate receipts, never super PAC spending or upstream donations.</p>
+          <p>Leading the Future and the separate PAC independent-expenditure snapshot are contextual: the FEC filings identify their committees and spending, not the source dollars or OpenAI control. Summary totals are not added to campaign receipts. Bulk itemization is not reconciled to current committee totals; no 24/48-hour notices are added. An unresolved candidate ID is not guessed.</p>
+        </section>
         <section className="method-card">
           <h3>4. Public First Super PAC Network (Schedule E)</h3>
           <p>

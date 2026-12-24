@@ -136,7 +136,7 @@ export function DonorDossier({
                 {formatCurrency(donor.toPartyJfc + donor.toAnthroPac)}
               </div>
               <div className="dossier-metric-note">
-                AnthroPAC: {formatCurrency(donor.toAnthroPac)}
+                {donor.company === "OpenAI" ? "Other reported committees" : `AnthroPAC: ${formatCurrency(donor.toAnthroPac)}`}
               </div>
             </div>
           </div>
@@ -197,7 +197,7 @@ export function DonorDossier({
                   ["Candidate", "Candidates"],
                   ["Super PAC", "Super PACs"],
                   ["Party / JFC", "Party/JFC"],
-                  ["AnthroPAC", "AnthroPAC"],
+                  ...(donor.company === "OpenAI" ? [] : [["AnthroPAC", "AnthroPAC"]] as const),
                 ] as const
               ).map(([key, label]) => (
                 <button

@@ -9,6 +9,7 @@ interface SharePolitician {
   photoUrl: string | null;
   anthropacDirect: number;
   employeeDirect: number;
+  openaiDirect?: number;
   superPacSupport: number;
   superPacOppose: number;
 }
@@ -16,6 +17,7 @@ interface SharePolitician {
 interface ShareDonor {
   name: string;
   occupation: string;
+  company?: string;
   location: string;
   total: number;
   toCandidates: number;
@@ -54,16 +56,8 @@ function buildPoliticianMeta(slug: string, pol: SharePolitician, origin: string)
   const title = `${prefix}${pol.name}${tag} — Owned by Anthropic FEC Disclosures`;
 
   const parts: string[] = [];
-  const combined = pol.anthropacDirect + pol.employeeDirect;
-  if (pol.anthropacDirect > 0 && pol.employeeDirect > 0) {
-    parts.push(
-      `${fmtUsd(combined)} combined direct (${fmtUsd(pol.anthropacDirect)} AnthroPAC + ${fmtUsd(pol.employeeDirect)} Anthropic employees)`,
-    );
-  } else if (pol.anthropacDirect > 0) {
-    parts.push(`${fmtUsd(pol.anthropacDirect)} AnthroPAC direct`);
-  } else if (pol.employeeDirect > 0) {
-    parts.push(`${fmtUsd(pol.employeeDirect)} Anthropic employee personal gifts`);
-  }
+  const combined = pol.anthropacDirect + pol.employeeDirect + (pol.openaiDirect ?? 0);
+  if (combined !== 0) parts.push(`${fmtUsd(combined)} combined direct (${fmtUsd(pol.anthropacDirect)} AnthroPAC + ${fmtUsd(pol.employeeDirect)} Anthropic personal + ${fmtUsd(pol.openaiDirect ?? 0)} OpenAI personal)`);
   if (pol.superPacSupport > 0) {
     parts.push(`${fmtUsd(pol.superPacSupport)} Public First Super PAC support (IE)`);
   }
@@ -88,7 +82,7 @@ function buildPoliticianMeta(slug: string, pol: SharePolitician, origin: string)
 }
 
 function buildDonorMeta(slug: string, donor: ShareDonor, origin: string) {
-  const title = `${donor.name} (${donor.occupation}) — Anthropic Employee FEC Disclosures`;
+  const title = `${donor.name} (${donor.occupation}) — ${donor.company || "Anthropic"} Employer-Reported FEC Disclosures`;
   const parts: string[] = [`${fmtUsd(donor.total)} total disclosed federal political giving`];
   if (donor.toCandidates > 0) {
     parts.push(`${fmtUsd(donor.toCandidates)} across ${donor.candidatesCount} federal candidates`);
@@ -96,7 +90,7 @@ function buildDonorMeta(slug: string, donor: ShareDonor, origin: string) {
   if (donor.toSuperPacs > 0) {
     parts.push(`${fmtUsd(donor.toSuperPacs)} to super PACs`);
   }
-  const description = `Official FEC 2025–2026 Schedule A filings for ${donor.name} (Anthropic): ${parts.join(" · ")}.`;
+  const description = `Official FEC 2025–2026 Schedule A filings for ${donor.name} (reported employer: ${donor.company || "Anthropic"}): ${parts.join(" · ")}.`;
 
   return {
     title,
