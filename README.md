@@ -105,18 +105,22 @@ publishing.
 
 ## December 23 expansion: candidate-level outside spending and California
 
-All Politicians includes the federal candidates with selected direct receipts
-or independent spending support/opposition. Direct campaign receipt totals
-are unchanged. Public First network fields remain separate from OpenAI-linked
-AI PAC and MAGA Inc. fields. The latter is a broader executive-donor connection,
-not an AI organization or proof of funding by OpenAI. The four committees'
-December 23 FEC independent expenditure notice CSV snapshot excludes
-superseded filings and is never added to regular-report rows. Think Big,
-American Mission and MAGA Inc. align to their Nov. 23 FEC committee summary
-independent-expenditure amounts; Guardrails Alliance notice itemization
-($3,627,390) is partial against the $3,635,305.44 summary. No expenditure
-is attributed to a specific funding donor. Candidate ID exceptions are
-explicitly documented in the build script and retain the reported ID.
+All Politicians includes only federal candidates with selected direct receipts
+to candidate-linked committees, preserving exact recipient types (principal,
+leadership or joint fundraising committee). Direct campaign-linked receipt totals
+are unchanged. AI-focused PAC independent spending is distinct context, never
+a receipt to a candidate or proof of a specific donor's funding. No candidates
+are added to the direct registry solely because of outside support or opposition.
+Broad political funds such as MAGA Inc. are excluded from the candidate-facing
+outside spending snapshot. The December 23 FEC notice export excludes superseded
+filings and is never added to regular-report rows. Think Big and American Mission
+align to Nov. 23 FEC committee summaries; Guardrails Alliance's $3,627,390 is
+partial against $3,635,305.44. Candidate ID exceptions retain the reported ID.
+The December 23 federal PAC-to-candidate bulk file contains no non-IE candidate
+rows for the reviewed linked independent committees (Leading the Future,
+Think Big, American Mission, Guardrails Alliance, Public First, Jobs and
+Democracy and Defending Our Values); this is snapshot coverage, not proof of
+absence in every future filing.
 
 For California, Power Search exports (as of Dec. 10, 2026) for ANTHROPIC and
 OPENAI, cycle 2025–2026, are conservatively grouped by identical donor,

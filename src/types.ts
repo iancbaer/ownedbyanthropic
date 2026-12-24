@@ -11,7 +11,7 @@ export type TabKey =
 export type ViewMode = "grid" | "table";
 
 export interface Transaction {
-  channel: "anthropac" | "employee" | "openai_employee" | "superpac" | "linked_ie" | "broad_ie";
+  channel: "anthropac" | "employee" | "openai_employee" | "superpac" | "linked_ie";
   subChannel: string;
   supportOppose?: "support" | "oppose";
   date: string;
@@ -56,8 +56,6 @@ export interface Politician {
   employeeDonorCount: number;
   linkedPacSupport?: number;
   linkedPacOppose?: number;
-  broadPacSupport?: number;
-  broadPacOppose?: number;
   superPacSupport: number;
   superPacOppose: number;
   directCombined: number;
@@ -172,7 +170,7 @@ export interface DisclosureDataset {
     anthropacCoverage: string;
     committees: CommitteeMeta[];
     summary: SummaryStats;
-    linkedPACs?: {sourceDate:string;candidatesCount:number;directCount:number;relatedIECount:number;broaderIECount:number};
+    linkedPACs?: {sourceDate:string;candidatesCount:number;directCount:number;relatedIECount:number};
     openai?: {
       retrievedAt: string;
       maxReceiptDate: string;

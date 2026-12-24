@@ -12,8 +12,6 @@ interface SharePolitician {
   openaiDirect?: number;
   linkedPacSupport?: number;
   linkedPacOppose?: number;
-  broadPacSupport?: number;
-  broadPacOppose?: number;
   superPacSupport: number;
   superPacOppose: number;
 }
@@ -70,8 +68,6 @@ function buildPoliticianMeta(slug: string, pol: SharePolitician, origin: string)
   }
   if ((pol.linkedPacSupport ?? 0) > 0) parts.push(`${fmtUsd(pol.linkedPacSupport ?? 0)} OpenAI-linked AI PAC support (IE)`);
   if ((pol.linkedPacOppose ?? 0) > 0) parts.push(`${fmtUsd(pol.linkedPacOppose ?? 0)} OpenAI-linked AI PAC opposition (IE)`);
-  if ((pol.broadPacSupport ?? 0) > 0) parts.push(`${fmtUsd(pol.broadPacSupport ?? 0)} MAGA Inc. support (IE)`);
-  if ((pol.broadPacOppose ?? 0) > 0) parts.push(`${fmtUsd(pol.broadPacOppose ?? 0)} MAGA Inc. opposition (IE)`);
   const summary = parts.length > 0 ? parts.join(" · ") : "FEC 2025–2026 campaign finance disclosure record";
   const description = `Official FEC 2025–2026 filings for ${pol.name}: ${summary}. Primary-source PDF filings at ownedbyanthropic.com.`;
 

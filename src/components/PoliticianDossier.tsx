@@ -12,7 +12,7 @@ import { CopyLinkButton } from "./CopyLinkButton";
 
 interface PoliticianDossierProps {
   politician: Politician | null;
-  initialChannel?: "all" | "anthropac" | "employee" | "openai_employee" | "superpac" | "linked_ie" | "broad_ie";
+  initialChannel?: "all" | "anthropac" | "employee" | "openai_employee" | "superpac" | "linked_ie";
   onClose: () => void;
 }
 
@@ -22,7 +22,7 @@ export function PoliticianDossier({
   onClose,
 }: PoliticianDossierProps) {
   const [channelFilter, setChannelFilter] = useState<
-    "all" | "anthropac" | "employee" | "openai_employee" | "superpac" | "linked_ie" | "broad_ie"
+    "all" | "anthropac" | "employee" | "openai_employee" | "superpac" | "linked_ie"
   >(initialChannel);
 
   useEffect(() => {
@@ -225,11 +225,10 @@ export function PoliticianDossier({
             </div>
           </div>
 
-          {((politician.linkedPacSupport ?? 0) > 0 || (politician.linkedPacOppose ?? 0) > 0 || (politician.broadPacSupport ?? 0) > 0 || (politician.broadPacOppose ?? 0) > 0) && (
+          {((politician.linkedPacSupport ?? 0) > 0 || (politician.linkedPacOppose ?? 0) > 0) && (
             <div className="context-banner" style={{marginBottom:18}}><div>
               <strong>Outside spending — not received by this campaign.</strong>
               <div>OpenAI-linked AI PACs: support {formatCurrency(politician.linkedPacSupport ?? 0)} · opposition {formatCurrency(politician.linkedPacOppose ?? 0)}</div>
-              <div>MAGA Inc. (broader executive-donor connection): support {formatCurrency(politician.broadPacSupport ?? 0)} · opposition {formatCurrency(politician.broadPacOppose ?? 0)}</div>
               <small>Not attributable to a particular company or donor. Select a channel below to review the individual notices.</small>
             </div></div>
           )}
@@ -292,7 +291,6 @@ export function PoliticianDossier({
                   ["openai_employee", "OpenAI personal"],
                   ["superpac", "Public First IEs"],
                   ["linked_ie", "OpenAI-linked AI PAC IEs"],
-                  ["broad_ie", "MAGA Inc. IEs"],
                 ] as const
               ).map(([key, label]) => (
                 <button

@@ -18,7 +18,6 @@ pacs={
 'C00923417':{'name':'Think Big','relationship':'Leading the Future recipient','summaryTotal':18787298.15,'group':'ai'},
 'C00916692':{'name':'American Mission','relationship':'Leading the Future recipient','summaryTotal':16313398.24,'group':'ai'},
 'C00949487':{'name':'Guardrails Alliance','relationship':'OpenAI employee-supported; opposes Leading the Future','summaryTotal':3635305.44,'group':'ai'},
-'C00892471':{'name':'MAGA Inc.','relationship':'Broader hybrid PAC; Brockman personal receipt, not an AI-focused committee','summaryTotal':44096873.15,'group':'broad'},
 }
 def fmt_date(s):
  return datetime.datetime.strptime(s,'%d-%b-%y').date().isoformat() if s else None
