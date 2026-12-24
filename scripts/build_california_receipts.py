@@ -42,4 +42,8 @@ for company in ['Anthropic','OpenAI']:
  sel=[r for r in records if r['company']==company]
  stats[company]=dict(records=len(sel),recipients=len(set((r['recipient'],r['office']) for r in sel)),corporate=float(sum(Decimal(str(r['amount'])) for r in sel if r['kind']=='Corporate')),personal=float(sum(Decimal(str(r['amount'])) for r in sel if r['kind']!='Corporate')))
 print(stats,'unique offices',len({(r['recipient'],r['office']) for r in records}),excluded)
-json.dump(dict(dataDate='2026-12-10',retrievedAt='2026-12-23',records=records,corporateNonCandidate=noncandidate,stats=stats,exclusions=dict(excluded)),(out/'california-receipts.json').open('w'),separators=(',',':'))
+json.dump(dict(dataDate='2026-12-10',retrievedAt='2026-12-23',records=records,stats=stats,exclusions=dict(excluded)),(out/'california-receipts.json').open('w'),separators=(',',':'))
+
+# Non-candidate receipts are for review only, not published as candidate data.
+research=Path(__file__).resolve().parent/'california_noncandidate_research.json'
+json.dump(dict(dataDate='2026-12-10',retrievedAt='2026-12-23',note='Research only: party/ballot/other recipients, not candidate contributions. No federal candidate contribution by Parents and Kids Safe AI Coalition established.',records=noncandidate),research.open('w'),separators=(',',':'))

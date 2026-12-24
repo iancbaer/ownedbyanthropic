@@ -136,3 +136,13 @@ Rebuild sequence after the original Anthropic reconciliation:
 The former regular-report-only `build_openai_network_ie.py` is superseded for
 the public OpenAI-related PAC view; never add its rows to the replacement
 notice data.
+
+Review hold: these expanded records have not been deployed. The California
+non-candidate research is retained outside public assets in
+`scripts/california_noncandidate_research.json`. Specifically, the California
+[FPPC record](https://www.fppc.ca.gov/search-filings/top-10-contributors-list/november-2026-general-election/november-2026-pending-circulating-ballot/)
+identifies Parents and Kids Safe AI Coalition (CA committee 1486064) as
+a ballot-measure committee with $10 million from OpenAI OpCo, LLC. The reviewed
+FEC committee master and public federal search did not establish federal
+candidate-related funding or independent spending by that coalition.
+It is excluded from candidate totals and the candidate-facing UI.
