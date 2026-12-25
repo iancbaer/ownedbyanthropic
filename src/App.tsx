@@ -36,16 +36,10 @@ import { Portrait } from "./components/Portrait";
 import { PoliticianDossier } from "./components/PoliticianDossier";
 import { DonorDossier } from "./components/DonorDossier";
 import { MethodologyView } from "./components/MethodologyView";
-import { CaliforniaRegistry } from "./components/CaliforniaRegistry";
-import { OpenAINetwork } from "./components/OpenAINetwork";
 import { CopyLinkButton } from "./components/CopyLinkButton";
 
-type SortKey = "amount_desc" | "amount_asc" | "name_asc" | "state_asc" | "recent_desc" | "support_desc" | "oppose_desc";
-type CombinedSourceFilter = "ALL" | "BOTH" | "ANTHROPIC" | "OPENAI" | "PAC" | "EMP" | "DIRECT" | "SUPPORT" | "OPPOSE";
-const allDirect = (p: Politician) => p.directCombined + (p.openaiDirect ?? 0);
-const aiSupport = (p: Politician) => p.superPacSupport + (p.linkedPacSupport ?? 0);
-const aiOppose = (p: Politician) => p.superPacOppose + (p.linkedPacOppose ?? 0);
-const hasDisclosure = (p: Politician) => allDirect(p) > 0;
+type SortKey = "amount_desc" | "amount_asc" | "name_asc" | "state_asc" | "recent_desc";
+type CombinedSourceFilter = "ALL" | "BOTH" | "PAC" | "EMP";
 type DonorSortKey =
   | "total_desc"
   | "cands_desc"
@@ -58,7 +52,6 @@ export default function App() {
   const [dataset, setDataset] = useState<DisclosureDataset | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<TabKey>("combined");
-  const [openaiView, setOpenaiView] = useState<"candidates" | "donors" | "network">("candidates");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [query, setQuery] = useState("");
   const [partyFilter, setPartyFilter] = useState<"ALL" | PartyCode>("ALL");
@@ -88,12 +81,11 @@ export default function App() {
     }
     if (pathname.startsWith("/d/")) {
       const slug = decodeURIComponent(pathname.slice(3).replace(/\/+$/, ""));
-      const found = [...data.employeeDonors, ...(data.openaiDonors ?? [])].find((d) => d.slug === slug || d.id === slug);
+      const found = data.employeeDonors.find((d) => d.slug === slug || d.id === slug);
       if (found) {
         setSelectedPol(null);
         setSelectedDonor(found);
-        setTab(found.company === "OpenAI" ? "openai" : "donors");
-        setOpenaiView("donors");
+        setTab("donors");
         return;
       }
     }
@@ -113,7 +105,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    fetch("/data/disclosures.json?v=20261223-direct-3")
+    fetch("/data/disclosures.json?v=20261221-1")
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json() as Promise<DisclosureDataset>;
@@ -161,8 +153,7 @@ export default function App() {
   };
 
   const getTabAmount = (p: Politician, currentTab: TabKey): number => {
-    if (currentTab === "combined") return allDirect(p);
-    if (currentTab === "openai") return p.openaiDirect ?? 0;
+    if (currentTab === "combined") return p.directCombined;
     if (currentTab === "anthropac") return p.anthropacDirect;
     if (currentTab === "superpac") return p.superPacTotal;
     return p.directCombined;
@@ -171,8 +162,7 @@ export default function App() {
   const tabPoliticians = useMemo(() => {
     if (!dataset) return [];
     return dataset.politicians.filter((p) => {
-      if (tab === "combined") return hasDisclosure(p);
-      if (tab === "openai") return (p.openaiDirect ?? 0) > 0;
+      if (tab === "combined") return p.directCombined > 0;
       if (tab === "anthropac") return p.anthropacDirect > 0;
       if (tab === "superpac") return p.superPacTotal > 0;
       return false;
@@ -194,14 +184,9 @@ export default function App() {
       if (chamberFilter !== "ALL" && p.office !== chamberFilter) return false;
       if (stateFilter !== "ALL" && p.state !== stateFilter) return false;
       if (tab === "combined") {
-        if (sourceFilter === "DIRECT" && allDirect(p) <= 0) return false;
-        if (sourceFilter === "SUPPORT" && aiSupport(p) <= 0) return false;
-        if (sourceFilter === "OPPOSE" && aiOppose(p) <= 0) return false;
-        if (sourceFilter === "BOTH" && !((p.directCombined) > 0 && ((p.openaiDirect ?? 0)) > 0)) return false;
-        if (sourceFilter === "ANTHROPIC" && p.directCombined <= 0) return false;
-        if (sourceFilter === "OPENAI" && (p.openaiDirect ?? 0) <= 0) return false;
+        if (sourceFilter === "BOTH" && !(p.anthropacDirect > 0 && p.employeeDirect > 0)) return false;
         if (sourceFilter === "PAC" && p.anthropacDirect <= 0) return false;
-        if (sourceFilter === "EMP" && p.employeeDirect + (p.openaiDirect ?? 0) <= 0) return false;
+        if (sourceFilter === "EMP" && p.employeeDirect <= 0) return false;
       }
       if (!q) return true;
       const upperQ = q.toUpperCase();
@@ -216,9 +201,7 @@ export default function App() {
         p.fecIds.some((id) => id.toLowerCase().includes(q)) ||
         (p.bioguide && p.bioguide.toLowerCase().includes(q)) ||
         p.transactions.some((t) =>
-          (t.recipientCommitteeName || "").toLowerCase().includes(q) ||
-          (t.donorName || "").toLowerCase().includes(q) ||
-          (t.donorEmployer || "").toLowerCase().includes(q) || (t.sourceCommitteeName || "").toLowerCase().includes(q),
+          (t.recipientCommitteeName || "").toLowerCase().includes(q),
         )
       );
     });
@@ -226,11 +209,9 @@ export default function App() {
     const sorted = [...list].sort((a, b) => {
       const amtA = getTabAmount(a, tab);
       const amtB = getTabAmount(b, tab);
-      if (sortKey === "support_desc") return aiSupport(b) - aiSupport(a) || a.name.localeCompare(b.name);
-      if (sortKey === "oppose_desc") return aiOppose(b) - aiOppose(a) || a.name.localeCompare(b.name);
       if (sortKey === "amount_desc") {
         if (amtB !== amtA) return amtB - amtA;
-        return (aiSupport(b)+aiOppose(b)) - (aiSupport(a)+aiOppose(a));
+        return b.directCombined - a.directCombined;
       }
       if (sortKey === "amount_asc") {
         if (amtA !== amtB) return amtA - amtB;
@@ -252,7 +233,7 @@ export default function App() {
     const ranked = [...tabPoliticians].sort((a, b) => {
       const diff = getTabAmount(b, tab) - getTabAmount(a, tab);
       if (diff !== 0) return diff;
-      return allDirect(b) - allDirect(a);
+      return b.directCombined - a.directCombined;
     });
     const map = new Map<string, number>();
     ranked.forEach((p, idx) => map.set(p.id, idx + 1));
@@ -269,19 +250,18 @@ export default function App() {
     [filteredPoliticians, tab],
   );
 
-  const activeDonors = useMemo(() => tab === "openai" ? dataset?.openaiDonors ?? [] : dataset?.employeeDonors ?? [], [dataset, tab]);
   // Top Employee Donors computed lists
   const donorRankMap = useMemo(() => {
     const map = new Map<string, number>();
     if (!dataset) return map;
-    activeDonors.forEach((d, idx) => map.set(d.id, idx + 1));
+    dataset.employeeDonors.forEach((d, idx) => map.set(d.id, idx + 1));
     return map;
-  }, [dataset, activeDonors]);
+  }, [dataset]);
 
   const filteredDonors = useMemo(() => {
     if (!dataset) return [];
     const q = donorQuery.trim().toLowerCase();
-    const list = activeDonors.filter((d) => {
+    const list = dataset.employeeDonors.filter((d) => {
       if (donorCatFilter === "CAND" && d.toCandidates <= 0) return false;
       if (donorCatFilter === "SUPERPAC" && d.toSuperPacs <= 0) return false;
       if (donorCatFilter === "PARTY" && d.toPartyJfc <= 0) return false;
@@ -309,7 +289,7 @@ export default function App() {
         return b.candidatesCount - a.candidatesCount || b.total - a.total;
       return a.name.localeCompare(b.name);
     });
-  }, [dataset, activeDonors, donorQuery, donorCatFilter, donorSortKey]);
+  }, [dataset, donorQuery, donorCatFilter, donorSortKey]);
 
   const filteredDonorsTotal = useMemo(
     () => filteredDonors.reduce((sum, d) => sum + d.total, 0),
@@ -318,9 +298,6 @@ export default function App() {
 
   const handleTabChange = (nextTab: TabKey) => {
     setTab(nextTab);
-    setOpenaiView("candidates");
-    setDonorQuery("");
-    setDonorCatFilter("ALL");
     setStateFilter("ALL");
     setPartyFilter("ALL");
     setChamberFilter("ALL");
@@ -350,23 +327,38 @@ export default function App() {
     );
   }
 
-  const { meta, partyCaucusCommittees } = dataset;
+  const { meta, partyCaucusCommittees, employeeDonors } = dataset;
   const s = meta.summary;
 
-  const oa = meta.openai;
-  const combinedList = dataset.politicians.filter((p) => allDirect(p) > 0);
-  const combinedCount = combinedList.length;
-  const totalDisclosureCount = dataset.politicians.filter(hasDisclosure).length;
-  const combinedTotal = combinedList.reduce((sum, p) => sum + allDirect(p), 0);
+  // Resilient combined totals (gracefully computed even if a cached JSON predates combined* summary keys)
+  const combinedList = dataset.politicians.filter((p) => p.directCombined > 0);
+  const combinedCount = s.combinedPoliticiansCount ?? combinedList.length;
+  const combinedTotal =
+    s.combinedPoliticiansTotal ??
+    combinedList.reduce((acc, p) => acc + p.directCombined, 0);
+  const combinedDem =
+    s.combinedDemTotal ??
+    combinedList
+      .filter((p) => p.party === "DEM")
+      .reduce((acc, p) => acc + p.directCombined, 0);
+  const combinedRep =
+    s.combinedRepTotal ??
+    combinedList
+      .filter((p) => p.party === "REP")
+      .reduce((acc, p) => acc + p.directCombined, 0);
+  const combinedInd =
+    s.combinedIndTotal ??
+    combinedList
+      .filter((p) => p.party !== "DEM" && p.party !== "REP")
+      .reduce((acc, p) => acc + p.directCombined, 0);
+
+  // Dynamic header split bar values
   const isSuperPacTab = tab === "superpac";
-  const isOpenai = tab === "openai";
-  const isDonorsTab = tab === "donors" || (isOpenai && openaiView === "donors");
+  const isDonorsTab = tab === "donors";
   const isAnthroPacOnlyTab = tab === "anthropac";
-  const partyAmount = (party: (p: Politician) => boolean) =>
-    dataset.politicians.filter(party).reduce((sum, p) => sum + (isOpenai ? (p.openaiDirect ?? 0) : isAnthroPacOnlyTab ? p.anthropacDirect : allDirect(p)), 0);
-  const demVal = partyAmount(p => p.party === "DEM");
-  const repVal = partyAmount(p => p.party === "REP");
-  const indVal = partyAmount(p => p.party !== "DEM" && p.party !== "REP");
+  const demVal = isAnthroPacOnlyTab ? s.anthropacDemTotal : combinedDem;
+  const repVal = isAnthroPacOnlyTab ? s.anthropacRepTotal : combinedRep;
+  const indVal = isAnthroPacOnlyTab ? s.anthropacIndTotal : combinedInd;
   const splitSum = Math.max(demVal + repVal + indVal, 1);
   const demPct = (demVal / splitSum) * 100;
   const repPct = (repVal / splitSum) * 100;
@@ -376,17 +368,15 @@ export default function App() {
   const spSupPct = (s.superPacSupportTotal / spSum) * 100;
   const spOppPct = (s.superPacOpposeTotal / spSum) * 100;
 
-  const donorGrandSum = Math.max(isOpenai ? oa?.donorTotal ?? 0 : s.topEmployeeDonorsTotal, 1);
-  const dCandPct = ((isOpenai ? oa?.candidateTotal ?? 0 : s.employeePoliticiansTotal) / donorGrandSum) * 100;
-  const dSpPct = ((isOpenai ? oa?.superPacTotal ?? 0 : s.topEmployeeDonorsSuperPacsTotal) / donorGrandSum) * 100;
-  const dPartyPct = ((isOpenai ? oa?.partyJfcTotal ?? 0 : s.topEmployeeDonorsPartyJfcTotal) / donorGrandSum) * 100;
-  const dPacPct = ((isOpenai ? 0 : s.topEmployeeDonorsAnthroPacTotal) / donorGrandSum) * 100;
+  const donorGrandSum = Math.max(s.topEmployeeDonorsTotal, 1);
+  const dCandPct = (s.employeePoliticiansTotal / donorGrandSum) * 100;
+  const dSpPct = (s.topEmployeeDonorsSuperPacsTotal / donorGrandSum) * 100;
+  const dPartyPct = (s.topEmployeeDonorsPartyJfcTotal / donorGrandSum) * 100;
+  const dPacPct = (s.topEmployeeDonorsAnthroPacTotal / donorGrandSum) * 100;
 
   const activeCsvUrl =
-    tab === "california" ? "/data/california-receipts.json" : tab === "openai"
-      ? (openaiView === "network" ? "/data/openai-network-ie.json" : openaiView === "donors" ? "/data/openai-donors.csv" : "/data/openai-direct.csv")
-      : tab === "combined"
-      ? "/data/all-candidate-disclosures.csv"
+    tab === "combined"
+      ? "/data/combined-direct.csv"
       : tab === "donors"
         ? "/data/top-employee-donors.csv"
         : tab === "superpac"
@@ -394,9 +384,7 @@ export default function App() {
           : "/data/anthropac-direct.csv";
 
   const dossierChannel =
-    tab === "openai"
-      ? "openai_employee"
-      : tab === "anthropac"
+    tab === "anthropac"
       ? "anthropac"
       : tab === "superpac"
         ? "superpac"
@@ -441,7 +429,7 @@ export default function App() {
               <p className="brand-subtitle">
                 An independent registry of <strong>Federal Election Commission (FEC)</strong> records:
                 contributions by <strong>AnthroPAC (C00946111)</strong>, personal contributions from
-                donors who report Anthropic or OpenAI as their employer, and separate independent expenditures by
+                donors who list Anthropic as their employer, and separate independent expenditures by
                 PACs in the <strong>Public First</strong> network.
               </p>
             </div>
@@ -449,7 +437,7 @@ export default function App() {
             <div className="header-actions">
               <a className="btn" href={activeCsvUrl} download>
                 <Download size={14} />
-                {(isOpenai && openaiView === "network") || tab === "california" ? "Export JSON" : "Export CSV"}
+                Export CSV
               </a>
               <button
                 type="button"
@@ -470,13 +458,13 @@ export default function App() {
             >
               <div className="kpi-label">
                 <span>Combined Direct</span>
-                <span className="kpi-tag">Both companies</span>
+                <span className="kpi-tag">PAC + Staff</span>
               </div>
               <div className="kpi-value">{formatCurrency(combinedTotal)}</div>
               <div className="kpi-detail">
-                <strong>{combinedCount}</strong> direct recipients ·{" "}
-                {formatCurrency(s.anthropacPoliticiansTotal + s.employeePoliticiansTotal)} Anthropic-linked ·{" "}
-                {formatCurrency(oa?.candidateTotal ?? 0)} OpenAI employee receipts
+                <strong>{combinedCount}</strong> politicians ·{" "}
+                {formatCurrency(s.anthropacPoliticiansTotal)} AnthroPAC +{" "}
+                {formatCurrency(s.employeePoliticiansTotal, true)} employees
               </div>
             </button>
 
@@ -513,11 +501,6 @@ export default function App() {
               </div>
             </button>
 
-            <button type="button" className={`kpi-card ${isOpenai ? "active" : ""}`} onClick={() => handleTabChange("openai")}>
-              <div className="kpi-label"><span>OpenAI Employee Giving</span><span className="kpi-tag">Schedule A</span></div>
-              <div className="kpi-value">{formatCurrency(oa?.donorTotal ?? 0, true)}</div>
-              <div className="kpi-detail"><strong>{oa?.donorCount ?? 0}</strong> reported donors · {formatCurrency(oa?.candidateTotal ?? 0)} to candidates</div>
-            </button>
             <button
               type="button"
               className={`kpi-card ${tab === "superpac" ? "active" : ""}`}
@@ -541,14 +524,14 @@ export default function App() {
               isSuperPacTab
                 ? "Independent expenditure support vs oppose split"
                 : isDonorsTab
-                  ? "Reported employee political spending breakdown"
+                  ? "Anthropic employee political spending breakdown"
                   : "Partisan distribution"
             }
           >
             {isDonorsTab ? (
               <>
                 <span className="split-heading">
-                  {isOpenai ? "OpenAI" : "Anthropic"} Employee Giving Breakdown ({formatCurrency(isOpenai ? oa?.donorTotal ?? 0 : s.topEmployeeDonorsTotal, true)}):
+                  Anthropic Employee Political Spending Breakdown ({formatCurrency(s.topEmployeeDonorsTotal, true)}):
                 </span>
                 <div className="split-bar-track" role="img" aria-label="Employee donor spending breakdown">
                   <div className="seg-sp" style={{ width: `${dSpPct}%` }} />
@@ -559,20 +542,20 @@ export default function App() {
                 <div className="split-legend">
                   <span>
                     <span className="legend-dot" style={{ background: "#c2522b" }} />
-                    Super PACs {formatCurrency(isOpenai ? oa?.superPacTotal ?? 0 : s.topEmployeeDonorsSuperPacsTotal, true)}
+                    Super PACs {formatCurrency(s.topEmployeeDonorsSuperPacsTotal, true)}
                   </span>
                   <span>
                     <span className="legend-dot" style={{ background: "#6d28d9" }} />
-                    Party/JFCs {formatCurrency(isOpenai ? oa?.partyJfcTotal ?? 0 : s.topEmployeeDonorsPartyJfcTotal, true)}
+                    Party/JFCs {formatCurrency(s.topEmployeeDonorsPartyJfcTotal, true)}
                   </span>
                   <span>
                     <span className="legend-dot" style={{ background: "#2563eb" }} />
-                    Candidates {formatCurrency(isOpenai ? oa?.candidateTotal ?? 0 : s.employeePoliticiansTotal, true)}
+                    Candidates {formatCurrency(s.employeePoliticiansTotal, true)}
                   </span>
-                  {!isOpenai && <span>
+                  <span>
                     <span className="legend-dot" style={{ background: "#0d9488" }} />
                     AnthroPAC {formatCurrency(s.topEmployeeDonorsAnthroPacTotal, true)}
-                  </span>}
+                  </span>
                 </div>
               </>
             ) : isSuperPacTab ? (
@@ -604,7 +587,7 @@ export default function App() {
                 <span className="split-heading">
                   {isAnthroPacOnlyTab
                     ? "AnthroPAC Direct Politician Contributions Split:"
-                    : isOpenai ? "OpenAI Employee Candidate Receipts Split:" : "Combined Direct Contributions Split (AnthroPAC + Anthropic and OpenAI employees):"}
+                    : "Combined Direct Contributions Split (AnthroPAC + Employees):"}
                 </span>
                 <div
                   className="split-bar-track"
@@ -645,8 +628,8 @@ export default function App() {
             onClick={() => handleTabChange("combined")}
           >
             <Users size={15} />
-            All Politicians
-            <span className="tab-count">{totalDisclosureCount}</span>
+            All Direct
+            <span className="tab-count">{combinedCount}</span>
           </button>
 
           <button
@@ -669,10 +652,6 @@ export default function App() {
             <span className="tab-count">{s.topEmployeeDonorsCount}</span>
           </button>
 
-          <button type="button" className={`tab-btn ${isOpenai ? "active" : ""}`} onClick={() => handleTabChange("openai")}>
-            <Users size={15} /> OpenAI <span className="tab-count">{oa?.candidateCount ?? 0}</span>
-          </button>
-
           <button
             type="button"
             className={`tab-btn ${tab === "superpac" ? "active" : ""}`}
@@ -693,9 +672,6 @@ export default function App() {
             <span className="tab-count">{s.anthropacPartyCaucusCount}</span>
           </button>
 
-          <button type="button" className={`tab-btn ${tab === "california" ? "active" : ""}`} onClick={() => handleTabChange("california")}>
-            <Landmark size={15} /> California state
-          </button>
           <button
             type="button"
             className={`tab-btn ${tab === "methodology" ? "active" : ""}`}
@@ -709,31 +685,8 @@ export default function App() {
 
       <main className="main-container">
         {tab === "methodology" && <MethodologyView dataset={dataset} />}
-        {tab === "california" && <CaliforniaRegistry />}
 
-        {isOpenai && (
-          <>
-            <div className="context-banner">
-              <Info size={18} style={{ color: "var(--accent)", flexShrink: 0, marginTop: 2 }} />
-              <div>
-                <strong>OpenAI-related disclosures (not corporate expenditures).</strong> Reported personal itemized receipts: {formatCurrency(oa?.donorTotal ?? 0)}; candidate recipients: {formatCurrency(oa?.candidateTotal ?? 0)}; super PAC receipts: {formatCurrency(oa?.superPacTotal ?? 0)}; other committees: {formatCurrency(oa?.partyJfcTotal ?? 0)}. OpenAI said on <a href="https://openai.com/index/our-views-on-ai-policy-and-political-advocacy/" target="_blank" rel="noreferrer">June 1, 2026</a> it had no employee-funded PAC or corporate candidate/super PAC donations. No OpenAI-connected PAC found in the reviewed FEC committee master. These figures are employee-reported, not a current employment roster. OpenFEC snapshot {oa?.retrievedAt}; included receipt dates through {oa?.maxReceiptDate}. See methodology for coverage limits.
-              </div>
-            </div>
-            <div className="context-banner notice-warn">
-              <Info size={18} style={{flexShrink:0}} />
-              <div><strong>Leading the Future (C00916114)</strong> is an independent super PAC supported personally by Greg and Anna Brockman; OpenAI disclaims control. The <a href="https://www.fec.gov/data/committee/C00916114/?cycle=2026" target="_blank" rel="noreferrer">FEC committee summary</a> reports $76,021,919.08 receipts and $52,275,749.76 disbursements through November 23, 2026, including $47 million to other committees. These are the committee's totals from all sources, not OpenAI donations or candidate receipts, and are excluded from combined direct totals.</div>
-            </div>
-            {!!oa?.otherReportedReceipts.length && <details className="context-banner"><summary>Other itemized Schedule A receipts (line 17, excluded from contribution totals)</summary><div>{oa.otherReportedReceipts.map(r => <p key={r.url}>{r.name} · {formatCurrency(r.amount)} · {r.committee} · {formatDate(r.date)} · <a href={r.url} target="_blank" rel="noreferrer">FEC filing</a></p>)}</div></details>}
-            <div className="segmented" role="group" aria-label="OpenAI view" style={{marginBottom:16}}>
-              <button type="button" className={openaiView === "candidates" ? "active" : ""} onClick={() => setOpenaiView("candidates")}>Candidate receipts ({oa?.candidateCount ?? 0})</button>
-              <button type="button" className={openaiView === "donors" ? "active" : ""} onClick={() => setOpenaiView("donors")}>Reported employee donors ({oa?.donorCount ?? 0})</button>
-              <button type="button" className={openaiView === "network" ? "active" : ""} onClick={() => setOpenaiView("network")}>Related PAC IEs</button>
-            </div>
-          </>
-        )}
-
-        {isOpenai && openaiView === "network" && <OpenAINetwork />}
-        {isDonorsTab && (
+        {tab === "donors" && (
           <div>
             <div className="context-banner notice-warn">
               <AlertTriangle
@@ -741,7 +694,7 @@ export default function App() {
                 style={{ color: "#b45309", flexShrink: 0, marginTop: 2 }}
               />
               <div>
-                {isOpenai ? <><strong>Reported OpenAI employee donors.</strong> Personal itemized receipts to candidates, super PACs and other committees. Names and employers are as reported on FEC filings, not independent verification of current employment. Click any donor for source filings.</> : <><strong>Top Individual Donors Listing Anthropic as Employer (FEC Schedule A):</strong>{" "}
+                <strong>Top Individual Donors Listing Anthropic as Employer (FEC Schedule A):</strong>{" "}
                 Federal law (52 U.S.C. § 30104) requires public disclosure of personal political
                 contributions over $200. This directory totals each individual&apos;s disclosed
                 2025–2026 federal giving across{" "}
@@ -750,7 +703,7 @@ export default function App() {
                 Defending Our Values PAC), <strong>party &amp; joint fundraising committees</strong>
                 , and <strong>AnthroPAC</strong>. These are personal contributions by individuals,
                 not corporate treasury expenditures. Click any employee to inspect every itemized
-                FEC filing PDF.</>}
+                FEC filing PDF.
               </div>
             </div>
 
@@ -764,7 +717,7 @@ export default function App() {
                     placeholder="Search employee, role, or recipient…"
                     value={donorQuery}
                     onChange={(e) => setDonorQuery(e.target.value)}
-                    aria-label="Search employee donors"
+                    aria-label="Search Anthropic employee donors"
                   />
                 </div>
 
@@ -777,8 +730,8 @@ export default function App() {
                   <option value="ALL">All Giving Channels</option>
                   <option value="CAND">Direct to Candidates</option>
                   <option value="SUPERPAC">Super PAC Donors</option>
-                  <option value="PARTY">{isOpenai ? "Other Committee Donors" : "Party & JFC Donors"}</option>
-                  {!isOpenai && <option value="ANTHROPAC">AnthroPAC Donors</option>}
+                  <option value="PARTY">Party &amp; JFC Donors</option>
+                  <option value="ANTHROPAC">AnthroPAC Donors</option>
                 </select>
 
                 <select
@@ -800,7 +753,6 @@ export default function App() {
                   <button
                     type="button"
                     className={viewMode === "grid" ? "active" : ""}
-                    aria-label="Cards"
                     onClick={() => setViewMode("grid")}
                   >
                     <LayoutGrid size={14} />
@@ -809,7 +761,6 @@ export default function App() {
                   <button
                     type="button"
                     className={viewMode === "table" ? "active" : ""}
-                    aria-label="Ledger"
                     onClick={() => setViewMode("table")}
                   >
                     <Table2 size={14} />
@@ -822,7 +773,7 @@ export default function App() {
             <div className="results-bar">
               <span>
                 Showing <strong>{filteredDonors.length}</strong> of{" "}
-                <strong>{activeDonors.length}</strong> disclosed {isOpenai ? "OpenAI" : "Anthropic"} donors · Filtered
+                <strong>{employeeDonors.length}</strong> disclosed Anthropic employees · Filtered
                 total: <strong className="mono">{formatCurrency(filteredDonorsTotal)}</strong>
               </span>
               {(donorQuery || donorCatFilter !== "ALL") && (
@@ -842,7 +793,7 @@ export default function App() {
 
             {filteredDonors.length === 0 ? (
               <div className="empty-state">
-                <p>No disclosed employee donors match your current filter criteria.</p>
+                <p>No disclosed Anthropic employee donors match your current filter criteria.</p>
               </div>
             ) : viewMode === "grid" ? (
               <div className="pol-grid">
@@ -955,12 +906,12 @@ export default function App() {
                   <thead>
                     <tr>
                       <th>Rank</th>
-                      <th>Reported {isOpenai ? "OpenAI" : "Anthropic"} employee</th>
+                      <th>Anthropic Employee</th>
                       <th className="num">Total Giving</th>
                       <th className="num">To Candidates</th>
                       <th className="num">Super PACs</th>
-                      <th className="num">{isOpenai ? "Other committees" : "Party / JFCs"}</th>
-                      {!isOpenai && <th className="num">AnthroPAC</th>}
+                      <th className="num">Party / JFCs</th>
+                      <th className="num">AnthroPAC</th>
                       <th>Top Recipient</th>
                       <th>Share</th>
                     </tr>
@@ -996,9 +947,9 @@ export default function App() {
                           <td className="num mono" style={{ color: "var(--ink-secondary)" }}>
                             {d.toPartyJfc > 0 ? formatCurrency(d.toPartyJfc) : "—"}
                           </td>
-                          {!isOpenai && <td className="num mono" style={{ color: "var(--ink-secondary)" }}>
+                          <td className="num mono" style={{ color: "var(--ink-secondary)" }}>
                             {d.toAnthroPac > 0 ? formatCurrency(d.toAnthroPac) : "—"}
-                          </td>}
+                          </td>
                           <td style={{ fontSize: 12.5, color: "var(--ink-secondary)" }}>
                             {top ? `${top.name} (${formatCurrency(top.amount, true)})` : "—"}
                           </td>
@@ -1108,16 +1059,28 @@ export default function App() {
           </div>
         )}
 
-        {(tab === "combined" || tab === "anthropac" || tab === "superpac" || (isOpenai && openaiView === "candidates")) && (
+        {(tab === "combined" || tab === "anthropac" || tab === "superpac") && (
           <>
             {tab === "combined" && (
               <div className="context-banner">
                 <Info size={18} style={{ color: "var(--accent)", flexShrink: 0, marginTop: 2 }} />
                 <div>
-                  <strong>Combined direct candidate-linked receipts:</strong>{" "}
-                  {formatCurrency(s.anthropacPoliticiansTotal)} AnthroPAC + {formatCurrency(s.employeePoliticiansTotal)} Anthropic personal + {formatCurrency(oa?.candidateTotal ?? 0)} OpenAI personal.
-                  This search lists candidates with recorded direct contributions to candidate-linked committees only. Exact recipients (including campaign, leadership PAC or joint fundraising committee where applicable) appear in the filings. AI-focused PAC independent spending is separate context, never a campaign receipt or proof of a specific donor’s funding. Candidates appearing solely in independent expenditures are excluded from this search. Broad political funds are excluded. California contributions are listed separately. <button type="button" className="inline-pol-btn" onClick={() => handleTabChange("california")}>California state records →</button>{" "}
-                  <button type="button" className="inline-pol-btn" onClick={() => handleTabChange("openai")}>Explore OpenAI disclosures →</button>
+                  <strong>Combined Direct Contributions (AnthroPAC + Individual Employees):</strong>{" "}
+                  Following OpenSecrets&apos;s organization-profile standard, this view totals each
+                  politician&apos;s direct receipts from{" "}
+                  <strong>AnthroPAC (C00946111)</strong> ({formatCurrency(s.anthropacPoliticiansTotal)})
+                  plus itemized personal contributions from individuals listing{" "}
+                  <strong>Anthropic</strong> as their employer ({formatCurrency(s.employeePoliticiansTotal)}
+                  , excluding donations into AnthroPAC itself to prevent double-counting). Individual
+                  employee gifts are personal contributions, not corporate funds; both components are
+                  explicitly separated on every card. Want to see which employees spent the most?{" "}
+                  <button
+                    type="button"
+                    className="inline-pol-btn"
+                    onClick={() => handleTabChange("donors")}
+                  >
+                    Open Top Employee Donors →
+                  </button>
                 </div>
               </div>
             )}
@@ -1161,7 +1124,7 @@ export default function App() {
                   <input
                     type="search"
                     className="search-input"
-                    placeholder="Search name, state, donor, or FEC ID…"
+                    placeholder="Search name, state, or FEC ID…"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     aria-label="Search politicians"
@@ -1212,13 +1175,8 @@ export default function App() {
                     onChange={(e) => setSourceFilter(e.target.value as CombinedSourceFilter)}
                     aria-label="Filter by contribution source"
                   >
-                    <option value="ALL">All direct recipients</option>
-                    <option value="DIRECT">Direct receipts only</option>
-                    <option value="SUPPORT">AI-related PAC support</option>
-                    <option value="OPPOSE">AI-related PAC opposition</option>
-                    <option value="BOTH">Both companies</option>
-                    <option value="ANTHROPIC">Includes Anthropic</option>
-                    <option value="OPENAI">Includes OpenAI</option>
+                    <option value="ALL">PAC + Employees</option>
+                    <option value="BOTH">Both PAC &amp; Employees</option>
                     <option value="PAC">Includes AnthroPAC</option>
                     <option value="EMP">Includes Employees</option>
                   </select>
@@ -1230,8 +1188,7 @@ export default function App() {
                   onChange={(e) => setSortKey(e.target.value as SortKey)}
                   aria-label="Sort results"
                 >
-                  <option value="amount_desc">Highest {tab === "combined" ? "direct receipts" : "amount"} first</option>
-                  {tab === "combined" && <><option value="support_desc">Highest AI PAC support</option><option value="oppose_desc">Highest AI PAC opposition</option></>}
+                  <option value="amount_desc">Highest Amount First</option>
                   <option value="amount_asc">Lowest Amount First</option>
                   <option value="name_asc">Name (A–Z)</option>
                   <option value="state_asc">State (A–Z)</option>
@@ -1244,7 +1201,6 @@ export default function App() {
                   <button
                     type="button"
                     className={viewMode === "grid" ? "active" : ""}
-                    aria-label="Cards"
                     onClick={() => setViewMode("grid")}
                   >
                     <LayoutGrid size={14} />
@@ -1253,7 +1209,6 @@ export default function App() {
                   <button
                     type="button"
                     className={viewMode === "table" ? "active" : ""}
-                    aria-label="Ledger"
                     onClick={() => setViewMode("table")}
                   >
                     <Table2 size={14} />
@@ -1266,7 +1221,7 @@ export default function App() {
             <div className="results-bar">
               <span>
                 Showing <strong>{filteredPoliticians.length}</strong> of{" "}
-                <strong>{tabPoliticians.length}</strong> disclosed politicians · {tab === "combined" ? "Filtered direct receipts:" : "Filtered subtotal:"}{" "}
+                <strong>{tabPoliticians.length}</strong> disclosed politicians · Filtered subtotal:{" "}
                 <strong className="mono">{formatCurrency(filteredTotal)}</strong>
               </span>
               {(query ||
@@ -1336,9 +1291,6 @@ export default function App() {
                                 {p.employeeDonorCount} staff donor{p.employeeDonorCount === 1 ? "" : "s"}
                               </span>
                             )}
-                            {(tab === "combined" || isOpenai) && (p.openaiDirect ?? 0) > 0 && <span className="mini-pill">OpenAI personal</span>}
-                            {tab === "combined" && aiSupport(p) > 0 && <span className="support-pill">Outside support</span>}
-                            {tab === "combined" && aiOppose(p) > 0 && <span className="oppose-pill">Outside opposition</span>}
                             {tab === "anthropac" && p.anthropacLeadership > 0 && (
                               <span className="mini-pill">Incl. Leadership PAC</span>
                             )}
@@ -1357,8 +1309,8 @@ export default function App() {
                           <div>
                             <div className="amount-label">
                               {tab === "combined"
-                                ? "Combined direct (both companies)"
-                                : isOpenai ? "OpenAI personal receipts" : tab === "anthropac"
+                                ? "Combined Direct (PAC + Staff)"
+                                : tab === "anthropac"
                                   ? "AnthroPAC Direct"
                                   : p.superPacSupport > 0 && p.superPacOppose === 0
                                     ? "Super PAC Support (IE)"
@@ -1366,11 +1318,11 @@ export default function App() {
                                       ? "Super PAC Oppose (IE)"
                                       : "Super PAC Combined (IE)"}
                             </div>
-                            <div className="amount-figure">{tab === "combined" && amount === 0 ? "—" : formatCurrency(amount)}</div>
+                            <div className="amount-figure">{formatCurrency(amount)}</div>
                             <div className="amount-sub">
-                              {tab === "combined" && amount === 0 ? "No direct receipts recorded" : tab === "combined"
-                                ? `AnthroPAC ${formatCurrency(p.anthropacDirect)} · Anthropic personal ${formatCurrency(p.employeeDirect)} · OpenAI personal ${formatCurrency(p.openaiDirect ?? 0)}`
-                                : isOpenai ? `${p.openaiEmployeeDonorCount ?? 0} reported donor(s) · Latest: ${formatDate(p.latestDate)}` : tab === "anthropac" && p.employeeDirect > 0
+                              {tab === "combined"
+                                ? `AnthroPAC ${formatCurrency(p.anthropacDirect)} · Staff ${formatCurrency(p.employeeDirect)}`
+                                : tab === "anthropac" && p.employeeDirect > 0
                                   ? `+ ${formatCurrency(p.employeeDirect)} employee personal`
                                   : tab === "superpac" && p.employeeDirect > 0
                                     ? `+ ${formatCurrency(p.employeeDirect)} employee personal`
@@ -1389,15 +1341,10 @@ export default function App() {
                             </span>
                           </div>
                         </div>
-                        {tab === "combined" && (aiSupport(p)>0 || aiOppose(p)>0) && <div className="linked-ie-card">
-                          {aiSupport(p)>0 && <div><strong>AI PAC support (IE):</strong> {formatCurrency(aiSupport(p))}<small> · Public First {formatCurrency(p.superPacSupport)} / OpenAI-linked {formatCurrency(p.linkedPacSupport ?? 0)}</small></div>}
-                          {aiOppose(p)>0 && <div><strong>AI PAC opposition (IE):</strong> {formatCurrency(aiOppose(p))}<small> · Public First {formatCurrency(p.superPacOppose)} / OpenAI-linked {formatCurrency(p.linkedPacOppose ?? 0)}</small></div>}
-                          <small>Outside spending, not campaign receipts.</small>
-                        </div>}
                         {tab === "combined" ? (
                           <div
                             className="donor-stack-bar"
-                            title={`AnthroPAC: ${formatCurrency(p.anthropacDirect)} · Anthropic Employees: ${formatCurrency(p.employeeDirect)} · OpenAI Employees: ${formatCurrency(p.openaiDirect ?? 0)}`}
+                            title={`AnthroPAC: ${formatCurrency(p.anthropacDirect)} · Anthropic Employees: ${formatCurrency(p.employeeDirect)}`}
                           >
                             {p.anthropacDirect > 0 && (
                               <div
@@ -1415,7 +1362,6 @@ export default function App() {
                                 }}
                               />
                             )}
-                            {(p.openaiDirect ?? 0) > 0 && <div className="seg-pac" style={{width: `${Math.max(2, ((p.openaiDirect ?? 0) / maxTabAmount) * 100)}%`}} />}
                           </div>
                         ) : (
                           <div className="amount-bar" aria-hidden="true">
@@ -1439,25 +1385,24 @@ export default function App() {
                       <th className="num">
                         {tab === "combined"
                           ? "Combined Total"
-                          : isOpenai ? "OpenAI personal" : tab === "anthropac"
+                          : tab === "anthropac"
                             ? "AnthroPAC Total"
                             : "Super PAC Total"}
                       </th>
                       <th className="num">
                         {tab === "combined"
                           ? "AnthroPAC"
-                          : isOpenai ? "Anthropic-linked" : tab === "anthropac"
+                          : tab === "anthropac"
                             ? "Campaign / Leadership"
                             : "Support / Oppose"}
                       </th>
                       <th className="num">
                         {tab === "combined"
-                          ? "Anthropic personal"
-                          : isOpenai ? "OpenAI donors" : tab === "anthropac"
+                          ? "Employees"
+                          : tab === "anthropac"
                             ? "Employee Personal"
                             : "AnthroPAC Direct"}
                       </th>
-                      {tab === "combined" && <><th className="num">OpenAI personal</th><th className="num">AI PAC support (IE)</th><th className="num">AI PAC oppose (IE)</th></>}
                       <th>Latest Filing</th>
                       <th>Share</th>
                     </tr>
@@ -1502,7 +1447,7 @@ export default function App() {
                               ? p.anthropacDirect > 0
                                 ? formatCurrency(p.anthropacDirect)
                                 : "—"
-                              : isOpenai ? formatCurrency(p.directCombined) : tab === "anthropac"
+                              : tab === "anthropac"
                                 ? `${formatCurrency(p.anthropacPrincipal)} / ${formatCurrency(p.anthropacLeadership)}`
                                 : `S: ${formatCurrency(p.superPacSupport, true)} · O: ${formatCurrency(p.superPacOppose, true)}`}
                           </td>
@@ -1511,7 +1456,7 @@ export default function App() {
                               ? p.employeeDirect > 0
                                 ? formatCurrency(p.employeeDirect)
                                 : "—"
-                              : isOpenai ? p.openaiEmployeeDonorCount ?? 0 : tab === "anthropac"
+                              : tab === "anthropac"
                                 ? p.employeeDirect > 0
                                   ? formatCurrency(p.employeeDirect)
                                   : "—"
@@ -1519,7 +1464,6 @@ export default function App() {
                                   ? formatCurrency(p.anthropacDirect)
                                   : "—"}
                           </td>
-                          {tab === "combined" && <><td className="num mono">{formatCurrency(p.openaiDirect ?? 0)}</td><td className="num mono">{formatCurrency(aiSupport(p))}</td><td className="num mono">{formatCurrency(aiOppose(p))}</td></>}
                           <td className="mono" style={{ fontSize: 12.5, color: "var(--ink-muted)" }}>
                             {formatDate(p.latestDate)}
                           </td>
@@ -1546,7 +1490,7 @@ export default function App() {
           <div className="footer-disclaimer">
             <strong>Owned by Anthropic (ownedbyanthropic.com)</strong> is an independent,
             non-partisan public campaign finance reference project. It is not affiliated with
-            Anthropic PBC, OpenAI, the Federal Election Commission, or any political committee. All figures
+            Anthropic PBC, the Federal Election Commission, or any political committee. All figures
             are compiled directly from official{" "}
             <a
               href="https://www.fec.gov/data/"
@@ -1556,7 +1500,7 @@ export default function App() {
             >
               FEC.gov
             </a>{" "}
-            2025–2026 disclosure records (Anthropic bulk data vintage {meta.fecBulkDate}; OpenAI API snapshot {oa?.retrievedAt}). Campaign
+            2025–2026 disclosure records (bulk data vintage {meta.fecBulkDate}). Campaign
             contributions and independent expenditures are legally distinct and separated throughout
             this registry.
           </div>
@@ -1566,8 +1510,9 @@ export default function App() {
             <a href="/data/disclosures.json" download>
               JSON Dataset
             </a>
-            <a href="/data/combined-direct.csv" download>Combined Direct CSV</a>
-            <a href="/data/all-candidate-disclosures.csv" download>All candidate disclosures CSV</a>
+            <a href="/data/combined-direct.csv" download>
+              Combined Direct CSV
+            </a>
             <a href="/data/anthropac-direct.csv" download>
               AnthroPAC CSV
             </a>

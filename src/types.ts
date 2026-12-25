@@ -2,16 +2,14 @@ export type PartyCode = "DEM" | "REP" | "IND" | "OTHER";
 export type TabKey =
   | "combined"
   | "anthropac"
-  | "openai"
   | "donors"
   | "superpac"
   | "committees"
-  | "california"
   | "methodology";
 export type ViewMode = "grid" | "table";
 
 export interface Transaction {
-  channel: "anthropac" | "employee" | "openai_employee" | "superpac" | "linked_ie";
+  channel: "anthropac" | "employee" | "superpac";
   subChannel: string;
   supportOppose?: "support" | "oppose";
   date: string;
@@ -51,11 +49,7 @@ export interface Politician {
   anthropacPrincipal: number;
   anthropacLeadership: number;
   employeeDirect: number;
-  openaiDirect?: number;
-  openaiEmployeeDonorCount?: number;
   employeeDonorCount: number;
-  linkedPacSupport?: number;
-  linkedPacOppose?: number;
   superPacSupport: number;
   superPacOppose: number;
   directCombined: number;
@@ -95,7 +89,6 @@ export interface EmployeeDonor {
   name: string;
   occupation: string;
   employer: string;
-  company?: "OpenAI" | "Anthropic";
   location: string;
   total: number;
   toCandidates: number;
@@ -170,24 +163,8 @@ export interface DisclosureDataset {
     anthropacCoverage: string;
     committees: CommitteeMeta[];
     summary: SummaryStats;
-    linkedPACs?: {sourceDate:string;candidatesCount:number;directCount:number;relatedIECount:number};
-    openai?: {
-      retrievedAt: string;
-      maxReceiptDate: string;
-      apiRows: number;
-      receiptsCount: number;
-      candidateCount: number;
-      donorCount: number;
-      candidateTotal: number;
-      donorTotal: number;
-      superPacTotal: number;
-      partyJfcTotal: number;
-      crossSourceDuplicates: number;
-      otherReportedReceipts: { name: string; employer: string; date: string; amount: number; committee: string; committeeId: string; line: string; url: string }[];
-    };
   };
   politicians: Politician[];
   partyCaucusCommittees: PartyCaucusCommittee[];
   employeeDonors: EmployeeDonor[];
-  openaiDonors?: EmployeeDonor[];
 }

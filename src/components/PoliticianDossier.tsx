@@ -12,7 +12,7 @@ import { CopyLinkButton } from "./CopyLinkButton";
 
 interface PoliticianDossierProps {
   politician: Politician | null;
-  initialChannel?: "all" | "anthropac" | "employee" | "openai_employee" | "superpac" | "linked_ie";
+  initialChannel?: "all" | "anthropac" | "employee" | "superpac";
   onClose: () => void;
 }
 
@@ -22,7 +22,7 @@ export function PoliticianDossier({
   onClose,
 }: PoliticianDossierProps) {
   const [channelFilter, setChannelFilter] = useState<
-    "all" | "anthropac" | "employee" | "openai_employee" | "superpac" | "linked_ie"
+    "all" | "anthropac" | "employee" | "superpac"
   >(initialChannel);
 
   useEffect(() => {
@@ -65,13 +65,13 @@ export function PoliticianDossier({
         </>
       );
     }
-    if (t.channel === "employee" || t.channel === "openai_employee") {
+    if (t.channel === "employee") {
       return (
         <>
           <div className="txn-title">
             {t.donorName || "Individual Donor"}
             <span className="mini-pill" style={{ marginLeft: 8 }}>
-              {t.channel === "openai_employee" ? "OpenAI personal contribution" : "Anthropic personal contribution"}
+              Personal Contribution
             </span>
           </div>
           <div className="txn-sub">
@@ -172,15 +172,15 @@ export function PoliticianDossier({
                 className="dossier-metric-val"
                 style={{
                   color:
-                    politician.directCombined + (politician.openaiDirect ?? 0) > 0
+                    politician.directCombined > 0
                       ? "var(--accent)"
                       : "var(--ink-muted)",
                 }}
               >
-                {formatCurrency(politician.directCombined + (politician.openaiDirect ?? 0))}
+                {formatCurrency(politician.directCombined)}
               </div>
               <div className="dossier-metric-note">
-                AnthroPAC + Anthropic and OpenAI personal receipts
+                AnthroPAC + Employee personal total
               </div>
             </div>
 
@@ -196,7 +196,7 @@ export function PoliticianDossier({
             </div>
 
             <div className="dossier-metric">
-              <div className="dossier-metric-label">Anthropic Personal</div>
+              <div className="dossier-metric-label">Employee Personal</div>
               <div className="dossier-metric-val">
                 {formatCurrency(politician.employeeDirect)}
               </div>
@@ -207,11 +207,6 @@ export function PoliticianDossier({
               </div>
             </div>
 
-            <div className="dossier-metric">
-              <div className="dossier-metric-label">OpenAI Personal</div>
-              <div className="dossier-metric-val">{formatCurrency(politician.openaiDirect ?? 0)}</div>
-              <div className="dossier-metric-note">{politician.openaiEmployeeDonorCount ?? 0} reported donor(s); not corporate</div>
-            </div>
             <div className="dossier-metric">
               <div className="dossier-metric-label">Super PAC IEs</div>
               <div className="dossier-metric-val">
@@ -225,13 +220,6 @@ export function PoliticianDossier({
             </div>
           </div>
 
-          {((politician.linkedPacSupport ?? 0) > 0 || (politician.linkedPacOppose ?? 0) > 0) && (
-            <div className="context-banner" style={{marginBottom:18}}><div>
-              <strong>Outside spending — not received by this campaign.</strong>
-              <div>OpenAI-linked AI PACs: support {formatCurrency(politician.linkedPacSupport ?? 0)} · opposition {formatCurrency(politician.linkedPacOppose ?? 0)}</div>
-              <small>Not attributable to a particular company or donor. Select a channel below to review the individual notices.</small>
-            </div></div>
-          )}
           <div className="ext-links">
             {primaryFecId && (
               <a
@@ -287,10 +275,8 @@ export function PoliticianDossier({
                 [
                   ["all", "All"],
                   ["anthropac", "AnthroPAC"],
-                  ["employee", "Anthropic personal"],
-                  ["openai_employee", "OpenAI personal"],
-                  ["superpac", "Public First IEs"],
-                  ["linked_ie", "OpenAI-linked AI PAC IEs"],
+                  ["employee", "Employees"],
+                  ["superpac", "Super PAC"],
                 ] as const
               ).map(([key, label]) => (
                 <button
