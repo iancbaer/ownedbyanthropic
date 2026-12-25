@@ -17,26 +17,16 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
           style={{ color: "var(--accent)", flexShrink: 0, marginTop: 2 }}
         />
         <div>
-          <strong>Primary-Source Transparency Standard:</strong> Every dollar,
-          date, and recipient on <strong>ownedbyanthropic.com</strong> is
-          compiled directly from official{" "}
-          <a
-            href="https://www.fec.gov/data/browse-data/?tab=bulk-data"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ color: "var(--accent)", fontWeight: 600 }}
-          >
-            Federal Election Commission (FEC)
-          </a>{" "}
-          2025–2026 bulk disclosure files (baseline {meta.fecBulkDate}) and linked original filings. Coverage varies by filing and committee. We do
-          not editorialize, score, or conflate legally distinct spending
-          channels.
+          <strong>Sources and coverage.</strong> We compare receipts and spending using{" "}
+          <a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">FEC bulk files</a> and individual filings.
+          Federal coverage starts with the {meta.cycle} cycle ({meta.fecBulkDate}). Reporting periods vary by committee.
+          California has a separate state ledger and reporting calendar.
         </div>
       </div>
 
       <div className="method-grid">
         <section className="method-card">
-          <h3>1. Why Direct Corporate Donations Are Illegal</h3>
+          <h3>1. Sources of federal contributions</h3>
           <p>
             Under federal campaign finance law (<strong>52 U.S.C. § 30118</strong>),
             corporations such as Anthropic PBC are legally prohibited from
@@ -44,9 +34,7 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
             candidates or national party committees.
           </p>
           <p>
-            Instead, political spending connected to a corporation flows through
-            three legally separate channels disclosed to the FEC, each kept
-            strictly separated on this registry:
+            We group federal disclosures into three channels.
           </p>
           <ul>
             <li>
@@ -76,7 +64,7 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
             leadership PACs, and national party/caucus committees.
           </p>
           <p>
-            Our <strong>AnthroPAC Direct</strong> tab totals all net Schedule B
+            Our <strong>AnthroPAC Only</strong> tab totals all net Schedule B
             disbursements (including refund/void adjustments) to each
             politician&apos;s principal campaign committee plus any verified
             single-politician Leadership PAC or Joint Fundraising Committee,
@@ -90,9 +78,7 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
         <section className="method-card">
           <h3>3. Individual Employee &amp; Executive Giving</h3>
           <p>
-            Per FEC identification rules, donors giving more than $200 in an
-            election cycle must disclose their employer on Schedule A. The{" "}
-            <strong>Employee Giving</strong> tab aggregates itemized personal
+            The <strong>All Direct</strong> tab includes itemized personal
             contributions to principal and authorized federal candidate
             committees where the employer matches{" "}
             <span className="mono">\bANTHROPIC\b</span> (explicitly excluding
@@ -199,9 +185,11 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
           <p>
             Journalists, researchers, and citizens can download the exact
             reconciled datasets powering this registry for independent
-            verification and analysis:
+            verification and analysis.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 14 }}>
+            <a className="btn" href="/data/california-receipts.csv" download>California (CSV)</a>
+            <a className="btn" href="/data/california.json" download>California including audit (JSON)</a>
             <a className="btn btn-primary" href="/data/combined-direct.csv" download>
               <Download size={14} />
               Combined Direct (CSV)
@@ -224,7 +212,7 @@ export function MethodologyView({ dataset }: MethodologyViewProps) {
             </a>
             <a className="btn" href="/data/disclosures.json" download>
               <Download size={14} />
-              Full Registry (JSON)
+              Federal data (JSON)
             </a>
           </div>
         </section>

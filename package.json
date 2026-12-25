@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/render.mjs",
+    "review": "npm run build && node scripts/review.mjs",
+    "test": "npm run review && python3 -B scripts/validate.py",
     "preview": "vite preview",
     "cf:types": "wrangler types",
     "cf:dev": "wrangler dev",

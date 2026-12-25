@@ -35,7 +35,8 @@ import {
 import { Portrait } from "./components/Portrait";
 import { PoliticianDossier } from "./components/PoliticianDossier";
 import { DonorDossier } from "./components/DonorDossier";
-import { MethodologyView } from "./components/MethodologyView";
+import { Spotlight, FooterLinks, Navigation } from "./Journal";
+import { currentPath, pushPath } from "./location";
 import { CopyLinkButton } from "./components/CopyLinkButton";
 
 type SortKey = "amount_desc" | "amount_asc" | "name_asc" | "state_asc" | "recent_desc";
@@ -48,9 +49,7 @@ type DonorSortKey =
   | "name_asc";
 type DonorCatFilter = "ALL" | "CAND" | "SUPERPAC" | "PARTY" | "ANTHROPAC";
 
-export default function App() {
-  const [dataset, setDataset] = useState<DisclosureDataset | null>(null);
-  const [error, setError] = useState<string | null>(null);
+export default function App({dataset}: {dataset: DisclosureDataset}) {
   const [tab, setTab] = useState<TabKey>("combined");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [query, setQuery] = useState("");
@@ -69,7 +68,7 @@ export default function App() {
   const [selectedDonor, setSelectedDonor] = useState<EmployeeDonor | null>(null);
 
   const syncRouteFromLocation = useCallback((data: DisclosureDataset) => {
-    const pathname = window.location.pathname;
+    const pathname = currentPath();
     if (pathname.startsWith("/p/")) {
       const slug = decodeURIComponent(pathname.slice(3).replace(/\/+$/, ""));
       const found = data.politicians.find((p) => p.slug === slug || p.id === slug);
@@ -96,7 +95,7 @@ export default function App() {
       if (found) {
         setSelectedDonor(null);
         setSelectedPol(found);
-        window.history.replaceState(null, "", `/p/${found.slug}`);
+        pushPath(`/p/${found.slug}`);
         return;
       }
     }
@@ -105,20 +104,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    fetch("/data/disclosures.json?v=20261221-1")
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<DisclosureDataset>;
-      })
-      .then((data) => {
-        setDataset(data);
-        syncRouteFromLocation(data);
-      })
-      .catch((err) => setError(err instanceof Error ? err.message : String(err)));
-  }, [syncRouteFromLocation]);
-
-  useEffect(() => {
-    if (!dataset) return;
+    syncRouteFromLocation(dataset);
     const onPopState = () => syncRouteFromLocation(dataset);
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -127,20 +113,20 @@ export default function App() {
   const openPolDossier = (pol: Politician) => {
     setSelectedDonor(null);
     setSelectedPol(pol);
-    window.history.pushState(null, "", `/p/${pol.slug}`);
+    pushPath(`/p/${pol.slug}`);
   };
 
   const openDonorDossier = (donor: EmployeeDonor) => {
     setSelectedPol(null);
     setSelectedDonor(donor);
-    window.history.pushState(null, "", `/d/${donor.slug}`);
+    pushPath(`/d/${donor.slug}`);
   };
 
   const closeDossier = () => {
     setSelectedPol(null);
     setSelectedDonor(null);
-    if (window.location.pathname !== "/" || window.location.hash) {
-      window.history.pushState(null, "", "/");
+    if (currentPath() !== "/") {
+      pushPath("/");
     }
   };
 
@@ -306,27 +292,6 @@ export default function App() {
     setSortKey("amount_desc");
   };
 
-  if (error) {
-    return (
-      <div className="main-container">
-        <div className="empty-state">
-          <h2>Unable to load FEC disclosure dataset</h2>
-          <p>{error}</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!dataset) {
-    return (
-      <div className="main-container">
-        <div className="empty-state">
-          <p className="mono">Loading verified FEC 2025–2026 disclosure registry…</p>
-        </div>
-      </div>
-    );
-  }
-
   const { meta, partyCaucusCommittees, employeeDonors } = dataset;
   const s = meta.summary;
 
@@ -396,7 +361,7 @@ export default function App() {
         <div className="topbar-inner">
           <div className="topbar-badge">
             <span className="live-dot" aria-hidden="true" />
-            <span>Public Campaign Finance Disclosure Registry · FEC {meta.cycle}</span>
+            <span>Federal campaign finance · FEC {meta.cycle}</span>
           </div>
           <div className="topbar-meta">
             <span>FEC Bulk Refresh: {meta.fecBulkDate}</span>
@@ -411,6 +376,7 @@ export default function App() {
         </div>
       </div>
 
+      <Navigation path="/"/>
       <header className="masthead">
         <div className="masthead-inner">
           <div className="brand-row">
@@ -427,10 +393,8 @@ export default function App() {
                 </div>
               </div>
               <p className="brand-subtitle">
-                An independent registry of <strong>Federal Election Commission (FEC)</strong> records:
-                contributions by <strong>AnthroPAC (C00946111)</strong>, personal contributions from
-                donors who list Anthropic as their employer, and separate independent expenditures by
-                PACs in the <strong>Public First</strong> network.
+                Track <strong>AnthroPAC</strong> payments and personal gifts from donors listing Anthropic as their employer.
+                See <a href="/california">California corporate contributions</a> separately. Federal campaign receipts exclude independent spending.
               </p>
             </div>
 
@@ -439,17 +403,13 @@ export default function App() {
                 <Download size={14} />
                 Export CSV
               </a>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => handleTabChange("methodology")}
-              >
-                <BookOpen size={14} />
-                Sources &amp; Methodology
-              </button>
+              <a className="btn btn-primary" href="/research">
+                <BookOpen size={14} /> Research &amp; investigations
+              </a>
             </div>
           </div>
 
+          <Spotlight/>
           <div className="kpi-grid" role="region" aria-label="FEC disclosure summary totals">
             <button
               type="button"
@@ -672,19 +632,12 @@ export default function App() {
             <span className="tab-count">{s.anthropacPartyCaucusCount}</span>
           </button>
 
-          <button
-            type="button"
-            className={`tab-btn ${tab === "methodology" ? "active" : ""}`}
-            onClick={() => handleTabChange("methodology")}
-          >
-            <BookOpen size={15} />
-            Methodology
-          </button>
+          <a className="tab-btn" href="/methodology"><BookOpen size={15}/> Methodology</a>
         </div>
       </nav>
 
       <main className="main-container">
-        {tab === "methodology" && <MethodologyView dataset={dataset} />}
+
 
         {tab === "donors" && (
           <div>
@@ -695,8 +648,7 @@ export default function App() {
               />
               <div>
                 <strong>Top Individual Donors Listing Anthropic as Employer (FEC Schedule A):</strong>{" "}
-                Federal law (52 U.S.C. § 30104) requires public disclosure of personal political
-                contributions over $200. This directory totals each individual&apos;s disclosed
+                This directory totals each individual&apos;s disclosed
                 2025–2026 federal giving across{" "}
                 <strong>federal candidate campaigns</strong>,{" "}
                 <strong>super PACs</strong> (including Public First, Project 218, Dream NYC, and
@@ -813,7 +765,7 @@ export default function App() {
                       className="pol-card"
                       onClick={() => openDonorDossier(d)}
                       onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
+                        if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
                           e.preventDefault();
                           openDonorDossier(d);
                         }
@@ -1065,15 +1017,9 @@ export default function App() {
               <div className="context-banner">
                 <Info size={18} style={{ color: "var(--accent)", flexShrink: 0, marginTop: 2 }} />
                 <div>
-                  <strong>Combined Direct Contributions (AnthroPAC + Individual Employees):</strong>{" "}
-                  Following OpenSecrets&apos;s organization-profile standard, this view totals each
-                  politician&apos;s direct receipts from{" "}
-                  <strong>AnthroPAC (C00946111)</strong> ({formatCurrency(s.anthropacPoliticiansTotal)})
-                  plus itemized personal contributions from individuals listing{" "}
-                  <strong>Anthropic</strong> as their employer ({formatCurrency(s.employeePoliticiansTotal)}
-                  , excluding donations into AnthroPAC itself to prevent double-counting). Individual
-                  employee gifts are personal contributions, not corporate funds; both components are
-                  explicitly separated on every card. Want to see which employees spent the most?{" "}
+                  <strong>Federal receipts.</strong> The combined ranking includes {formatCurrency(s.anthropacPoliticiansTotal)} from AnthroPAC
+                  to campaigns and affiliated committees plus {formatCurrency(s.employeePoliticiansTotal)} in personal gifts.
+                  Employer information comes from filings. It does not establish company direction.{" "}
                   <button
                     type="button"
                     className="inline-pol-btn"
@@ -1089,13 +1035,9 @@ export default function App() {
               <div className="context-banner">
                 <Info size={18} style={{ color: "var(--accent)", flexShrink: 0, marginTop: 2 }} />
                 <div>
-                  <strong>Direct Contributions Accepted from AnthroPAC (C00946111):</strong> Federal
-                  law (52 U.S.C. § 30118) bars direct corporate treasury donations to federal
-                  candidates. Every politician listed below directly accepted contributions from{" "}
-                  <strong>Anthropic PBC Political Action Committee</strong> (funded by voluntary
-                  Anthropic employee contributions) to their principal campaign committee or
-                  affiliated leadership PAC. Use <strong>Copy link</strong> on any card to share a
-                  direct permalink (<code>ownedbyanthropic.com/p/…</code>).
+                  <strong>AnthroPAC payments.</strong> Principal campaigns received {formatCurrency(s.anthropacPrincipalTotal)}.
+                  Related leadership PACs and joint fundraising committees received {formatCurrency(s.anthropacLeadershipTotal)}.
+                  Check the recipient in each filing. <a href="/research/who-received-anthropac-checks">See how the rankings change</a>.
                 </div>
               </div>
             )}
@@ -1265,7 +1207,7 @@ export default function App() {
                       className="pol-card"
                       onClick={() => openPolDossier(p)}
                       onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
+                        if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
                           e.preventDefault();
                           openPolDossier(p);
                         }
@@ -1274,7 +1216,7 @@ export default function App() {
                       <div className="pol-card-top">
                         <Portrait src={p.photoUrl} name={p.name} size="card" rank={rank} />
                         <div className="pol-identity">
-                          <h2 className="pol-name">{p.name}</h2>
+                          <h2 className="pol-name"><a href={"/p/"+p.slug} onClick={e=>{e.stopPropagation(); if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();openPolDossier(p)}}}>{p.name}</a></h2>
                           <p className="pol-role">{formatRoleLabel(p)}</p>
                           <div className="badge-row">
                             <span className={`party-pill party-${p.party}`}>
@@ -1292,7 +1234,7 @@ export default function App() {
                               </span>
                             )}
                             {tab === "anthropac" && p.anthropacLeadership > 0 && (
-                              <span className="mini-pill">Incl. Leadership PAC</span>
+                              <span className="mini-pill">Incl. linked committee</span>
                             )}
                             {tab === "superpac" && p.superPacSupport > 0 && (
                               <span className="support-pill">Support</span>
@@ -1488,25 +1430,12 @@ export default function App() {
       <footer className="site-footer">
         <div className="footer-inner">
           <div className="footer-disclaimer">
-            <strong>Owned by Anthropic (ownedbyanthropic.com)</strong> is an independent,
-            non-partisan public campaign finance reference project. It is not affiliated with
-            Anthropic PBC, the Federal Election Commission, or any political committee. All figures
-            are compiled directly from official{" "}
-            <a
-              href="https://www.fec.gov/data/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ textDecoration: "underline" }}
-            >
-              FEC.gov
-            </a>{" "}
-            2025–2026 disclosure records (bulk data vintage {meta.fecBulkDate}). Campaign
-            contributions and independent expenditures are legally distinct and separated throughout
-            this registry.
+            <strong>Owned by Anthropic</strong> is an independent public research project. Federal records come from the <a href="https://www.fec.gov/data/">FEC</a>.
+            State records come from the <a href="https://powersearch.sos.ca.gov/">California Secretary of State</a>. Neither a payment nor outside spending establishes a politician’s motive.
           </div>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontFamily: "var(--font-mono)", fontSize: 12 }}>
             <a href="/committee-report" referrerPolicy="no-referrer">Committee report</a>
-            <a href="/committee-report?privacy=1#privacy" referrerPolicy="no-referrer">Privacy</a>
+            <a href="/california">California</a>
             <a href="/data/disclosures.json" download>
               JSON Dataset
             </a>
@@ -1519,23 +1448,10 @@ export default function App() {
             <a href="/data/top-employee-donors.csv" download>
               Employee Donors CSV
             </a>
-            <button
-              type="button"
-              onClick={() => handleTabChange("methodology")}
-              style={{
-                background: "none",
-                border: "none",
-                padding: 0,
-                font: "inherit",
-                color: "inherit",
-                textDecoration: "underline",
-                cursor: "pointer",
-              }}
-            >
-              Methodology
-            </button>
+            <a href="/data/california-receipts.csv" download>California CSV</a>
           </div>
         </div>
+        <FooterLinks/>
       </footer>
 
       <PoliticianDossier

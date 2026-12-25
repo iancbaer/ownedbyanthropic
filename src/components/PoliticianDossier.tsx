@@ -9,9 +9,11 @@ import {
 } from "../utils";
 import { Portrait } from "./Portrait";
 import { CopyLinkButton } from "./CopyLinkButton";
+import { ReceiptStory } from "./ReceiptStory";
 
 interface PoliticianDossierProps {
   politician: Politician | null;
+  standalone?: boolean;
   initialChannel?: "all" | "anthropac" | "employee" | "superpac";
   onClose: () => void;
 }
@@ -19,6 +21,7 @@ interface PoliticianDossierProps {
 export function PoliticianDossier({
   politician,
   initialChannel = "all",
+  standalone = false,
   onClose,
 }: PoliticianDossierProps) {
   const [channelFilter, setChannelFilter] = useState<
@@ -44,6 +47,7 @@ export function PoliticianDossier({
     channelFilter === "all" ? true : t.channel === channelFilter,
   );
 
+  const Heading = standalone ? "h1" : "h2";
   const primaryFecId = politician.fecIds[0];
 
   const renderTxnDetail = (t: Transaction) => {
@@ -110,12 +114,12 @@ export function PoliticianDossier({
 
   return (
     <div
-      className="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
+      className={standalone ? "full-profile" : "modal-backdrop"}
+      role={standalone ? "region" : "dialog"}
+      aria-modal={standalone ? undefined : true}
       aria-labelledby="dossier-heading"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (!standalone && e.target === e.currentTarget) onClose();
       }}
     >
       <div className="dossier-drawer">
@@ -127,9 +131,9 @@ export function PoliticianDossier({
               size="dossier"
             />
             <div>
-              <h2 id="dossier-heading" className="dossier-title">
+              <Heading id="dossier-heading" className="dossier-title">
                 {politician.name}
-              </h2>
+              </Heading>
               <p className="pol-role" style={{ marginBottom: 8 }}>
                 {formatRoleLabel(politician)}
               </p>
@@ -152,7 +156,7 @@ export function PoliticianDossier({
             type="button"
             className="dossier-close"
             onClick={onClose}
-            aria-label="Close disclosure dossier"
+            aria-label={standalone ? "Return to federal registry" : "Close disclosure dossier"}
           >
             <X size={18} />
           </button>
@@ -191,7 +195,7 @@ export function PoliticianDossier({
               </div>
               <div className="dossier-metric-note">
                 Campaign: {formatCurrency(politician.anthropacPrincipal)} ·
-                Leadership PAC: {formatCurrency(politician.anthropacLeadership)}
+                Linked committees: {formatCurrency(politician.anthropacLeadership)}
               </div>
             </div>
 
@@ -219,6 +223,9 @@ export function PoliticianDossier({
               </div>
             </div>
           </div>
+
+          <ReceiptStory politician={politician} />
+          <p className="paper-trail"><a href="/research/employee-gifts-and-anthropac">How to read the totals</a> · <a href="/corrections">Report an error</a></p>
 
           <div className="ext-links">
             {primaryFecId && (

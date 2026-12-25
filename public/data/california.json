@@ -1,0 +1,1747 @@
+{
+  "dataDate": "2026-12-10",
+  "reviewedAt": "2026-12-25",
+  "source": "https://powersearch.sos.ca.gov/advanced.php",
+  "contributor": "Anthropic PBC",
+  "summary": {
+    "count": 50,
+    "regularCount": 49,
+    "lateCount": 9,
+    "regular": 210400,
+    "late": 35900,
+    "total": 246300
+  },
+  "campaigns": [
+    {
+      "name": "Patrick Ahrens",
+      "slug": "patrick-ahrens",
+      "office": "State Assembly",
+      "district": "26",
+      "year": 2026,
+      "committee": "Patrick Ahrens for Assembly 2026",
+      "committeeId": "1476866",
+      "regular": 11800,
+      "late": 0,
+      "total": 11800,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476866&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476866&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-06-02",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3180278-IDT289",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476866&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3199511-IDT319",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476866&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Sabrina Cervantes",
+      "slug": "sabrina-cervantes",
+      "office": "Secretary of State",
+      "district": null,
+      "year": 2030,
+      "committee": "Sabrina Cervantes for Secretary of State 2030",
+      "committeeId": "1478172",
+      "regular": 11800,
+      "late": 0,
+      "total": 11800,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478172&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478172&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-06-02",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3175503-IDT61",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478172&view=received&page=*",
+          "mirrorIds": [
+            "3163257-IDT61"
+          ]
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 2000,
+          "type": "regular",
+          "id": "3199195-IDT67",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478172&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 3900,
+          "type": "regular",
+          "id": "3199195-IDT71",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478172&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Monique Limón",
+      "slug": "monique-limon",
+      "office": "State Controller",
+      "district": null,
+      "year": 2030,
+      "committee": "Limon for State Controller 2030",
+      "committeeId": "1479206",
+      "regular": 11800,
+      "late": 0,
+      "total": 11800,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479206&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479206&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-06-02",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3180654-IDT76",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479206&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3215495-IDT82",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479206&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Robert Rivas",
+      "slug": "robert-rivas",
+      "office": "State Assembly",
+      "district": "29",
+      "year": 2026,
+      "committee": "Robert Rivas for Assembly 2026",
+      "committeeId": "1476818",
+      "regular": 11800,
+      "late": 0,
+      "total": 11800,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476818&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476818&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-06-02",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3180620-IDT545",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476818&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3199518-IDT558",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476818&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Buffy Wicks",
+      "slug": "buffy-wicks",
+      "office": "State Assembly",
+      "district": "14",
+      "year": 2026,
+      "committee": "Buffy Wicks for Assembly 2026",
+      "committeeId": "1477654",
+      "regular": 11800,
+      "late": 0,
+      "total": 11800,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477654&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477654&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-06-02",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3180608-19808555",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477654&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3199953-19968275",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477654&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Cottie Petrie-Norris",
+      "slug": "cottie-petrie-norris",
+      "office": "State Assembly",
+      "district": "73",
+      "year": 2026,
+      "committee": "Cottie Petrie-Norris for Assembly 2026",
+      "committeeId": "1476936",
+      "regular": 4000,
+      "late": 5900,
+      "total": 9900,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476936&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476936&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-06-02",
+          "amount": 4000,
+          "type": "regular",
+          "id": "3180629-IDT92",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476936&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 5900,
+          "type": "late",
+          "id": "3225275-IDT131",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476936&view=late1&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Lena Gonzalez",
+      "slug": "lena-gonzalez",
+      "office": "State Controller",
+      "district": null,
+      "year": 2030,
+      "committee": "Lena Gonzalez for State Controller 2030",
+      "committeeId": "1479399",
+      "regular": 4000,
+      "late": 5800,
+      "total": 9800,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479399&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479399&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 4000,
+          "type": "regular",
+          "id": "3199390-IDT59",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479399&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 5800,
+          "type": "late",
+          "id": "3228770-IDT60",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479399&view=late1&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Steve Padilla",
+      "slug": "steve-padilla",
+      "office": "State Senate",
+      "district": "18",
+      "year": 2026,
+      "committee": "Steve Padilla for State Senate 2026",
+      "committeeId": "1457367",
+      "regular": 8900,
+      "late": 0,
+      "total": 8900,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1457367&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1457367&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-06-02",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3179150-IDT48",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1457367&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3199272-IDT55",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1457367&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Eloise Reyes",
+      "slug": "eloise-reyes",
+      "office": "Attorney General",
+      "district": null,
+      "year": 2030,
+      "committee": "Eloise Reyes for Attorney General 2030",
+      "committeeId": "1482682",
+      "regular": 0,
+      "late": 6800,
+      "total": 6800,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1482682&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1482682&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-10-30",
+          "amount": 6800,
+          "type": "late",
+          "id": "3231198-IDT7",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1482682&view=late1&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Rebecca Bauer-Kahan",
+      "slug": "rebecca-bauer-kahan",
+      "office": "State Assembly",
+      "district": "16",
+      "year": 2026,
+      "committee": "Rebecca Bauer-Kahan for Assembly 2026",
+      "committeeId": "1478383",
+      "regular": 5900,
+      "late": 0,
+      "total": 5900,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478383&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478383&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3199265-IDT34",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478383&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Isaac Bryan",
+      "slug": "isaac-bryan",
+      "office": "State Assembly",
+      "district": "55",
+      "year": 2026,
+      "committee": "Bryan for Assembly 2026",
+      "committeeId": "1477262",
+      "regular": 3000,
+      "late": 2900,
+      "total": 5900,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477262&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477262&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199946-6390682",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477262&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 2900,
+          "type": "late",
+          "id": "3225360-6474348",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477262&view=late1&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Christopher Cabaldon",
+      "slug": "christopher-cabaldon",
+      "office": "State Senate",
+      "district": "3",
+      "year": 2028,
+      "committee": "Christopher Cabaldon for Senate 2028",
+      "committeeId": "1477017",
+      "regular": 5900,
+      "late": 0,
+      "total": 5900,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477017&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477017&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3199284-IDT20",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477017&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Matt Haney",
+      "slug": "matt-haney",
+      "office": "State Assembly",
+      "district": "17",
+      "year": 2026,
+      "committee": "Matt Haney for Assembly 2026",
+      "committeeId": "1476944",
+      "regular": 5900,
+      "late": 0,
+      "total": 5900,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476944&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476944&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3199660-IDT52",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476944&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Josh Lowenthal",
+      "slug": "josh-lowenthal",
+      "office": "State Assembly",
+      "district": "69",
+      "year": 2026,
+      "committee": "Josh Lowenthal for Assembly 2026",
+      "committeeId": "1477066",
+      "regular": 3000,
+      "late": 2900,
+      "total": 5900,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477066&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477066&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199512-IDT116",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477066&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 2900,
+          "type": "late",
+          "id": "3225294-IDT162",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477066&view=late1&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Liz Ortega-Toro",
+      "slug": "liz-ortega-toro",
+      "office": "State Assembly",
+      "district": "20",
+      "year": 2026,
+      "committee": "Liz Ortega-Toro for Assembly 2026",
+      "committeeId": "1476938",
+      "regular": 3000,
+      "late": 2900,
+      "total": 5900,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476938&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476938&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199466-IDT153",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476938&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 2900,
+          "type": "late",
+          "id": "3225198-IDT179",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476938&view=late1&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Gail Pellerin",
+      "slug": "gail-pellerin",
+      "office": "State Assembly",
+      "district": "28",
+      "year": 2026,
+      "committee": "Gail Pellerin for Assembly 2026",
+      "committeeId": "1476812",
+      "regular": 3000,
+      "late": 2900,
+      "total": 5900,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476812&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476812&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199473-IDT27",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476812&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 2900,
+          "type": "late",
+          "id": "3225278-IDT31",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476812&view=late1&page=*",
+          "mirrorIds": [
+            "3228507-IDT31"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Blanca E. Rubio",
+      "slug": "blanca-e-rubio",
+      "office": "State Assembly",
+      "district": "48",
+      "year": 2026,
+      "committee": "Blanca Rubio for Assembly 2026",
+      "committeeId": "1477068",
+      "regular": 5900,
+      "late": 0,
+      "total": 5900,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477068&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477068&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3199070-IDT48",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477068&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Catherine Stefani",
+      "slug": "catherine-stefani",
+      "office": "State Assembly",
+      "district": "19",
+      "year": 2026,
+      "committee": "Catherine Stefani for Assembly 2026",
+      "committeeId": "1477293",
+      "regular": 5900,
+      "late": 0,
+      "total": 5900,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477293&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477293&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "type": "regular",
+          "id": "3199422-IDT15",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477293&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Chris Ward",
+      "slug": "chris-ward",
+      "office": "State Assembly",
+      "district": "78",
+      "year": 2026,
+      "committee": "Chris Ward for Assembly 2026",
+      "committeeId": "1477391",
+      "regular": 3000,
+      "late": 2900,
+      "total": 5900,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477391&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477391&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199227-A-157081",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477391&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 2900,
+          "type": "late",
+          "id": "3225279-P1-157442",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477391&view=late1&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Lori Wilson",
+      "slug": "lori-wilson",
+      "office": "State Assembly",
+      "district": "11",
+      "year": 2026,
+      "committee": "Lori Wilson for Assembly 2026",
+      "committeeId": "1477317",
+      "regular": 3000,
+      "late": 2900,
+      "total": 5900,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477317&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477317&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199319-INC1139",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477317&view=received&page=*",
+          "mirrorIds": []
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 2900,
+          "type": "late",
+          "id": "3225354-INC1364",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477317&view=late1&page=*",
+          "mirrorIds": [
+            "3230033-INC1364"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ash Kalra",
+      "slug": "ash-kalra",
+      "office": "State Assembly",
+      "district": "25",
+      "year": 2026,
+      "committee": "Ash Kalra for Assembly 2026",
+      "committeeId": "1478352",
+      "regular": 4000,
+      "late": 0,
+      "total": 4000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478352&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478352&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 4000,
+          "type": "regular",
+          "id": "3199924-INC995",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478352&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Dawn J. Addis",
+      "slug": "dawn-j-addis",
+      "office": "State Assembly",
+      "district": "30",
+      "year": 2026,
+      "committee": "Dawn Addis for Assembly 2026",
+      "committeeId": "1476973",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476973&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476973&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199332-IDT2317",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476973&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Cecilia Aguiar-Curry",
+      "slug": "cecilia-aguiar-curry",
+      "office": "State Assembly",
+      "district": "4",
+      "year": 2026,
+      "committee": "Cecilia Aguiar-Curry for Assembly 2026",
+      "committeeId": "1476841",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476841&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476841&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199203-IDT22",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476841&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "David Alvarez",
+      "slug": "david-alvarez",
+      "office": "State Assembly",
+      "district": "80",
+      "year": 2026,
+      "committee": "David Alvarez for Assembly 2026",
+      "committeeId": "1477297",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477297&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477297&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199267-IDT97",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477297&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Jesse Arreguín",
+      "slug": "jesse-arreguin",
+      "office": "State Senate",
+      "district": "7",
+      "year": 2028,
+      "committee": "Arreguin for Senate 2028",
+      "committeeId": "1478253",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478253&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478253&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3214239-INC695",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478253&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Angelique Ashby",
+      "slug": "angelique-ashby",
+      "office": "State Senate",
+      "district": "8",
+      "year": 2026,
+      "committee": "Angelique Ashby for Senate 2026",
+      "committeeId": "1456818",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1456818&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1456818&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-06-02",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3180173-INC2149",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1456818&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Mia Bonta",
+      "slug": "mia-bonta",
+      "office": "State Assembly",
+      "district": "18",
+      "year": 2026,
+      "committee": "Mia Bonta for Assembly 2026",
+      "committeeId": "1477774",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477774&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477774&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199376-IDT64",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477774&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Jessica Caloza",
+      "slug": "jessica-caloza",
+      "office": "State Assembly",
+      "district": "52",
+      "year": 2026,
+      "committee": "Caloza for Assembly 2026",
+      "committeeId": "1476900",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476900&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476900&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199416-IDT271",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476900&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Juan Carrillo",
+      "slug": "juan-carrillo",
+      "office": "State Assembly",
+      "district": "39",
+      "year": 2026,
+      "committee": "Juan Carrillo for Assembly 2026",
+      "committeeId": "1477268",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477268&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477268&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199623-INC1050",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477268&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Dave Cortese",
+      "slug": "dave-cortese",
+      "office": "State Senate",
+      "district": "15",
+      "year": 2028,
+      "committee": "Dave Cortese for Senate 2028",
+      "committeeId": "1477250",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477250&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477250&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199506-INC1549",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477250&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Sade Elhawary",
+      "slug": "sade-elhawary",
+      "office": "State Assembly",
+      "district": "57",
+      "year": 2026,
+      "committee": "Sade Elhawary for Assembly 2026",
+      "committeeId": "1476905",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476905&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476905&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199239-IDT157",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476905&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Anamarie Avila Farias",
+      "slug": "anamarie-avila-farias",
+      "office": "State Assembly",
+      "district": "15",
+      "year": 2026,
+      "committee": "Avila Farias for State Assembly 2026",
+      "committeeId": "1478170",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478170&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478170&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3198820-IDT18",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478170&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Mike Fong",
+      "slug": "mike-fong",
+      "office": "State Assembly",
+      "district": "49",
+      "year": 2026,
+      "committee": "Mike Fong For Assembly 2026",
+      "committeeId": "1477447",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477447&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477447&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199251-IDT225",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477447&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Jesse Gabriel",
+      "slug": "jesse-gabriel",
+      "office": "State Assembly",
+      "district": "46",
+      "year": 2026,
+      "committee": "Jesse Gabriel for Assembly 2026",
+      "committeeId": "1476845",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476845&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476845&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-06-02",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3181009-6330625",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476845&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Robert Garcia",
+      "slug": "robert-garcia",
+      "office": "State Assembly",
+      "district": "50",
+      "year": 2026,
+      "committee": "ROBERT GARCIA FOR ASSEMBLY 2026",
+      "committeeId": "1477689",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477689&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477689&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199936-C4779357",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477689&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Mark Gonzalez",
+      "slug": "mark-gonzalez",
+      "office": "State Assembly",
+      "district": "54",
+      "year": 2026,
+      "committee": "Mark Gonzalez for Assembly 2026",
+      "committeeId": "1477312",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477312&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477312&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199925-IDT137",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477312&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "John Harabedian",
+      "slug": "john-harabedian",
+      "office": "State Assembly",
+      "district": "41",
+      "year": 2026,
+      "committee": "John Harabedian For Assembly 2026",
+      "committeeId": "1477449",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477449&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477449&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199290-IDT128",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477449&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Jerry McNerney",
+      "slug": "jerry-mcnerney",
+      "office": "State Senate",
+      "district": "5",
+      "year": 2028,
+      "committee": "Jerry McNerney for State Senate 2028",
+      "committeeId": "1480619",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1480619&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1480619&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199600-INC1160",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1480619&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Blanca Pacheco",
+      "slug": "blanca-pacheco",
+      "office": "State Assembly",
+      "district": "64",
+      "year": 2026,
+      "committee": "Blanca Pacheco for Assembly 2026",
+      "committeeId": "1476868",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476868&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476868&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199483-IDT32",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476868&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Rhodesia Ransom",
+      "slug": "rhodesia-ransom",
+      "office": "State Assembly",
+      "district": "13",
+      "year": 2026,
+      "committee": "RANSOM FOR ASSEMBLY 2026",
+      "committeeId": "1477142",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477142&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477142&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199048-IDT72",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477142&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Celeste Rodriguez",
+      "slug": "celeste-rodriguez",
+      "office": "State Assembly",
+      "district": "43",
+      "year": 2026,
+      "committee": "Celeste Rodriguez for Assembly 2026",
+      "committeeId": "1477040",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477040&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477040&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199452-IDT124",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477040&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Pilar Schiavo",
+      "slug": "pilar-schiavo",
+      "office": "State Assembly",
+      "district": "40",
+      "year": 2026,
+      "committee": "Pilar Schiavo for Assembly 2026",
+      "committeeId": "1477036",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477036&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477036&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199212-IDT127",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477036&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Nick Schultz",
+      "slug": "nick-schultz",
+      "office": "State Assembly",
+      "district": "44",
+      "year": 2026,
+      "committee": "Nick Schultz for Assembly 2026",
+      "committeeId": "1477852",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477852&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477852&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199098-IDT340",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477852&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Lola Smallwood-Cuevas",
+      "slug": "lola-smallwood-cuevas",
+      "office": "State Senate",
+      "district": "28",
+      "year": 2026,
+      "committee": "LOLA SMALLWOOD-CUEVAS FOR SENATE 2026",
+      "committeeId": "1456867",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1456867&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1456867&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3198361-IDT348",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1456867&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "José Solache",
+      "slug": "jose-solache",
+      "office": "State Assembly",
+      "district": "62",
+      "year": 2026,
+      "committee": "Friends of Solache for Assembly 2026",
+      "committeeId": "1477768",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477768&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477768&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199844-IDT64",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477768&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Esmeralda Soria",
+      "slug": "esmeralda-soria",
+      "office": "State Senate",
+      "district": "14",
+      "year": 2026,
+      "committee": "Soria for Senate 2026",
+      "committeeId": "1479788",
+      "regular": 3000,
+      "late": 0,
+      "total": 3000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479788&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479788&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "type": "regular",
+          "id": "3199500-IDT236",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479788&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Josh Becker",
+      "slug": "josh-becker",
+      "office": "State Senate",
+      "district": "13",
+      "year": 2028,
+      "committee": "Josh Becker for Senate 2028",
+      "committeeId": "1477807",
+      "regular": 2000,
+      "late": 0,
+      "total": 2000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477807&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477807&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-06-02",
+          "amount": 2000,
+          "type": "regular",
+          "id": "3179805-IDT341",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477807&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Darshana Patel",
+      "slug": "darshana-patel",
+      "office": "State Assembly",
+      "district": "76",
+      "year": 2026,
+      "committee": "Patel for Assembly 2026",
+      "committeeId": "1476942",
+      "regular": 2000,
+      "late": 0,
+      "total": 2000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476942&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476942&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 2000,
+          "type": "regular",
+          "id": "3199307-IDT586",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476942&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Akilah Weber Pierson",
+      "slug": "akilah-weber-pierson",
+      "office": "State Senate",
+      "district": "39",
+      "year": 2028,
+      "committee": "Dr. Akilah Weber Pierson for State Senate 2028",
+      "committeeId": "1478674",
+      "regular": 2000,
+      "late": 0,
+      "total": 2000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478674&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478674&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-06-02",
+          "amount": 2000,
+          "type": "regular",
+          "id": "3179797-IDT44",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478674&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    },
+    {
+      "name": "Tom Umberg",
+      "slug": "tom-umberg",
+      "office": "Board of Equalization",
+      "district": "4",
+      "year": 2026,
+      "committee": "Colonel (Ret.) Tom Umberg for Board of Equalization 2026",
+      "committeeId": "1485168",
+      "regular": 2000,
+      "late": 0,
+      "total": 2000,
+      "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1485168&view=received&page=*",
+      "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1485168&view=late1&page=*",
+      "receipts": [
+        {
+          "date": "2026-07-23",
+          "amount": 2000,
+          "type": "regular",
+          "id": "3199806-IDT1024",
+          "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1485168&view=received&page=*",
+          "mirrorIds": []
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "reversals": [
+      {
+        "name": "Rob Bonta",
+        "slug": "rob-bonta",
+        "office": "Attorney General",
+        "district": null,
+        "year": 2026,
+        "committee": "Rob Bonta for CA Attorney General 2026",
+        "committeeId": "1456428",
+        "regular": 0,
+        "late": 0,
+        "total": 0,
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1456428&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1456428&view=late1&page=*",
+        "receipts": [
+          {
+            "date": "2026-07-23",
+            "amount": 9800,
+            "type": "regular",
+            "id": "3199564-IDT39010",
+            "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1456428&view=received&page=*",
+            "mirrorIds": []
+          },
+          {
+            "date": "2026-08-09",
+            "amount": -9800,
+            "type": "regular",
+            "id": "3199564-IDT39675",
+            "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1456428&view=received&page=*",
+            "mirrorIds": []
+          }
+        ]
+      },
+      {
+        "name": "Sasha Renée Pérez",
+        "slug": "sasha-renee-perez",
+        "office": "State Senate",
+        "district": "25",
+        "year": 2028,
+        "committee": "Sasha Renee Perez for Senate 2028",
+        "committeeId": "1479050",
+        "regular": 0,
+        "late": 0,
+        "total": 0,
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479050&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479050&view=late1&page=*",
+        "receipts": [
+          {
+            "date": "2026-08-04",
+            "amount": 3000,
+            "type": "regular",
+            "id": "3199327-IDT16",
+            "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479050&view=received&page=*",
+            "mirrorIds": []
+          },
+          {
+            "date": "2026-08-13",
+            "amount": -3000,
+            "type": "regular",
+            "id": "3199327-EXP452",
+            "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479050&view=received&page=*",
+            "mirrorIds": []
+          }
+        ]
+      }
+    ],
+    "duplicates": [
+      {
+        "kind": "matching-notice",
+        "name": "Angelique Ashby",
+        "committeeId": "1456818",
+        "date": "2026-06-02",
+        "amount": 3000,
+        "countedIds": [
+          "3180173-INC2149"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1456818&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1456818&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Steve Padilla",
+        "committeeId": "1457367",
+        "date": "2026-06-02",
+        "amount": 3000,
+        "countedIds": [
+          "3179150-IDT48"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1457367&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1457367&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Steve Padilla",
+        "committeeId": "1457367",
+        "date": "2026-07-23",
+        "amount": 5900,
+        "countedIds": [
+          "3199272-IDT55"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1457367&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1457367&view=late1&page=*"
+      },
+      {
+        "kind": "repeated-notice",
+        "name": "Gail Pellerin",
+        "committeeId": "1476812",
+        "date": "2026-10-30",
+        "amount": 2900,
+        "countedIds": [
+          "3225278-IDT31"
+        ],
+        "excludedIds": [
+          "3228507-IDT31"
+        ],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476812&view=late1&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476812&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Robert Rivas",
+        "committeeId": "1476818",
+        "date": "2026-06-02",
+        "amount": 5900,
+        "countedIds": [
+          "3180620-IDT545"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476818&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476818&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Robert Rivas",
+        "committeeId": "1476818",
+        "date": "2026-07-23",
+        "amount": 5900,
+        "countedIds": [
+          "3199518-IDT558"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476818&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476818&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Jesse Gabriel",
+        "committeeId": "1476845",
+        "date": "2026-06-02",
+        "amount": 3000,
+        "countedIds": [
+          "3181009-6330625"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476845&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476845&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Patrick Ahrens",
+        "committeeId": "1476866",
+        "date": "2026-06-02",
+        "amount": 5900,
+        "countedIds": [
+          "3180278-IDT289"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476866&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476866&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Patrick Ahrens",
+        "committeeId": "1476866",
+        "date": "2026-07-23",
+        "amount": 5900,
+        "countedIds": [
+          "3199511-IDT319"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476866&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476866&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Blanca Pacheco",
+        "committeeId": "1476868",
+        "date": "2026-08-04",
+        "amount": 3000,
+        "countedIds": [
+          "3199483-IDT32"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476868&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476868&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Cottie Petrie-Norris",
+        "committeeId": "1476936",
+        "date": "2026-06-02",
+        "amount": 4000,
+        "countedIds": [
+          "3180629-IDT92"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476936&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476936&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Matt Haney",
+        "committeeId": "1476944",
+        "date": "2026-08-04",
+        "amount": 5900,
+        "countedIds": [
+          "3199660-IDT52"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476944&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476944&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Christopher Cabaldon",
+        "committeeId": "1477017",
+        "date": "2026-07-23",
+        "amount": 5900,
+        "countedIds": [
+          "3199284-IDT20"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477017&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477017&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Blanca E. Rubio",
+        "committeeId": "1477068",
+        "date": "2026-07-23",
+        "amount": 5900,
+        "countedIds": [
+          "3199070-IDT48"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477068&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477068&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Catherine Stefani",
+        "committeeId": "1477293",
+        "date": "2026-07-23",
+        "amount": 5900,
+        "countedIds": [
+          "3199422-IDT15"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477293&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477293&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Lori Wilson",
+        "committeeId": "1477317",
+        "date": "2026-08-04",
+        "amount": 3000,
+        "countedIds": [
+          "3199319-INC1139"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477317&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477317&view=late1&page=*"
+      },
+      {
+        "kind": "repeated-notice",
+        "name": "Lori Wilson",
+        "committeeId": "1477317",
+        "date": "2026-10-30",
+        "amount": 2900,
+        "countedIds": [
+          "3225354-INC1364"
+        ],
+        "excludedIds": [
+          "3230033-INC1364"
+        ],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477317&view=late1&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477317&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Buffy Wicks",
+        "committeeId": "1477654",
+        "date": "2026-06-02",
+        "amount": 5900,
+        "countedIds": [
+          "3180608-19808555"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477654&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477654&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Buffy Wicks",
+        "committeeId": "1477654",
+        "date": "2026-07-23",
+        "amount": 5900,
+        "countedIds": [
+          "3199953-19968275"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477654&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477654&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Mia Bonta",
+        "committeeId": "1477774",
+        "date": "2026-07-23",
+        "amount": 3000,
+        "countedIds": [
+          "3199376-IDT64"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477774&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1477774&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Sabrina Cervantes",
+        "committeeId": "1478172",
+        "date": "2026-06-02",
+        "amount": 5900,
+        "countedIds": [
+          "3175503-IDT61"
+        ],
+        "excludedIds": [
+          "3163257-IDT61"
+        ],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478172&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478172&view=late1&page=*"
+      },
+      {
+        "kind": "split-notice",
+        "name": "Sabrina Cervantes",
+        "committeeId": "1478172",
+        "date": "2026-07-23",
+        "amount": 5900,
+        "countedIds": [
+          "3199195-IDT67",
+          "3199195-IDT71"
+        ],
+        "excludedIds": [
+          "3171488-IDT67"
+        ],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478172&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478172&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Rebecca Bauer-Kahan",
+        "committeeId": "1478383",
+        "date": "2026-07-23",
+        "amount": 5900,
+        "countedIds": [
+          "3199265-IDT34"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478383&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478383&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Monique Limón",
+        "committeeId": "1479206",
+        "date": "2026-06-02",
+        "amount": 5900,
+        "countedIds": [
+          "3180654-IDT76"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479206&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479206&view=late1&page=*"
+      },
+      {
+        "kind": "matching-notice",
+        "name": "Monique Limón",
+        "committeeId": "1479206",
+        "date": "2026-07-23",
+        "amount": 5900,
+        "countedIds": [
+          "3215495-IDT82"
+        ],
+        "excludedIds": [],
+        "source": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479206&view=received&page=*",
+        "lateSource": "https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479206&view=late1&page=*"
+      }
+    ],
+    "method": "Regular reports include negative entries. Two campaigns netted to zero. Matching late notices count once, including the July 23 Cervantes notice reported as $2,000 and $3,900 in the regular filing. Nine additional October 30 notices remain provisional until regular reports confirm them."
+  }
+}

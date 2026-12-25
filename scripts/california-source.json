@@ -1,0 +1,821 @@
+{
+  "dataDate": "2026-12-10",
+  "reviewedAt": "2026-12-25",
+  "source": "https://powersearch.sos.ca.gov/advanced.php",
+  "contributor": "Anthropic PBC",
+  "committees": {
+    "1456428": {
+      "name": "Rob Bonta",
+      "committee": "Rob Bonta for CA Attorney General 2026",
+      "office": "Attorney General",
+      "district": null,
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 9800,
+          "regularId": "3199564-IDT39010"
+        },
+        {
+          "date": "2026-08-09",
+          "amount": -9800,
+          "regularId": "3199564-IDT39675"
+        }
+      ]
+    },
+    "1456818": {
+      "name": "Angelique Ashby",
+      "committee": "Angelique Ashby for Senate 2026",
+      "office": "State Senate",
+      "district": "8",
+      "records": [
+        {
+          "date": "2026-06-02",
+          "amount": 3000,
+          "regularId": "3180173-INC2149",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1456867": {
+      "name": "Lola Smallwood-Cuevas",
+      "committee": "LOLA SMALLWOOD-CUEVAS FOR SENATE 2026",
+      "office": "State Senate",
+      "district": "28",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3198361-IDT348"
+        }
+      ]
+    },
+    "1457367": {
+      "name": "Steve Padilla",
+      "committee": "Steve Padilla for State Senate 2026",
+      "office": "State Senate",
+      "district": "18",
+      "records": [
+        {
+          "date": "2026-06-02",
+          "amount": 3000,
+          "regularId": "3179150-IDT48",
+          "alsoReportedLate": true
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "regularId": "3199272-IDT55",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1476812": {
+      "name": "Gail Pellerin",
+      "committee": "Gail Pellerin for Assembly 2026",
+      "office": "State Assembly",
+      "district": "28",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199473-IDT27"
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 2900,
+          "lateIds": [
+            "3225278-IDT31",
+            "3228507-IDT31"
+          ]
+        }
+      ]
+    },
+    "1476818": {
+      "name": "Robert Rivas",
+      "committee": "Robert Rivas for Assembly 2026",
+      "office": "State Assembly",
+      "district": "29",
+      "records": [
+        {
+          "date": "2026-06-02",
+          "amount": 5900,
+          "regularId": "3180620-IDT545",
+          "alsoReportedLate": true
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "regularId": "3199518-IDT558",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1476841": {
+      "name": "Cecilia Aguiar-Curry",
+      "committee": "Cecilia Aguiar-Curry for Assembly 2026",
+      "office": "State Assembly",
+      "district": "4",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199203-IDT22"
+        }
+      ]
+    },
+    "1476845": {
+      "name": "Jesse Gabriel",
+      "committee": "Jesse Gabriel for Assembly 2026",
+      "office": "State Assembly",
+      "district": "46",
+      "records": [
+        {
+          "date": "2026-06-02",
+          "amount": 3000,
+          "regularId": "3181009-6330625",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1476866": {
+      "name": "Patrick Ahrens",
+      "committee": "Patrick Ahrens for Assembly 2026",
+      "office": "State Assembly",
+      "district": "26",
+      "records": [
+        {
+          "date": "2026-06-02",
+          "amount": 5900,
+          "regularId": "3180278-IDT289",
+          "alsoReportedLate": true
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "regularId": "3199511-IDT319",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1476868": {
+      "name": "Blanca Pacheco",
+      "committee": "Blanca Pacheco for Assembly 2026",
+      "office": "State Assembly",
+      "district": "64",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "regularId": "3199483-IDT32",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1476900": {
+      "name": "Jessica Caloza",
+      "committee": "Caloza for Assembly 2026",
+      "office": "State Assembly",
+      "district": "52",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "regularId": "3199416-IDT271"
+        }
+      ]
+    },
+    "1476905": {
+      "name": "Sade Elhawary",
+      "committee": "Sade Elhawary for Assembly 2026",
+      "office": "State Assembly",
+      "district": "57",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199239-IDT157"
+        }
+      ]
+    },
+    "1476936": {
+      "name": "Cottie Petrie-Norris",
+      "committee": "Cottie Petrie-Norris for Assembly 2026",
+      "office": "State Assembly",
+      "district": "73",
+      "records": [
+        {
+          "date": "2026-06-02",
+          "amount": 4000,
+          "regularId": "3180629-IDT92",
+          "alsoReportedLate": true
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 5900,
+          "lateIds": [
+            "3225275-IDT131"
+          ]
+        }
+      ]
+    },
+    "1476938": {
+      "name": "Liz Ortega-Toro",
+      "committee": "Liz Ortega-Toro for Assembly 2026",
+      "office": "State Assembly",
+      "district": "20",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199466-IDT153"
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 2900,
+          "lateIds": [
+            "3225198-IDT179"
+          ]
+        }
+      ]
+    },
+    "1476942": {
+      "name": "Darshana Patel",
+      "committee": "Patel for Assembly 2026",
+      "office": "State Assembly",
+      "district": "76",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 2000,
+          "regularId": "3199307-IDT586"
+        }
+      ]
+    },
+    "1476944": {
+      "name": "Matt Haney",
+      "committee": "Matt Haney for Assembly 2026",
+      "office": "State Assembly",
+      "district": "17",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 5900,
+          "regularId": "3199660-IDT52",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1476973": {
+      "name": "Dawn J. Addis",
+      "committee": "Dawn Addis for Assembly 2026",
+      "office": "State Assembly",
+      "district": "30",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "regularId": "3199332-IDT2317"
+        }
+      ]
+    },
+    "1477017": {
+      "name": "Christopher Cabaldon",
+      "committee": "Christopher Cabaldon for Senate 2028",
+      "office": "State Senate",
+      "district": "3",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "regularId": "3199284-IDT20",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1477036": {
+      "name": "Pilar Schiavo",
+      "committee": "Pilar Schiavo for Assembly 2026",
+      "office": "State Assembly",
+      "district": "40",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199212-IDT127"
+        }
+      ]
+    },
+    "1477040": {
+      "name": "Celeste Rodriguez",
+      "committee": "Celeste Rodriguez for Assembly 2026",
+      "office": "State Assembly",
+      "district": "43",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199452-IDT124"
+        }
+      ]
+    },
+    "1477066": {
+      "name": "Josh Lowenthal",
+      "committee": "Josh Lowenthal for Assembly 2026",
+      "office": "State Assembly",
+      "district": "69",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199512-IDT116"
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 2900,
+          "lateIds": [
+            "3225294-IDT162"
+          ]
+        }
+      ]
+    },
+    "1477068": {
+      "name": "Blanca E. Rubio",
+      "committee": "Blanca Rubio for Assembly 2026",
+      "office": "State Assembly",
+      "district": "48",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "regularId": "3199070-IDT48",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1477142": {
+      "name": "Rhodesia Ransom",
+      "committee": "RANSOM FOR ASSEMBLY 2026",
+      "office": "State Assembly",
+      "district": "13",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199048-IDT72"
+        }
+      ]
+    },
+    "1477250": {
+      "name": "Dave Cortese",
+      "committee": "Dave Cortese for Senate 2028",
+      "office": "State Senate",
+      "district": "15",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199506-INC1549"
+        }
+      ]
+    },
+    "1477262": {
+      "name": "Isaac Bryan",
+      "committee": "Bryan for Assembly 2026",
+      "office": "State Assembly",
+      "district": "55",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "regularId": "3199946-6390682"
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 2900,
+          "lateIds": [
+            "3225360-6474348"
+          ]
+        }
+      ]
+    },
+    "1477268": {
+      "name": "Juan Carrillo",
+      "committee": "Juan Carrillo for Assembly 2026",
+      "office": "State Assembly",
+      "district": "39",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199623-INC1050"
+        }
+      ]
+    },
+    "1477293": {
+      "name": "Catherine Stefani",
+      "committee": "Catherine Stefani for Assembly 2026",
+      "office": "State Assembly",
+      "district": "19",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "regularId": "3199422-IDT15",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1477297": {
+      "name": "David Alvarez",
+      "committee": "David Alvarez for Assembly 2026",
+      "office": "State Assembly",
+      "district": "80",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199267-IDT97"
+        }
+      ]
+    },
+    "1477312": {
+      "name": "Mark Gonzalez",
+      "committee": "Mark Gonzalez for Assembly 2026",
+      "office": "State Assembly",
+      "district": "54",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199925-IDT137"
+        }
+      ]
+    },
+    "1477317": {
+      "name": "Lori Wilson",
+      "committee": "Lori Wilson for Assembly 2026",
+      "office": "State Assembly",
+      "district": "11",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "regularId": "3199319-INC1139",
+          "alsoReportedLate": true
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 2900,
+          "lateIds": [
+            "3225354-INC1364",
+            "3230033-INC1364"
+          ]
+        }
+      ]
+    },
+    "1477391": {
+      "name": "Chris Ward",
+      "committee": "Chris Ward for Assembly 2026",
+      "office": "State Assembly",
+      "district": "78",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199227-A-157081"
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 2900,
+          "lateIds": [
+            "3225279-P1-157442"
+          ]
+        }
+      ]
+    },
+    "1477447": {
+      "name": "Mike Fong",
+      "committee": "Mike Fong For Assembly 2026",
+      "office": "State Assembly",
+      "district": "49",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "regularId": "3199251-IDT225"
+        }
+      ]
+    },
+    "1477449": {
+      "name": "John Harabedian",
+      "committee": "John Harabedian For Assembly 2026",
+      "office": "State Assembly",
+      "district": "41",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "regularId": "3199290-IDT128"
+        }
+      ]
+    },
+    "1477654": {
+      "name": "Buffy Wicks",
+      "committee": "Buffy Wicks for Assembly 2026",
+      "office": "State Assembly",
+      "district": "14",
+      "records": [
+        {
+          "date": "2026-06-02",
+          "amount": 5900,
+          "regularId": "3180608-19808555",
+          "alsoReportedLate": true
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "regularId": "3199953-19968275",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1477689": {
+      "name": "Robert Garcia",
+      "committee": "ROBERT GARCIA FOR ASSEMBLY 2026",
+      "office": "State Assembly",
+      "district": "50",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "regularId": "3199936-C4779357"
+        }
+      ]
+    },
+    "1477768": {
+      "name": "José Solache",
+      "committee": "Friends of Solache for Assembly 2026",
+      "office": "State Assembly",
+      "district": "62",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "regularId": "3199844-IDT64"
+        }
+      ]
+    },
+    "1477774": {
+      "name": "Mia Bonta",
+      "committee": "Mia Bonta for Assembly 2026",
+      "office": "State Assembly",
+      "district": "18",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199376-IDT64",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1477807": {
+      "name": "Josh Becker",
+      "committee": "Josh Becker for Senate 2028",
+      "office": "State Senate",
+      "district": "13",
+      "records": [
+        {
+          "date": "2026-06-02",
+          "amount": 2000,
+          "regularId": "3179805-IDT341"
+        }
+      ]
+    },
+    "1477852": {
+      "name": "Nick Schultz",
+      "committee": "Nick Schultz for Assembly 2026",
+      "office": "State Assembly",
+      "district": "44",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "regularId": "3199098-IDT340"
+        }
+      ]
+    },
+    "1478170": {
+      "name": "Anamarie Avila Farias",
+      "committee": "Avila Farias for State Assembly 2026",
+      "office": "State Assembly",
+      "district": "15",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "regularId": "3198820-IDT18"
+        }
+      ]
+    },
+    "1478172": {
+      "name": "Sabrina Cervantes",
+      "committee": "Sabrina Cervantes for Secretary of State 2030",
+      "office": "Secretary of State",
+      "district": null,
+      "records": [
+        {
+          "date": "2026-06-02",
+          "amount": 5900,
+          "regularId": "3175503-IDT61",
+          "alsoReportedLate": true,
+          "lateIds": [
+            "3163257-IDT61"
+          ]
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 2000,
+          "regularId": "3199195-IDT67"
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 3900,
+          "regularId": "3199195-IDT71"
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "lateIds": [
+            "3171488-IDT67"
+          ]
+        }
+      ]
+    },
+    "1478253": {
+      "name": "Jesse Arreguín",
+      "committee": "Arreguin for Senate 2028",
+      "office": "State Senate",
+      "district": "7",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3214239-INC695"
+        }
+      ]
+    },
+    "1478352": {
+      "name": "Ash Kalra",
+      "committee": "Ash Kalra for Assembly 2026",
+      "office": "State Assembly",
+      "district": "25",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 4000,
+          "regularId": "3199924-INC995"
+        }
+      ]
+    },
+    "1478383": {
+      "name": "Rebecca Bauer-Kahan",
+      "committee": "Rebecca Bauer-Kahan for Assembly 2026",
+      "office": "State Assembly",
+      "district": "16",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "regularId": "3199265-IDT34",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1478674": {
+      "name": "Akilah Weber Pierson",
+      "committee": "Dr. Akilah Weber Pierson for State Senate 2028",
+      "office": "State Senate",
+      "district": "39",
+      "records": [
+        {
+          "date": "2026-06-02",
+          "amount": 2000,
+          "regularId": "3179797-IDT44"
+        }
+      ]
+    },
+    "1479050": {
+      "name": "Sasha Renée Pérez",
+      "committee": "Sasha Renee Perez for Senate 2028",
+      "office": "State Senate",
+      "district": "25",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "regularId": "3199327-IDT16"
+        },
+        {
+          "date": "2026-08-13",
+          "amount": -3000,
+          "regularId": "3199327-EXP452"
+        }
+      ]
+    },
+    "1479206": {
+      "name": "Monique Limón",
+      "committee": "Limon for State Controller 2030",
+      "office": "State Controller",
+      "district": null,
+      "records": [
+        {
+          "date": "2026-06-02",
+          "amount": 5900,
+          "regularId": "3180654-IDT76",
+          "alsoReportedLate": true
+        },
+        {
+          "date": "2026-07-23",
+          "amount": 5900,
+          "regularId": "3215495-IDT82",
+          "alsoReportedLate": true
+        }
+      ]
+    },
+    "1479399": {
+      "name": "Lena Gonzalez",
+      "committee": "Lena Gonzalez for State Controller 2030",
+      "office": "State Controller",
+      "district": null,
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 4000,
+          "regularId": "3199390-IDT59"
+        },
+        {
+          "date": "2026-10-30",
+          "amount": 5800,
+          "lateIds": [
+            "3228770-IDT60"
+          ]
+        }
+      ]
+    },
+    "1479788": {
+      "name": "Esmeralda Soria",
+      "committee": "Soria for Senate 2026",
+      "office": "State Senate",
+      "district": "14",
+      "records": [
+        {
+          "date": "2026-08-04",
+          "amount": 3000,
+          "regularId": "3199500-IDT236"
+        }
+      ]
+    },
+    "1480619": {
+      "name": "Jerry McNerney",
+      "committee": "Jerry McNerney for State Senate 2028",
+      "office": "State Senate",
+      "district": "5",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 3000,
+          "regularId": "3199600-INC1160"
+        }
+      ]
+    },
+    "1482682": {
+      "name": "Eloise Reyes",
+      "committee": "Eloise Reyes for Attorney General 2030",
+      "office": "Attorney General",
+      "district": null,
+      "records": [
+        {
+          "date": "2026-10-30",
+          "amount": 6800,
+          "lateIds": [
+            "3231198-IDT7"
+          ]
+        }
+      ]
+    },
+    "1485168": {
+      "name": "Tom Umberg",
+      "committee": "Colonel (Ret.) Tom Umberg for Board of Equalization 2026",
+      "office": "Board of Equalization",
+      "district": "4",
+      "records": [
+        {
+          "date": "2026-07-23",
+          "amount": 2000,
+          "regularId": "3199806-IDT1024"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,123 @@
+.receipt-story {
+  margin-block: 1.25rem;
+  color: var(--ink-primary, #151412);
+  font: 0.9rem/1.6 var(--font-sans, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+}
+
+.receipt-story h3 {
+  margin: 0 0 0.4rem;
+  font: 700 1.3rem/1.25 var(--font-serif, Georgia, serif);
+}
+
+.receipt-story p {
+  max-width: 80ch;
+  margin: 0;
+  color: var(--ink-secondary, #4e4a43);
+}
+
+.receipt-story-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.8rem;
+  margin: 1rem 0 0.35rem;
+}
+
+.receipt-story h4 {
+  margin: 0;
+  font: 700 0.75rem/1.5 var(--font-sans, system-ui, sans-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+}
+
+.receipt-story-heading span,
+.receipt-story .receipt-story-note {
+  font-size: 0.78rem;
+  color: var(--ink-secondary, #4e4a43);
+}
+
+.receipt-story ol {
+  margin: 0 0 0.45rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.815rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-story li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr max-content max-content;
+  align-items: center;
+  column-gap: 0.85rem;
+  padding: 0.5rem 0;
+  position: relative;
+  border-top: 1px solid var(--border-hairline, #dfd9ce);
+  break-inside: avoid;
+}
+
+.receipt-story li > :first-child {
+  padding-left: 1.05rem;
+  color: var(--ink-secondary, #4e4a43);
+  position: relative;
+}
+
+.receipt-story li > :first-child::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3px);
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent, #c2522b);
+}
+
+.receipt-story li strong {
+  font-family: var(--font-mono, monospace);
+  text-align: end;
+}
+
+.receipt-story .receipt-story-minus {
+  color: var(--rep-text, #b91c1c);
+}
+
+.receipt-story li a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0.25rem;
+  min-height: 1.5rem;
+  color: var(--accent-hover, #a5421f);
+  font-weight: 600;
+  text-underline-offset: 0.16em;
+}
+
+.receipt-story li a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .receipt-story li {
+    grid-template-columns: 1fr max-content;
+  }
+  .receipt-story-kind {
+    grid-area: 2 / 1;
+    padding-left: 1.05rem;
+  }
+  .receipt-story li strong {
+    grid-area: 1 / 2;
+  }
+}
+
+@media print {
+  .receipt-story h3,
+  .receipt-story-heading {
+    break-after: avoid;
+  }
+  .receipt-story li a {
+    color: inherit;
+  }
+}

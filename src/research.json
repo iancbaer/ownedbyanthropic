@@ -1,0 +1,234 @@
+[
+  {
+    "slug": "california-corporate-receipts",
+    "title": "California campaigns report $210,400 from Anthropic PBC",
+    "dek": "Nine October 30 notices could lift the total to $246,300. Only one would add a new recipient.",
+    "category": "California",
+    "date": "2026-12-25",
+    "sections": [
+      {
+        "heading": "Where the company appears as the donor",
+        "paragraphs": [
+          "California’s regular campaign reports show 49 candidate committees with positive net receipts from Anthropic PBC. Assembly campaigns account for $144,000, just over two-thirds of the $210,400 total. These are contributions to committees. The records identify the company as the source and do not establish personal payments to candidates.",
+          "We reviewed California Secretary of State Power Search records through December 10, 2026. The figures exclude employee contributions, ballot measures, party committees and independent spending. The payment date and election year can differ. Both Monique Limón’s controller committee and Sabrina Cervantes’s secretary of state committee accepted contributions in 2026 for races labeled 2030."
+        ],
+        "table": [
+          ["Office", "Regular reports, net", "Additional late notices"],
+          ["Assembly", "$144,000", "$23,300"],
+          ["State Senate", "$36,800", "$0"],
+          ["Controller", "$15,800", "$5,800"],
+          ["Secretary of State", "$11,800", "$0"],
+          ["Attorney General", "$0", "$6,800"],
+          ["Board of Equalization", "$2,000", "$0"],
+          ["Total", "$210,400", "$35,900"]
+        ]
+      },
+      {
+        "heading": "How nine notices add one campaign",
+        "paragraphs": [
+          "Eight of the October 30 notices name committees already in the regular reports. Six Assembly campaigns each reported another $2,900. Cottie Petrie-Norris’s Assembly committee reported $5,900 and Lena Gonzalez’s controller committee reported $5,800. Together those eight notices account for $29,100.",
+          "The remaining $6,800 appears on a notice from Eloise Reyes’s 2030 attorney general committee. That brings the provisional count to 50. The additional $35,900 remains provisional until the nine notices can be matched against subsequent regular reports."
+        ]
+      },
+      {
+        "heading": "A $5,900 duplicate hiding in two smaller entries",
+        "paragraphs": [
+          "Cervantes’s July 23 notice lists $5,900. The regular report breaks that day’s amount into $2,000 and $3,900 from the same contributor. A search for an exact match on date and amount would miss the overlap. We counted the two regular entries once, then added a separate $5,900 from June 2. That puts the committee at $11,800.",
+          "Two other campaigns have zero net receipts. Rob Bonta’s committee reversed a $9,800 payment on August 9. Sasha Renée Pérez’s committee reversed $3,000 on August 13. We also left out a $3,000 entry and a $2,900 notice for Tina McKinnor’s campaign while the contributor name “Anthropic PBC, Inc.” remains unconfirmed."
+        ]
+      }
+    ],
+    "sources": [
+      {"label":"California Secretary of State · Power Search","url":"https://powersearch.sos.ca.gov/advanced.php"},
+      {"label":"Cervantes · regular contributions","url":"https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478172&view=received&page=*"},
+      {"label":"Cervantes · late notices","url":"https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1478172&view=late1&page=*"},
+      {"label":"Reyes · late notices","url":"https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1482682&view=late1&page=*"},
+      {"label":"Bonta · contribution and reversal","url":"https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1456428&view=received&page=*"},
+      {"label":"Pérez · contribution and reversal","url":"https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1479050&view=received&page=*"},
+      {"label":"McKinnor · contributor records","url":"https://cal-access.sos.ca.gov/Campaign/Committees/Detail.aspx?id=1476547&view=received&page=*"}
+    ]
+  },
+  {
+    "slug": "party-and-caucus-giving",
+    "title": "Four equal checks and a $15,000 party gap",
+    "dek": "AnthroPAC sent $30,000 to each party’s national House and Senate committees. Seven smaller contributions account for the entire difference in the broader tally.",
+    "category": "Party committees",
+    "date": "2026-12-25",
+    "sections": [
+      {
+        "heading": "Follow the three payment dates",
+        "paragraphs": [
+          "AnthroPAC reported $95,000 to 11 party and caucus groups through November 23, 2026. The payments came on three dates. After June 29, each side had received $20,000, but the recipients looked quite different. Four Democratic groups each got $5,000. On the Republican side, the national House committee got $15,000 and GOP Winning Women 2026 got $5,000.",
+          "On August 6, both national Senate campaign committees received $15,000. The totals remained even at $35,000 each. The gap appeared on September 25, when the Democratic Congressional Campaign Committee received its $15,000 and two smaller groups, one on each side, received $5,000 apiece."
+        ],
+        "table": [
+          ["Payment date", "Democratic groups", "Republican groups"],
+          ["June 29", "$20,000", "$20,000"],
+          ["August 6", "$15,000", "$15,000"],
+          ["September 25", "$20,000", "$5,000"],
+          ["Total", "$55,000", "$40,000"]
+        ]
+      },
+      {
+        "heading": "Which seven committees explain the difference?",
+        "paragraphs": [
+          "The four national committees together account for $60,000, or 63% of the group total. Set those checks aside and the remaining $35,000 splits five ways on the Democratic side and two on the Republican side.",
+          "CHC BOLD PAC, ASPIRE PAC, Elect Democratic Women, Congressional Black Caucus PAC and New Democrat Coalition Action Fund each received $5,000. GOP Winning Women 2026 and House Conservatives Fund received the same amount each. That leaves three more $5,000 checks on the Democratic side."
+        ]
+      },
+      {
+        "heading": "Why these checks stay out of candidate totals",
+        "paragraphs": [
+          "AnthroPAC’s filings tell us which committee received each payment. They do not tell us which candidates ultimately benefited from that committee’s spending. Assigning a share of the $95,000 to individual campaigns would require an allocation the records do not provide.",
+          "To reproduce the tally, start with AnthroPAC’s outgoing payments and match each recipient by its Federal Election Commission ID. The recipient’s filing offers a second way to check the payment. Adding that filing to the sender’s entry would count the same dollars twice."
+        ]
+      }
+    ],
+    "sources": [
+      {"label":"FEC · AnthroPAC committee filings","url":"https://www.fec.gov/data/committee/C00946111/?cycle=2026"},
+      {"label":"June 29 · national House committee payment","url":"https://docquery.fec.gov/cgi-bin/fecimg/?202607179890880839"},
+      {"label":"June 29 · caucus contributions","url":"https://docquery.fec.gov/cgi-bin/fecimg/?202607179890880842"},
+      {"label":"August 6 · Republican Senate committee","url":"https://docquery.fec.gov/cgi-bin/fecimg/?202609189904405343"},
+      {"label":"August 6 · Democratic Senate committee","url":"https://docquery.fec.gov/cgi-bin/fecimg/?202609189904405346"},
+      {"label":"September 25 · Democratic House committee","url":"https://docquery.fec.gov/cgi-bin/fecimg/?202610199916236497"}
+    ]
+  },
+  {
+    "slug": "who-received-anthropac-checks",
+    "title": "Which campaign received the most from AnthroPAC?",
+    "dek": "Jim Risch’s campaign leads at $5,000. Mike Rogers leads at $6,500 when the count includes his leadership PAC.",
+    "category": "Federal campaigns",
+    "date": "2026-12-25",
+    "sections": [
+      {
+        "heading": "Two checks on the same day",
+        "paragraphs": [
+          "On July 7, 2026, AnthroPAC recorded two payments linked to Alabama Representative Mike Rogers. Mike Rogers for Congress received $2,500. American Security PAC, his leadership committee, received $4,000. The two entries appear on the same filing page under separate committee IDs.",
+          "Rogers leads the broader ranking because of that second payment. Restrict the comparison to principal campaign committees and Idaho Senator Jim Risch leads. His campaign’s three positive $2,500 entries and one negative $2,500 entry yield $5,000 net."
+        ],
+        "table": [
+          ["Politician", "Principal campaign", "Other linked committee", "Combined"],
+          ["Mike Rogers", "$2,500", "$4,000", "$6,500"],
+          ["Jim Risch", "$5,000", "$0", "$5,000"],
+          ["Brian Schatz", "$3,500", "$0", "$3,500"],
+          ["Shelley Moore Capito", "$0", "$3,500", "$3,500"],
+          ["Laurel Lee", "$0", "$3,500", "$3,500"]
+        ]
+      },
+      {
+        "heading": "Three ways to receive $3,500",
+        "paragraphs": [
+          "The last three rows illustrate why tied totals can describe different transactions. AnthroPAC paid Schatz for Senate directly. The Capito entry went to Wild and Wonderful PAC, a leadership committee. The Lee entry went to Laurel Lee Victory Fund, a joint fundraising committee.",
+          "A joint fundraising committee can divide proceeds among participants. AnthroPAC’s outgoing entry identifies the first recipient. It does not establish that the full $3,500 reached Lee’s campaign. The registry preserves the original recipient so readers can choose which transactions to include."
+        ]
+      },
+      {
+        "heading": "What changes across the full ranking",
+        "paragraphs": [
+          "Through November 23, 77 federal politicians had a positive net payment to their principal campaign. Net payments to those campaigns totaled $185,000, or 84.1% of the $220,000 linked to individual politicians. Leadership PACs accounted for another $31,500 and a joint fundraising committee received $3,500.",
+          "Twelve politicians had a positive amount in that second group. Rogers alone appears in both groups, so expanding the definition adds 11 names and brings the total to 88. For a claim about money received by a campaign, the principal campaign column gives the narrower answer."
+        ]
+      }
+    ],
+    "sources": [
+      {"label":"FEC · July 7 payments linked to Mike Rogers","url":"https://docquery.fec.gov/cgi-bin/fecimg/?202608189899548972"},
+      {"label":"FEC · American Security PAC","url":"https://www.fec.gov/data/committee/C00439521/?cycle=2026"},
+      {"label":"FEC · Mike Rogers for Congress","url":"https://www.fec.gov/data/committee/C00367862/?cycle=2026"},
+      {"label":"FEC · Jim Risch for U.S. Senate Committee","url":"https://www.fec.gov/data/committee/C00440362/?cycle=2026"},
+      {"label":"FEC · Wild and Wonderful PAC and Laurel Lee Victory Fund payments","url":"https://docquery.fec.gov/cgi-bin/fecimg/?202609189904405347"},
+      {"label":"Registry · campaign and affiliated committee data (CSV)","url":"https://ownedbyanthropic.com/data/anthropac-direct.csv"}
+    ]
+  },
+  {
+    "slug": "voids-and-refunds",
+    "title": "How five voids and four new checks reduced AnthroPAC’s total by $5,750",
+    "dek": "Nine entries dated October 21 change both the total and the identity of the receiving committees. A separate advertising refund shows why the original spending entry can survive a reversal.",
+    "category": "Filing review",
+    "date": "2026-12-25",
+    "sections": [
+      {
+        "heading": "Reading the post-election report",
+        "paragraphs": [
+          "Pages 41 through 43 of AnthroPAC’s post-general report list five voids totaling $13,250 and four positive contributions totaling $7,500. Keeping only the positive entries would overstate the change by $13,250. Together the nine entries take the registry’s candidate-linked total from $225,750 to $220,000.",
+          "Three fully reversed campaign payments account for $8,250 of the voids. Lisa Blunt Rochester, Katherine Clark and Gabe Vasquez have no remaining net AnthroPAC contribution in this snapshot. A separate personal contribution can still put a politician in the broader registry."
+        ],
+        "table": [
+          ["October 21 entries", "Voids", "New payments", "Net change"],
+          ["Blunt Rochester, Clark and Vasquez", "−$8,250", "$0", "−$8,250"],
+          ["Alex Padilla", "−$3,500", "$3,500", "$0"],
+          ["Jimmy Panetta", "−$1,500", "$1,500", "$0"],
+          ["Henry Cuellar and Susie Lee", "$0", "$2,500", "+$2,500"],
+          ["Total", "−$13,250", "$7,500", "−$5,750"]
+        ]
+      },
+      {
+        "heading": "When the total stays the same but the payee changes",
+        "paragraphs": [
+          "The report voids $3,500 to Alex Padilla for Senate and records $3,500 to Defend the Dream. It also voids $1,500 to Jimmy Panetta for Congress and records $1,500 to Tried-and-True PAC. The net change for each politician is zero. The campaign and leadership PAC columns each move by $5,000 in opposite directions.",
+          "Henry Cuellar’s campaign had already received $1,250. The new $1,250 takes it to $2,500. Susie Lee’s campaign enters the tally with its first $1,250. Reading only the net change would obscure both receipts."
+        ]
+      },
+      {
+        "heading": "A vendor refund filed on a different schedule",
+        "paragraphs": [
+          "In a separate Ohio race, Jobs and Democracy PAC reported four independent expenditures supporting Brian Poindexter. The four entries on Schedule E add up to $570,203.89. One was an April 22 digital advertising purchase for $57,720.",
+          "The committee recorded a full vendor refund on April 27 under Schedule A transaction SA15.4296. Item 3 of its Form 99 explains why the original amount remained on Schedule E. Subtracting the refund once leaves $512,483.89 in net outside spending. The committee paid vendors, so none of that sum enters Poindexter’s campaign receipt total."
+        ]
+      }
+    ],
+    "sources": [
+      {"label":"AnthroPAC · post-general report, pages 41–43","url":"https://docquery.fec.gov/pdf/760/202612039946099760/202612039946099760.pdf#page=41"},
+      {"label":"FEC · Defend the Dream","url":"https://www.fec.gov/data/committee/C00771238/?cycle=2026"},
+      {"label":"FEC · Tried-and-True PAC","url":"https://www.fec.gov/data/committee/C00680132/?cycle=2026"},
+      {"label":"FEC · Jobs and Democracy PAC","url":"https://www.fec.gov/data/committee/C00928374/?cycle=2026"},
+      {"label":"Amended report · FEC-2056808 (electronic filing)","url":"https://docquery.fec.gov/dcdev/posted/2056808.fec"},
+      {"label":"Form 99 · FEC-2004402, item 3 (electronic filing)","url":"https://docquery.fec.gov/dcdev/posted/2004402.fec"}
+    ]
+  },
+  {
+    "slug": "employee-gifts-and-anthropac",
+    "title": "Only 46 of 253 politicians appear in both giving records",
+    "dek": "The three largest campaign totals all come from individuals who listed Anthropic as their employer. None of the three campaigns received a recorded AnthroPAC payment.",
+    "category": "Donor analysis",
+    "date": "2026-12-25",
+    "sections": [
+      {
+        "heading": "Two records answer different questions",
+        "paragraphs": [
+          "Start with Alex Bores. His New York campaign reported $263,000 from 47 individual donors who listed Anthropic as their employer. The donor on each receipt is a person. Anthropic appears in the employment field. A search of AnthroPAC’s outgoing contributions finds no corresponding payment to his campaign.",
+          "That distinction matters across the 2025–2026 federal cycle. Of the $3,782,173 in the combined ranking, $3,562,173 comes from individuals and $220,000 comes from AnthroPAC. The PAC accounts for 5.8% of the combined amount. Describing the whole sum as money the company gave would misidentify the source."
+        ]
+      },
+      {
+        "heading": "How the two lists overlap",
+        "paragraphs": [
+          "We matched the 211 politicians with personal receipts against the 88 with net AnthroPAC contributions to a campaign or linked committee. Forty-six appear on both lists. Counting them only once gives 253 distinct politicians.",
+          "Most of the personal giving went to candidates outside the PAC’s list. The 165 politicians with only employee contributions received $2,609,787, about 73% of the personal total. In the other direction, 42 politicians had a PAC payment but no matching employee contribution in this dataset."
+        ],
+        "table": [
+          ["Group", "Politicians", "Personal gifts", "AnthroPAC"],
+          ["Personal gifts only", "165", "$2,609,787", "$0"],
+          ["Both sources", "46", "$952,386", "$124,500"],
+          ["AnthroPAC only", "42", "$0", "$95,500"],
+          ["Total", "253", "$3,562,173", "$220,000"]
+        ]
+      },
+      {
+        "heading": "Three campaigns account for nearly one dollar in five",
+        "paragraphs": [
+          "Bores, Scott Wiener and Manny Rutinel received $263,000, $203,799 and $191,862 in personal gifts, respectively. Together that is $658,661, or 18.5% of the employee total. All three fall in the first row of the table.",
+          "For an example in the second row, Mike Rounds’s campaign received $61,600 from ten individuals and $1,500 from AnthroPAC. His combined total is $63,100. A reader tracking an official PAC decision would use $1,500.",
+          "These figures depend on employer information in the filings and the records available for this review. A blank employer field can leave a gift outside the search. The employer field alone tells us nothing about whether a donor acted at the company’s direction."
+        ]
+      }
+    ],
+    "sources": [
+      {"label":"FEC · Alex Bores for NY","url":"https://www.fec.gov/data/committee/C00923706/?cycle=2026"},
+      {"label":"FEC · Scott Wiener for Congress","url":"https://www.fec.gov/data/committee/C00909283/?cycle=2026"},
+      {"label":"FEC · Manny Rutinel for Congress","url":"https://www.fec.gov/data/committee/C00896670/?cycle=2026"},
+      {"label":"FEC · Rounds for Senate","url":"https://www.fec.gov/data/committee/C00532465/?cycle=2026"},
+      {"label":"FEC · AnthroPAC","url":"https://www.fec.gov/data/committee/C00946111/?cycle=2026"},
+      {"label":"Registry · combined totals by politician (CSV)","url":"https://ownedbyanthropic.com/data/combined-direct.csv"}
+    ]
+  }
+]

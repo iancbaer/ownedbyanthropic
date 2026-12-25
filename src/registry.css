@@ -1,0 +1,137 @@
+.tab-btn,
+.pol-name a {
+  text-decoration: none;
+}
+.pol-name a:is(:focus, :hover) {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+.brand-subtitle a,
+.paper-trail a,
+.state-method a {
+  color: var(--accent-hover);
+  text-underline-offset: 3px;
+}
+.paper-trail {
+  font-size: 14px;
+}
+.profile-page {
+  width: min(990px, 94%);
+  margin: 28px auto 46px;
+}
+.full-profile {
+  margin-top: 20px;
+}
+.full-profile .dossier-drawer {
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.full-profile .dossier-header {
+  background: #fff;
+  border-radius: 10px 10px 0 0;
+}
+.full-profile .dossier-body {
+  overflow: visible;
+}
+.full-profile .dossier-title {
+  font-size: clamp(25px, 5vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.profile-page > .back {
+  font-size: 14px;
+  color: var(--accent-hover);
+}
+.state-method {
+  max-width: 82ch;
+  line-height: 1.7;
+  font-size: 16px;
+  margin: 26px 0 38px;
+}
+.state-method h2,
+.paper.wide > h2 {
+  font: 700 28px/1.2 var(--font-serif);
+}
+.report-frame {
+  display: block;
+  width: 100%;
+  height: calc(100dvh - 35px);
+  border: 0;
+}
+.txn-meta,
+.dossier-person > div,
+.dossier-metric,
+.dossier-header > div,
+.txn-right {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 680px) {
+  .dossier-person {
+    gap: 9px;
+  }
+  .dossier-header {
+    padding: 14px 12px;
+    gap: 8px;
+  }
+  .dossier-body {
+    padding: 10px 12px 24px;
+  }
+  .topbar-meta {
+    flex-wrap: wrap;
+    gap: 4px;
+    line-height: 1.45;
+  }
+  .dossier-metrics-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dossier-portrait {
+    height: 77px;
+    width: 60px;
+  }
+  .dossier-metric-val {
+    font-size: 17px;
+  }
+  .txn-row {
+    flex-wrap: wrap;
+  }
+}
+@media print {
+  .tabs-shell,
+  .header-actions,
+  .dossier-close,
+  .share-bar,
+  .segmented,
+  .copy-chip,
+  .profile-page > .back,
+  .paper-trail,
+  .topbar {
+    display: none !important;
+  }
+  .full-profile .dossier-drawer,
+  .full-profile .dossier-body {
+    display: block;
+    overflow: visible;
+    height: auto;
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+  }
+  .txn-row,
+  .pol-card,
+  .dossier-header,
+  .method-card {
+    break-inside: avoid;
+  }
+  .profile-page {
+    margin: 0;
+    width: 100%;
+  }
+  .dossier-metrics-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

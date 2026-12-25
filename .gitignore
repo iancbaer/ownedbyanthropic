@@ -6,3 +6,5 @@ raw_data/
 .env.*
 *.log
 .DS_Store
+review/
+.render-tmp/
